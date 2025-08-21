@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 *.log
 .DS_Store
 .env
@@ -25,6 +26,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 =======
+=======
+>>>>>>> dd4fd91 (Initial commit)
 =======
 >>>>>>> dd4fd91 (Initial commit)
 # These are some examples of commonly ignored file patterns.
@@ -78,6 +81,9 @@ Thumbs.db
 *.wmv
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> dd4fd91 (Initial commit)
+=======
 >>>>>>> dd4fd91 (Initial commit)
 =======
 >>>>>>> dd4fd91 (Initial commit)
