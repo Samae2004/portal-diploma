@@ -3,4 +3,4 @@
                           
                            Distributed By: <a href="https://themewagon.com/">ThemeWagon</a>
                         </p>
-                     </div>
+</div>

@@ -60,7 +60,7 @@ class AdminController extends Controller
             }
         }
         
-        return view('pages.admin.usermanagement.index', compact(
+        return view('pages.admin.usersmanage', compact(
             'totalUsers', 
             'adminCount', 
             'teacherCount', 
@@ -112,7 +112,7 @@ class AdminController extends Controller
 
             DB::commit();
 
-            return redirect()->route('admin.usermanagement.index')->with('success', 'User updated successfully!');
+            return redirect()->route('admin.usersmanage')->with('success', 'User updated successfully!');
             
         } catch (\Exception $e) {
             DB::rollBack();
@@ -154,7 +154,7 @@ class AdminController extends Controller
 
             DB::commit();
 
-            return redirect()->route('admin.usermanagement.index')->with('success', 'User created successfully!');
+            return redirect()->route('admin.usersmanage')->with('success', 'User created successfully!');
             
         } catch (\Exception $e) {
             DB::rollBack();
@@ -179,7 +179,7 @@ class AdminController extends Controller
             
             $user->delete();
 
-            return redirect()->route('admin.usermanagement.index')->with('success', 'User deleted successfully!');
+            return redirect()->route('admin.usersmanage')->with('success', 'User deleted successfully!');
             
         } catch (\Exception $e) {
             Log::error('Error deleting user: ' . $e->getMessage());
@@ -190,7 +190,7 @@ class AdminController extends Controller
     public function usersList()
     {
         $users = User::with('roles')->paginate(15);
-        return view('pages.admin.usermanagement.index', compact('users'));
+        return view('pages.admin.usersmanage', compact('users'));
     }
 
     public function batchUpload(Request $request)
@@ -204,7 +204,7 @@ class AdminController extends Controller
             // Handle batch upload logic here
             // This is a placeholder - you'll need to implement Excel reading
             
-            return redirect()->route('admin.usermanagement.index')->with('success', 'Batch upload completed successfully!');
+            return redirect()->route('admin.usersmanage')->with('success', 'Batch upload completed successfully!');
             
         } catch (\Exception $e) {
             Log::error('Error in batch upload: ' . $e->getMessage());
