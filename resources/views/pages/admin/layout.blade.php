@@ -12,15 +12,15 @@
       <meta name="keywords" content="">
       <meta name="description" content="">
       <meta name="author" content="">
-    
+
       <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.template-admin/js/1.4.2/respond.min.js"></script>
-      <![endif]-->
-
-
+      <script src="https://oss.maxcdn.com/libs/respond.template/js/1.4.2/respond.min.js"></script>-->
+    
+   
     @include('pages.admin.partials.css')
       @yield('custom-css')
+      
    </head>
    <body class="dashboard dashboard_1">
       <div class="full_container">
@@ -54,7 +54,8 @@
          </div>
       </div>
             <!-- jQuery -->
-         @include('pages.admin.partials.js')s
+         @include('pages.admin.partials.js')
          @yield('custom-js')
+
    </body>
 </html>

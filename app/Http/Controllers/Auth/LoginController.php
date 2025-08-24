@@ -12,8 +12,10 @@ class LoginController extends Controller
      */
     protected function authenticated(Request $request, $user)
     {
+
         if ($user->hasRole('admin')) {
-            return redirect()->route('admin.usermanagement.index');
+            return redirect()->route('admin.dashboard');
+           
         } elseif ($user->hasRole('teacher')) {
             return redirect()->route('teacher.teacher');
         }

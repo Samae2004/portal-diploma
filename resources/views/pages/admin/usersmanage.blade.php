@@ -1,16 +1,12 @@
 @extends('pages.admin.layout')
 
-@section('custom-css')
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/1vJ4b9vjJ2z5N7vEwP6N3N5P5K5F5f5f5" crossorigin="anonymous">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-@endsection
+
 
 @section('content')
 
-{{-- asdfasdf --}}
 
     {{--1 Page Title --}}
-        <div class="row column_title">
+    <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
                 <h2>User Management</h2>
@@ -46,7 +42,7 @@
                 </div>
                 <div class="counter_no">
                     <div>
-                        <p class="total_no">{{ App\Models\User::role('admin')->count() }}</p>
+                       <p class="total_no">{{ $adminCount }}</p> 
                         <p class="head_couter">Admins</p>
                     </div>
                 </div>
@@ -61,7 +57,7 @@
                 </div>
                 <div class="counter_no">
                     <div>
-                        <p class="total_no">{{ App\Models\User::role('teacher')->count() }}</p>
+                       <p class="total_no">{{ $teacherCount }}</p>
                         <p class="head_couter">Teachers</p>
                     </div>
                 </div>
@@ -76,7 +72,7 @@
                 </div>
                 <div class="counter_no">
                     <div>
-                        <p class="total_no">{{ App\Models\User::role('student')->count() }}</p>
+                        <p class="total_no">{{ $studentCount }}</p>
                         <p class="head_couter">Students</p>
                     </div>
                 </div>
@@ -124,7 +120,7 @@
                                             </td>
                                             <td>{{ $recentUser->created_at->format('M d, Y') }}</td>
                                             <td>
-                                              <a href="{{ route('admin.usermanagement.index', ['edit_user' => $recentUser->id]) }}"
+                                              <a href="{{ route('admin.usersmanage', ['edit_user' => $recentUser->id]) }}"
                                                     class="btn btn-warning btn-sm"
                                                     onclick="event.preventDefault(); openEditModal({{ $recentUser->id }});">
                                                         <i class="fa fa-edit"></i>
@@ -142,6 +138,7 @@
             </div>
         </div>
     </div>
+
     {{-- End of Recent Users --}}
 
 
@@ -170,7 +167,7 @@
                     @endif
 
                     <!-- BEGIN: Original Form -->
-                    <form action="{{ route('users.update', $user->id) }}" method="POST" class="p-4">
+             <form action="{{ route('admin.users.update', $user->id) }}" method="POST" class="p-4">
                         @csrf
                         @method('PUT')
                                     
@@ -180,7 +177,7 @@
                                             <div class="form-group mb-3">
                                                 <label for="name" class="form-label">Name</label>
                                                 <input type="text" class="form-control" id="name" name="name" 
-                                                    value="{{ old('name', $user->name) }}" required>
+                                                    value="{{ old('name', $user->name) }}" required autocomplete>
                                                 @error('name')
                                                     <div class="text-danger small">{{ $message }}</div>
                                                 @enderror
@@ -190,7 +187,7 @@
                                             <div class="form-group mb-3">
                                                 <label for="email" class="form-label">Email</label>
                                                 <input type="email" class="form-control" id="email" name="email" 
-                                                    value="{{ old('email', $user->email) }}" required>
+                                                    value="{{ old('email', $user->email) }}" required autcomplete>
                                                 @error('email')
                                                     <div class="text-danger small">{{ $message }}</div>
                                                 @enderror
@@ -682,9 +679,18 @@
 
 
 
-
-
 @section('custom-js')
+<!-- jQuery (required for Bootstrap 4) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Popper.js (required for Bootstrap 4 modals) -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<!-- Bootstrap 4 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+
+<!-- Your template's original scripts (if any) -->
+<script src="/template-admin/js/perfect-scrollbar.min.js"></script>
+<script src="/template-admin/js/bootstrap-select.js"></script>
+<script src="/template-admin/js/custom.js"></script>
 
  
      {{-- script Edit Modal --}}

@@ -1,5 +1,5 @@
 
-        <!-- site icon -->
+       
       <link rel="icon" href="images/fevicon.png" type="/template-admin/image/png" />
       <!-- bootstrap css -->
       <link rel="stylesheet" href="/template-admin/css/bootstrap.min.css" />
@@ -7,8 +7,7 @@
       <link rel="stylesheet" href="/template-admin/style.css" />
       <!-- responsive css -->
       <link rel="stylesheet" href="/template-admin/css/responsive.css" />
-      <!-- color css -->
-      <link rel="stylesheet" href="/template-admin/css/colors.css" />
+      
       <!-- select bootstrap -->
       <link rel="stylesheet" href="/template-admin/css/bootstrap-select.css" />
       <!-- scrollbar css -->

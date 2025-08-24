@@ -1,4 +1,3 @@
-
 {{-- Debug for sidebar rolename --}}
  @if(Auth::check())
     <!-- Temporary Debug Info -->
@@ -12,6 +11,9 @@
     </div> -->
 @endif 
 {{-- Debug for sidebar rolename --}}
+
+
+
 <nav id="sidebar">
     <div class="sidebar_blog_1">
         <div class="sidebar-header">
@@ -32,8 +34,8 @@
     </div>
     <div class="sidebar_blog_2">
         <!-- Role Display -->
-        <?php if(Auth::check()): ?>
-            <?php 
+        @if(Auth::check())
+            @php
                 $user = Auth::user();
                 $displayRole = 'No Role';
                 
@@ -47,50 +49,147 @@
                 } catch (Exception $e) {
                     $displayRole = 'Role Error';
                 }
-            ?>
-            <h4><?php echo $displayRole; ?></h4>
-        <?php else: ?>
+            @endphp
+            <h4>{{ $displayRole }}</h4>
+        @else
             <h4>Guest</h4>
-        <?php endif; ?>
+        @endif
 
         <ul class="list-unstyled components">
-            <?php if(Auth::check()): ?>
-                <?php $user = Auth::user(); ?>
-                
+            @if(Auth::check())
+                @php $user = Auth::user(); @endphp
 
+                {{-- Admin Default permissions Sidebar--}}
 
-
-          
-
-                <!-- Settings - Admin Only -->
-                @can('settings-manage')
-                    <li class="{{ request()->routeIs('settings.*') ? 'active' : '' }}">
-                        <a href="{{ route('admin.usermanagement.index') }}">
-                            <i class="fa fa-cog yellow_color"></i> <span>Settings</span>
-                        </a>
-                    </li>
-                @endcan
-
-
-{{-- Teacher Default permissions Sidebar--}}
-                
-                <!-- Teacher Dashboard -->
-            @can('dashboard-access')
-                @if(Auth::user()->hasRole('teacher'))
-                    <li class="{{ request()->routeIs('teacher.*') ? 'active' : '' }}">
-                        <a href="{{ route('teacher') }}">
-                            <i class="fa fa-chalkboard-teacher yellow_color"></i> <span>Dashboard</span>
+               
+                <!-- Admin Dashboard -->
+                @if(Auth::user()->hasRole('admin'))
+                    <li class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                        <a href="{{ route('admin.dashboard') }}">
+                            <i class="fa fa-dashboard yellow_color"></i> <span>Admin Dashboard</span>
                         </a>
                     </li>
                 @endif
-            @endcan
 
- {{-- end of Teacher Default permissions Sidebar--}}
+             
 
-               
 
-            <?php endif; ?>
+
+             
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                {{-- Teacher Default permissions Sidebar--}}
+                <!-- Teacher Dashboard -->
+                @can('dashboard-access')
+                    @if(Auth::user()->hasRole('teacher'))
+                        <li class="{{ request()->routeIs('teacher*') ? 'active' : '' }}">
+                            <a href="{{ route('teacher') }}">
+                                <i class="fa fa-dashboard-teacher yellow_color"></i> <span>Dashboard</span>
+                            </a>
+                        </li>
+                    @endif
+                @endcan
+
+                <!-- Teacher Classroom Management -->
+                @if(Auth::user()->hasRole('teacher'))
+                    <li class="{{ request()->routeIs('teacher.teacher_subjects.*') || request()->routeIs('teacher.*classroom*') ? 'active' : '' }}">
+                        <a href="{{ route('teacher.teacher_subjects.index') }}">
+                            <i class="fa fa-classroom yellow_color"></i> <span>My Classrooms</span>
+                        </a>
+                    </li>
+                @endif
+
+                {{-- end of Teacher Default permissions Sidebar--}}
+
+
+
+
+
+
+                
+
+                   <!-- Content Management - Main Category -->
+                @if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
+                    <li class="{{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'active' : '' }}">
+                        <a href="#contentManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'true' : 'false' }}">
+                            <i class="fa fa-folder yellow_color"></i> <span>Content Management</span>
+                        </a>
+                        <ul class="collapse {{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'show' : '' }}" id="contentManagement">
+                            <!-- Announcements -->
+                            @can('announcements-manage')
+                                <li class="{{ request()->routeIs('announcements.*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.announcements') }}">
+                                        <i class="fa fa-bullhorn"></i> <span>Announcements</span>
+                                    </a>
+                                </li>
+                            @endcan
+    
+                            <!-- Events -->
+                             
+                            @can('events-manage')
+                                <li class="{{ request()->routeIs('events.*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.events') }}">
+                                        <i class="fa fa-calendar"></i> <span>Events</span>
+                                    </a>
+                                </li>
+                            @endcan
+
+                            <!-- Forms -->
+                            @can('forms-manage')
+                                <li class="{{ request()->routeIs('forms.*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.forms') }}">
+                                        <i class="fa fa-file"></i> <span>Forms</span>
+                                    </a>
+                                </li>
+                            @endcan
+                             
+                        </ul>
+                    </li>
+                @endif
+
+
+
+
+
+                   <!-- User Management - Admin Only -->
+                @can('settings-manage')
+                    @if(Auth::user()->hasRole('admin'))
+                        <li class="{{ request()->routeIs('admin.usersmanage') || request()->routeIs('users.*') ? 'active' : '' }}">
+                            <a href="{{ route('admin.usersmanage') }}">
+                                <i class="fa fa-users yellow_color"></i> <span>User Management</span>
+                            </a>
+                        </li>
+                    @endif
+                @endcan
+
+
+
+
+                {{-- Student Default permissions Sidebar--}}
+                <!-- Student Dashboard -->
+                @if(Auth::user()->hasRole('student'))
+                    <li class="{{ request()->routeIs('student.*') ? 'active' : '' }}">
+                        <a href="{{ route('student.dashboard') }}">
+                            <i class="fa fa-graduation-cap yellow_color"></i> <span>Dashboard</span>
+                        </a>
+                    </li>
+                @endif
+                {{-- end of Student Default permissions Sidebar--}}
+
+            @endif
         </ul>
     </div>
-</nav>
-
+</nav>  

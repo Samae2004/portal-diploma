@@ -18,6 +18,7 @@
    <head>
     <!-- Styles -->
       @include('pages.admin.partials.css')
+      @yield('custom-css')
 
       <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
@@ -49,6 +50,8 @@
 
       <!-- JS -->
        @include('pages.admin.partials.js')
+      @yield('custom-js')
+
 
    </body>
 </html>
