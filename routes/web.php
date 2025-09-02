@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EventsController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\FormsController;
+use App\Http\Controllers\StudentManageController;
 use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
@@ -27,7 +28,7 @@ Route::get('/dashboard', function () {
     } elseif ($user->hasRole('teacher')) {
         return redirect()->route('teacher');
     } elseif ($user->hasRole('student')) {
-        return redirect()->route('student.dashboard');
+        return redirect()->route('student.dashboard.index');
     }
     
     return redirect()->route('welcome'); // fallback
@@ -43,17 +44,38 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     
 });
 
-
-
-// Events Route - Use permission instead of role
+//Events Route
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+
+    // Direct events route - accessible as 'admin.events'
     Route::get('/events', [EventsController::class, 'index'])->middleware('can:events-manage')->name('events');
+    
+    // Events group with additional API routes
+    Route::prefix('events')->name('events.')->group(function () {
+        // API Routes for AJAX calls
+        Route::get('/data', [EventsController::class, 'getData'])->name('data');
+        Route::post('/store', [EventsController::class, 'store'])->name('store');
+        Route::put('/update/{id}', [EventsController::class, 'update'])->name('update');
+        Route::delete('/delete/{id}', [EventsController::class, 'destroy'])->name('delete');
+        
+        // Additional API routes
+        Route::get('/upcoming', [EventsController::class, 'upcoming'])->name('upcoming');
+        Route::get('/today', [EventsController::class, 'today'])->name('today');
+        Route::get('/search', [EventsController::class, 'search'])->name('search');
+        Route::get('/month/{year}/{month}', [EventsController::class, 'getMonthData'])->name('month.data');
+        Route::get('/statistics', [EventsController::class, 'getStatistics'])->name('statistics');
+    });
+    
 });
+
 
 // Announcements Route - Use permission instead of role
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/announcements', [AnnouncementsController::class, 'index'])->middleware('can:announcements-manage')->name('announcements');
 });
+
+
+
 
 // Forms Route - Use permission instead of role
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
@@ -86,6 +108,35 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 
+
+// Student-Manage
+Route::middleware(['auth', 'permission:students-manage'])->group(function () {
+    
+    // Main resource routes for students with admin prefix
+    Route::prefix('admin')->group(function () {
+        Route::resource('student-manage', App\Http\Controllers\StudentManageController::class)->names([
+            'index' => 'student-manage.index',
+            'create' => 'student-manage.create', 
+            'store' => 'student-manage.store',
+            'show' => 'student-manage.show',
+            'edit' => 'student-manage.edit',
+            'update' => 'student-manage.update',
+            'destroy' => 'student-manage.destroy'
+        ]);
+
+        // Additional AJAX endpoints for students
+        Route::prefix('student-manage')->name('student-manage.')->group(function () {
+            
+            // Get students by section (AJAX) - matches getBySection method
+            Route::get('section/{section_id}/students', [App\Http\Controllers\StudentManageController::class, 'getBySection'])
+                ->name('by-section');
+            
+            // Bulk actions (AJAX) - matches bulkAction method
+            Route::post('bulk-action', [App\Http\Controllers\StudentManageController::class, 'bulkAction'])
+                ->name('bulk-action');
+        });
+    });
+});
 
 
 
@@ -123,8 +174,8 @@ Route::middleware(['auth', 'role:teacher'])->group(function () {
 // Student-only routes (if needed) 
 Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/student', function () {
-        return view('pages.student.dashboard');
-    })->name('student.dashboard');
+        return view('pages.student.dashboard.index');
+    })->name('student.dashboard.index');
 });
 
 

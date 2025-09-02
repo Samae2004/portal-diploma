@@ -44,7 +44,7 @@ class UsersmanageController extends Controller
             $q->where('name', 'student');
         })->count();
         
-        $recentUsers = User::with('roles')->latest()->take(5)->get();
+        $recentUsers = User::with('roles')->latest()->take(10)->get();
         $allUsers = User::with('roles')->paginate(15); // For full user list if needed
         
         // SIDEBAR DON'T TOUCH
@@ -82,9 +82,9 @@ class UsersmanageController extends Controller
             'recentUsers',
             'allUsers',
             'sidebarData',
-              'user',        // Make sure this is here
-            'roles',       // And this
-            'permissions'  // And this
+              'user',        
+            'roles',   
+            'permissions'  
 
         ));
     }

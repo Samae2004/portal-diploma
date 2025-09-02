@@ -96,6 +96,73 @@
     color: #495057;
 }
 
+/* Section selection styles */
+.section-checkbox {
+    margin-right: 10px;
+}
+
+.section-item {
+    padding: 10px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.section-item:hover {
+    background-color: #f8f9fa;
+    border-color: #007bff;
+}
+
+.section-item.selected {
+    background-color: #e7f3ff;
+    border-color: #007bff;
+}
+
+.section-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-name {
+    font-weight: 600;
+    color: #495057;
+}
+
+.section-details {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.select-all-sections {
+    margin-bottom: 15px;
+}
+
+.sections-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.sections-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sections-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.sections-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.sections-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
 /* Loading state styles */
 .btn.loading {
     pointer-events: none;
@@ -108,6 +175,15 @@
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+
+.selected-sections-count {
+    background: #007bff;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    margin-left: 10px;
 }
 </style>
 
@@ -218,6 +294,74 @@
                                     @enderror
                                     <small class="form-text text-muted">
                                         <i class="fa fa-info-circle"></i> Select the subject for your new classroom
+                                    </small>
+                                </div>
+
+                                <!-- Section Selection -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fa fa-users"></i> Select Sections <span class="text-danger">*</span>
+                                        <span id="selectedCount" class="selected-sections-count" style="display: none;">0 selected</span>
+                                    </label>
+                                    
+                                    @if($sections && $sections->count() > 0)
+                                        <!-- Select All Option -->
+                                        <div class="select-all-sections">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input" id="selectAllSections">
+                                                <label class="custom-control-label" for="selectAllSections">
+                                                    <strong>Select All Sections</strong>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sections List -->
+                                        <div class="sections-container">
+                                            @foreach($sections as $section)
+                                                <div class="section-item" data-section-id="{{ $section->id }}">
+                                                    <div class="custom-control custom-checkbox">
+                                                        <input type="checkbox" 
+                                                               class="custom-control-input section-checkbox" 
+                                                               id="section_{{ $section->id }}" 
+                                                               name="section_ids[]" 
+                                                               value="{{ $section->id }}"
+                                                               {{ in_array($section->id, old('section_ids', [])) ? 'checked' : '' }}>
+                                                        <label class="custom-control-label" for="section_{{ $section->id }}">
+                                                            <div class="section-info">
+                                                                <div>
+                                                                    <div class="section-name">{{ $section->name }}</div>
+                                                                    <div class="section-details">
+                                                                        <i class="fa fa-graduation-cap"></i> Section ID: {{ $section->id }}
+                                                                        @if($section->students_count ?? false)
+                                                                            | <i class="fa fa-user"></i> {{ $section->students_count }} students
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <div class="alert alert-info">
+                                            <i class="fa fa-info-circle"></i> No sections are available. Please contact the administrator to create sections first.
+                                        </div>
+                                    @endif
+
+                                    @error('section_ids')
+                                        <div class="invalid-feedback" style="display: block;">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                    @error('section_ids.*')
+                                        <div class="invalid-feedback" style="display: block;">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                    
+                                    <small class="form-text text-muted">
+                                        <i class="fa fa-info-circle"></i> Select one or more sections for your classroom. Students from selected sections will be able to access this classroom.
                                     </small>
                                 </div>
 
@@ -333,20 +477,20 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-item">
-                                        <h5><i class="fa fa-users text-info"></i> Managing Students</h5>
-                                        <p class="text-muted">After creating your classroom, you can add students, create assignments, and track their progress.</p>
+                                        <h5><i class="fa fa-users text-info"></i> Selecting Sections</h5>
+                                        <p class="text-muted">Choose which sections will have access to this classroom. You can select multiple sections for the same subject.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-item">
                                         <h5><i class="fa fa-shield-alt text-success"></i> Duplicate Prevention</h5>
-                                        <p class="text-muted">The system prevents you from creating multiple classrooms for the same subject to maintain organization.</p>
+                                        <p class="text-muted">The system prevents you from creating multiple classrooms for the same subject-section combination.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-item">
                                         <h5><i class="fa fa-cog text-primary"></i> Next Steps</h5>
-                                        <p class="text-muted">Once created, you can customize your classroom settings, add students, and begin creating course content.</p>
+                                        <p class="text-muted">Once created, you can customize your classroom settings, add assignments, and begin creating course content for the selected sections.</p>
                                     </div>
                                 </div>
                             </div>
@@ -388,6 +532,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const previewDescription = document.getElementById('previewDescription');
     const submitBtn = document.getElementById('submitBtn');
     const duplicateWarning = document.getElementById('duplicateWarning');
+    const selectAllCheckbox = document.getElementById('selectAllSections');
+    const sectionCheckboxes = document.querySelectorAll('.section-checkbox');
+    const selectedCount = document.getElementById('selectedCount');
 
     // Check if elements exist before adding event listeners
     if (!subjectSelect || !submitBtn) {
@@ -395,6 +542,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
+    // Subject selection handling
     subjectSelect.addEventListener('change', function() {
         const selectedOption = this.options[this.selectedIndex];
         
@@ -407,12 +555,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (previewDescription) previewDescription.textContent = selectedOption.getAttribute('data-description') || 'No description available';
             }
             
-            // Enable submit button
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('btn-secondary');
-            submitBtn.classList.add('btn-primary');
-            submitBtn.innerHTML = '<i class="fa fa-save"></i> Create Classroom';
-            
             // Hide duplicate warning for now (you can enhance this with AJAX check)
             if (duplicateWarning) {
                 duplicateWarning.style.display = 'none';
@@ -422,43 +564,132 @@ document.addEventListener('DOMContentLoaded', function() {
             if (previewCard) {
                 previewCard.style.display = 'none';
             }
+        }
+        
+        updateSubmitButton();
+    });
+
+    // Section selection handling
+    function updateSelectedCount() {
+        const checkedSections = document.querySelectorAll('.section-checkbox:checked');
+        const count = checkedSections.length;
+        
+        if (selectedCount) {
+            if (count > 0) {
+                selectedCount.textContent = `${count} selected`;
+                selectedCount.style.display = 'inline';
+            } else {
+                selectedCount.style.display = 'none';
+            }
+        }
+        
+        // Update visual state of section items
+        document.querySelectorAll('.section-item').forEach(item => {
+            const checkbox = item.querySelector('.section-checkbox');
+            if (checkbox && checkbox.checked) {
+                item.classList.add('selected');
+            } else {
+                item.classList.remove('selected');
+            }
+        });
+        
+        updateSubmitButton();
+    }
+
+    // Select All functionality
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            sectionCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            updateSelectedCount();
+        });
+    }
+
+    // Individual section checkbox handling
+    sectionCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateSelectedCount();
             
-            // Disable submit button
+            // Update "Select All" checkbox state
+            if (selectAllCheckbox) {
+                const totalCheckboxes = sectionCheckboxes.length;
+                const checkedCheckboxes = document.querySelectorAll('.section-checkbox:checked').length;
+                
+                if (checkedCheckboxes === totalCheckboxes) {
+                    selectAllCheckbox.checked = true;
+                    selectAllCheckbox.indeterminate = false;
+                } else if (checkedCheckboxes > 0) {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = true;
+                } else {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = false;
+                }
+            }
+        });
+    });
+
+    // Update submit button state
+    function updateSubmitButton() {
+        const hasSubject = subjectSelect.value !== '';
+        const hasSection = document.querySelectorAll('.section-checkbox:checked').length > 0;
+        const canSubmit = hasSubject && hasSection;
+        
+        if (canSubmit) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('btn-secondary');
+            submitBtn.classList.add('btn-primary');
+            submitBtn.innerHTML = '<i class="fa fa-save"></i> Create Classroom';
+        } else {
             submitBtn.disabled = true;
             submitBtn.classList.remove('btn-primary');
             submitBtn.classList.add('btn-secondary');
-            submitBtn.innerHTML = '<i class="fa fa-save"></i> Select a Subject First';
+            
+            if (!hasSubject && !hasSection) {
+                submitBtn.innerHTML = '<i class="fa fa-save"></i> Select Subject & Sections';
+            } else if (!hasSubject) {
+                submitBtn.innerHTML = '<i class="fa fa-save"></i> Select a Subject First';
+            } else if (!hasSection) {
+                submitBtn.innerHTML = '<i class="fa fa-save"></i> Select at Least One Section';
+            }
         }
-    });
+    }
 
     // Form submission handling
     const form = document.getElementById('createClassroomForm');
     if (form) {
         form.addEventListener('submit', function(e) {
+            const hasSubject = subjectSelect.value !== '';
+            const hasSection = document.querySelectorAll('.section-checkbox:checked').length > 0;
+            
+            if (!hasSubject || !hasSection) {
+                e.preventDefault();
+                
+                let message = 'Please ';
+                if (!hasSubject && !hasSection) {
+                    message += 'select a subject and at least one section';
+                } else if (!hasSubject) {
+                    message += 'select a subject';
+                } else if (!hasSection) {
+                    message += 'select at least one section';
+                }
+                message += ' before creating the classroom.';
+                
+                alert(message);
+                return false;
+            }
+            
             // Add loading state
             submitBtn.disabled = true;
             submitBtn.classList.add('loading');
             submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Creating Classroom...';
-            
-            // Optional: Add form validation here
-            if (!subjectSelect.value) {
-                e.preventDefault();
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('loading');
-                submitBtn.innerHTML = '<i class="fa fa-save"></i> Select a Subject First';
-                alert('Please select a subject before creating the classroom.');
-                return false;
-            }
         });
     }
 
-    // Initial state
-    if (!subjectSelect.value) {
-        submitBtn.disabled = true;
-        submitBtn.classList.remove('btn-primary');
-        submitBtn.classList.add('btn-secondary');
-        submitBtn.innerHTML = '<i class="fa fa-save"></i> Select a Subject First';
-    }
+    // Initial state setup
+    updateSelectedCount();
+    updateSubmitButton();
 
     // Auto-dismiss alerts after 5 seconds
     const alerts = document.querySelectorAll('.alert:not(.alert-danger)');

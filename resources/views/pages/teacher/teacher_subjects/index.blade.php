@@ -2,6 +2,21 @@
 
 @section('custom-css')
 <style>
+     <link rel="icon" href="images/fevicon.png" type="/template-admin/image/png" />
+      <!-- bootstrap css -->
+      <link rel="stylesheet" href="/template-admin/css/bootstrap.min.css" />
+      <!-- site css -->
+      <link rel="stylesheet" href="/template-admin/style.css" />
+      <!-- responsive css -->
+      <link rel="stylesheet" href="/template-admin/css/responsive.css" />
+      
+      <!-- select bootstrap -->
+      <link rel="stylesheet" href="/template-admin/css/bootstrap-select.css" />
+      <!-- scrollbar css -->
+      <link rel="stylesheet" href="/template-admin/css/perfect-scrollbar.css" />
+      <!-- custom css -->
+      <link rel="stylesheet" href="/template-admin/css/custom.css" />
+      
 .classroom-card .card {
     transition: transform 0.2s ease-in-out;
 }
@@ -242,6 +257,10 @@
                                                                     @if($classroom->subject->code)
                                                                         <span class="badge badge-info mb-2">{{ $classroom->subject->code }}</span>
                                                                     @endif
+                                                                     @if($classroom->section)
+                                                                    <span class="badge badge-secondary mb-2">{{ $classroom->section->name }}</span>
+                                                                    @endif
+                                                                    
                                                                 </div>
                                                                 <p class="card-text text-muted">
                                                                     {{ Str::limit($classroom->subject->description ?? 'No description available', 100) }}
