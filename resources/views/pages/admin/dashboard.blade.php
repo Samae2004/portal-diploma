@@ -21,6 +21,7 @@
 
 @endsection
 @section('custom-js')
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <!-- Popper.js (required for Bootstrap 4 modals and dropdowns) -->
@@ -33,6 +34,8 @@
 <script src="/template-admin/js/perfect-scrollbar.min.js"></script>
 <script src="/template-admin/js/bootstrap-select.js"></script>
 <script src="/template-admin/js/custom.js"></script>
+
+
 
 
 

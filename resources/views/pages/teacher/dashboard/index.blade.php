@@ -124,7 +124,7 @@
                 <div class="white_shd full margin_bottom_30">
                     <div class="full graph_head">
                         <div class="heading1 margin_0 text-center">
-                            <i class="fa fa-chalkboard-teacher fa-2x text-primary mb-2"></i>
+                            <i class="fa fa-building fa-2x text-primary mb-2"></i>
                             <h3 class="text-primary">{{ $totalClassrooms }}</h3>
                             <p class="mb-0">My Classrooms</p>
                         </div>
@@ -186,7 +186,7 @@
                                 </div>
                                 <div class="col-md-3 mb-3">
                                     <a href="{{ route('teacher.teacher_subjects.index') }}" class="btn btn-info btn-block btn-lg">
-                                        <i class="fa fa-chalkboard-teacher"></i><br>
+                                        <i class="fa fa-building"></i><br>
                                         Manage Classrooms
                                     </a>
                                 </div>
@@ -198,7 +198,7 @@
                                 </div>
                                 <div class="col-md-3 mb-3">
                                     <a href="#" class="btn btn-warning btn-block btn-lg">
-                                        <i class="fa fa-file-alt"></i><br>
+                                        <i class="fa fa-file-archive-o"></i><br>
                                         Create Assignment
                                     </a>
                                 </div>

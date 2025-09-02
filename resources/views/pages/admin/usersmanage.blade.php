@@ -1,6 +1,30 @@
 @extends('pages.admin.layout')
 
+@section('custom-css')
 
+<style>
+
+
+/* Custom scrollbar styling (optional) */
+.table-responsive-sm::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-responsive-sm::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive-sm::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-responsive-sm::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+</style>
+@endsection
 
 @section('content')
 
@@ -83,61 +107,66 @@
 
 
 
-    {{--4 Recent Users --}}
-    <div class="row column1">
-        <div class="col-md-12">
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>Recent Users</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="table-responsive-sm">
-                                <table class="table table-striped projects">
-                                    <thead class="thead-dark">
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Email</th>
-                                            <th>Role</th>
-                                            <th>Created</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($recentUsers as $recentUser)
-                                        <tr>
-                                            <td>{{ $recentUser->name }}</td>
-                                            <td>{{ $recentUser->email }}</td>
-                                            <td>
-                                                @if($recentUser->roles->count() > 0)
-                                                    <span class="badge badge-primary">{{ ucfirst($recentUser->roles->first()->name) }}</span>
-                                                @else
-                                                    <span class="badge badge-secondary">No Role</span>
-                                                @endif
-                                            </td>
-                                            <td>{{ $recentUser->created_at->format('M d, Y') }}</td>
-                                            <td>
-                                              <a href="{{ route('admin.usersmanage', ['edit_user' => $recentUser->id]) }}"
-                                                    class="btn btn-warning btn-sm"
-                                                    onclick="event.preventDefault(); openEditModal({{ $recentUser->id }});">
-                                                        <i class="fa fa-edit"></i>
-                                              </a>
 
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
+
+
+
+
+    {{--4 Recent Users --}}
+<div class="row column1">
+    <div class="col-md-12">
+        <div class="white_shd full margin_bottom_30">
+            <div class="full graph_head">
+                <div class="heading1 margin_0">
+                    <h2>Recent Users</h2>
+                </div>
+            </div>
+            <div class="full price_table padding_infor_info">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <!-- Option 1: Scrollable table container with fixed height -->
+                        <div class="table-responsive-sm" style="max-height: 400px; overflow-y: auto; border: 1px solid #dee2e6;">
+                            <table class="table table-striped projects mb-0">
+                                <thead class="thead-dark" style="position: sticky; top: 0; z-index: 10;">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Created</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($recentUsers as $recentUser)
+                                    <tr>
+                                        <td>{{ $recentUser->name }}</td>
+                                        <td>{{ $recentUser->email }}</td>
+                                        <td>
+                                            @if($recentUser->roles->count() > 0)
+                                                <span class="badge badge-primary">{{ ucfirst($recentUser->roles->first()->name) }}</span>
+                                            @else
+                                                <span class="badge badge-secondary">No Role</span>
+                                            @endif
+                                        </td>
+                                        <td>{{ $recentUser->created_at->format('M d, Y') }}</td>
+                                        <td>
+                                          <a href="{{ route('admin.usersmanage', ['edit_user' => $recentUser->id]) }}"
+                                                class="btn btn-warning btn-sm"
+                                                onclick="event.preventDefault(); openEditModal({{ $recentUser->id }});">
+                                                    <i class="fa fa-edit"></i>
+                                          </a>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
     {{-- End of Recent Users --}}
 
@@ -1067,4 +1096,6 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
      <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 {{--Script for Batch Download --}}
+
+
 @endsection
