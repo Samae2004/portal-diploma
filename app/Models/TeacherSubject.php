@@ -24,5 +24,12 @@ class TeacherSubject extends Model
     {
         return $this->belongsTo(User::class, 'teacher_id');
     }
+
+    // Al Projects
+    public function projects()
+    {
+        return $this->hasMany(Project::class, 'teacher_subject_id');
+    }
+
     
 }

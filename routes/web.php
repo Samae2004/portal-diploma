@@ -9,6 +9,8 @@ use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TeacherSubjectsController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectFileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -114,7 +116,21 @@ Route::middleware(['auth', 'role:teacher'])->group(function () {
 // AL's Teacher Routes end.
 
 
+// AL's Teacher Project Routes
+Route::prefix('teacher-subjects/{teacherSubject}')->group(function () {
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+});
 
+Route::get('/teacher-subjects/{teacherSubject}/projects/{project}', [ProjectController::class, 'show'])
+    ->name('projects.show');
+// AL's Teacher Project Routes end.
+
+
+Route::prefix('project-files')->group(function() {
+    Route::get('{file}/edit', [ProjectFileController::class, 'edit'])->name('project-files.edit');
+    Route::put('{file}', [ProjectFileController::class, 'update'])->name('project-files.update');
+});
 
 
 
