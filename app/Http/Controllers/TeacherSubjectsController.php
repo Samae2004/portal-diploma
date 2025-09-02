@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TeacherSubject; // Model for teacher_subjects
 use App\Models\Subject; // Model for subjects
+use App\Models\Section; // Model for Sections
 use Illuminate\Support\Str;
 
 /**
@@ -18,6 +19,8 @@ class TeacherSubjectsController extends Controller
      * Route: GET /classroom
      * Name: teacher.teacher_subjects.index
      */
+
+    
     public function index()
     {
         $teacherId = Auth::id();
@@ -36,7 +39,9 @@ class TeacherSubjectsController extends Controller
     public function create()
     {
         $subjects = Subject::all(); // Get all subjects
-        return view('pages.teacher.teacher_subjects.create', compact('subjects'));
+        $sections = Section::withCount('students')->get();
+    
+        return view('pages.teacher.teacher_subjects.create', compact('subjects','sections'));
     }
 
     /**
@@ -48,6 +53,8 @@ class TeacherSubjectsController extends Controller
     {
         $request->validate([
             'subject_id' => 'required|exists:subjects,id',
+             'section_ids' => 'required|array|min:1',
+                'section_ids.*' => 'exists:sections,id',
         ], [
             'subject_id.required' => 'Please select a subject for the classroom.',
             'subject_id.exists' => 'The selected subject is invalid.',
@@ -101,6 +108,9 @@ class TeacherSubjectsController extends Controller
                                   ->where('id', $id)
                                   ->where('teacher_id', $teacherId)
                                   ->firstOrFail();
+
+
+                                  
 
         return view('pages.teacher.teacher_subjects.class', compact('classroom'));
     }

@@ -146,6 +146,9 @@
 <script src="/template-admin/js/bootstrap-select.js"></script>
 <script src="/template-admin/js/custom.js"></script>
 
+
+
+{{-- Content Management Script --}}
 <script>
     // Keep Content Management menu open when on announcements page
     document.addEventListener('DOMContentLoaded', function() {
@@ -170,5 +173,7 @@
         }
     });
 </script>
+{{-- Content Management Script --}}
+
 
 @endsection

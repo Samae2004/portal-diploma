@@ -15,6 +15,7 @@
 
 
 <nav id="sidebar">
+
     <div class="sidebar_blog_1">
         <div class="sidebar-header">
             <div class="logo_section">
@@ -32,6 +33,8 @@
             </div>
         </div>
     </div>
+
+
     <div class="sidebar_blog_2">
         <!-- Role Display -->
         @if(Auth::check())
@@ -66,7 +69,7 @@
                 @if(Auth::user()->hasRole('admin'))
                     <li class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <a href="{{ route('admin.dashboard') }}">
-                            <i class="fa fa-dashboard yellow_color"></i> <span>Admin Dashboard</span>
+                            <i class="fa fa-home yellow_color"></i> <span>Admin Dashboard</span>
                         </a>
                     </li>
                 @endif
@@ -75,19 +78,7 @@
 
 
 
-             
-
-
-
-
-
-
-
-
-
-
-
-
+            
 
 
 
@@ -97,7 +88,7 @@
                     @if(Auth::user()->hasRole('teacher'))
                         <li class="{{ request()->routeIs('teacher*') ? 'active' : '' }}">
                             <a href="{{ route('teacher') }}">
-                                <i class="fa fa-dashboard-teacher yellow_color"></i> <span>Dashboard</span>
+                                <i class="fa fa-home yellow_color"></i> <span>Dashboard</span>
                             </a>
                         </li>
                     @endif
@@ -107,7 +98,7 @@
                 @if(Auth::user()->hasRole('teacher'))
                     <li class="{{ request()->routeIs('teacher.teacher_subjects.*') || request()->routeIs('teacher.*classroom*') ? 'active' : '' }}">
                         <a href="{{ route('teacher.teacher_subjects.index') }}">
-                            <i class="fa fa-classroom yellow_color"></i> <span>My Classrooms</span>
+                            <i class="fa fa-building yellow_color"></i> <span>My Classrooms</span>
                         </a>
                     </li>
                 @endif
@@ -119,8 +110,7 @@
 
 
 
-                
-
+            
                    <!-- Content Management - Main Category -->
                 @if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
                     <li class="{{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'active' : '' }}">
@@ -162,6 +152,19 @@
 
 
 
+                
+<!-- Students Management -->
+                @can('students-manage')
+                    <li class="{{ request()->routeIs('student-manage.*') ? 'active' : '' }}">
+                        <a href="{{ route('student-manage.index') }}">
+                            <i class="fa fa-graduation-cap yellow_color"></i> <span>Students Management</span>
+                        </a>
+                    </li>
+                @endcan  
+
+                   
+
+
 
 
                    <!-- User Management - Admin Only -->
@@ -182,7 +185,7 @@
                 <!-- Student Dashboard -->
                 @if(Auth::user()->hasRole('student'))
                     <li class="{{ request()->routeIs('student.*') ? 'active' : '' }}">
-                        <a href="{{ route('student.dashboard') }}">
+                        <a href="{{ route('student.dashboard.index') }}">
                             <i class="fa fa-graduation-cap yellow_color"></i> <span>Dashboard</span>
                         </a>
                     </li>
