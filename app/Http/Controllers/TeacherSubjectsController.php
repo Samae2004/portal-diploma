@@ -103,8 +103,8 @@ class TeacherSubjectsController extends Controller
     {
         $teacherId = Auth::id();
         
-        // Ensure teacher can only view their own classrooms
-        $classroom = TeacherSubject::with('subject')
+        // Ensure teacher can only view their own classrooms (with projects -> AL)
+        $classroom = TeacherSubject::with(['subject', 'projects'])   
                                   ->where('id', $id)
                                   ->where('teacher_id', $teacherId)
                                   ->firstOrFail();
