@@ -15,11 +15,14 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Create Essential Permissions (23 permissions)
         $permissions = [
-            // User Management (4 permissions)
+            // Basic Access (2 permissions)
+            'dashboard-access',
+            'profile-manage',
+            // User Management (3 permissions)
             'users-manage',
             'users-view-all', 
             'users-assign-roles',
-            'students-manage',
+            
             
             // Project Management (6 permissions)
             'projects-view-all',
@@ -29,10 +32,12 @@ class RolesAndPermissionsSeeder extends Seeder
             'project-files-manage',
             'project-files-view-all',
             
-            // Academic Management (3 permissions)
+            // Academic Management (5 permissions)
+            'classrooms',
             'subjects-manage',
             'sections-manage',
             'batch-upload-students',
+            'students-manage',
             
             // Content Management (5 permissions)
             'announcements-manage',
@@ -47,9 +52,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'analytics-view',
             'system-admin',
             
-            // Basic Access (2 permissions)
-            'dashboard-access',
-            'profile-manage',
+            
         ];
 
         // Create all permissions
@@ -70,12 +73,12 @@ class RolesAndPermissionsSeeder extends Seeder
             'subjects-manage', 'sections-manage', 'batch-upload-students',
             'announcements-manage', 'events-manage', 'forms-manage', 'content-publish', 'reactions-moderate',
             'settings-manage', 'reports-access', 'analytics-view', 'system-admin',
-            'dashboard-access', 'profile-manage'
+            'dashboard-access', 'profile-manage','classrooms'
         ];
 
         // TEACHER PERMISSIONS - Academic focused (11 permissions)
         $teacherPermissions = [
-            'students-manage',
+            'students-manage','classrooms',
             'projects-view-all', 'projects-manage', 'projects-approve', 'projects-grade',
             'project-files-manage', 'project-files-view-all', 
             'sections-manage',

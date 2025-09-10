@@ -38,6 +38,7 @@
         </div>
     </div>
     {{-- end of Title --}}
+    
 
     
     {{--2 Dashboard Stats --}}
@@ -150,7 +151,7 @@
                                         </td>
                                         <td>{{ $recentUser->created_at->format('M d, Y') }}</td>
                                         <td>
-                                          <a href="{{ route('admin.usersmanage', ['edit_user' => $recentUser->id]) }}"
+                                          <a href="{{ route('pages.admin.usersmanage', ['edit_user' => $recentUser->id]) }}"
                                                 class="btn btn-warning btn-sm"
                                                 onclick="event.preventDefault(); openEditModal({{ $recentUser->id }});">
                                                     <i class="fa fa-edit"></i>
@@ -196,7 +197,7 @@
                     @endif
 
                     <!-- BEGIN: Original Form -->
-             <form action="{{ route('admin.users.update', $user->id) }}" method="POST" class="p-4">
+             <form action="{{ route('pages.admin.users.update', $user->id) }}" method="POST" class="p-4">
                         @csrf
                         @method('PUT')
                                     
@@ -292,12 +293,7 @@
                                                                 {{ in_array('users-assign-roles', old('permissions', $userPermissions)) ? 'checked' : '' }}>
                                                             <label class="form-check-label" for="users-assign-roles" style="font-size: 14px;">users-assign-roles</label>
                                                         </div>
-                                                        <div class="form-check mb-1">
-                                                            <input class="form-check-input" type="checkbox" name="permissions[]" 
-                                                                value="students-manage" id="students-manage"
-                                                                {{ in_array('students-manage', old('permissions', $userPermissions)) ? 'checked' : '' }}>
-                                                            <label class="form-check-label" for="students-manage" style="font-size: 14px;">students-manage</label>
-                                                        </div>
+                                                        
                                                     </div>
 
                                                     {{-- Project Management Permissions --}}
@@ -346,10 +342,23 @@
                                                         <h6 class="text-warning" style="font-size: 15px;">🎓 Academic Management</h6>
                                                         <div class="form-check mb-1">
                                                             <input class="form-check-input" type="checkbox" name="permissions[]" 
+                                                                value="students-manage" id="students-manage"
+                                                                {{ in_array('students-manage', old('permissions', $userPermissions)) ? 'checked' : '' }}>
+                                                            <label class="form-check-label" for="students-manage" style="font-size: 14px;">Classrooms</label>
+                                                        </div>
+                                                          <div class="form-check mb-1">
+                                                            <input class="form-check-input" type="checkbox" name="permissions[]" 
+                                                                value="students-manage" id="students-manage"
+                                                                {{ in_array('students-manage', old('permissions', $userPermissions)) ? 'checked' : '' }}>
+                                                            <label class="form-check-label" for="students-manage" style="font-size: 14px;">students-manage</label>
+                                                        </div>
+                                                        <div class="form-check mb-1">
+                                                            <input class="form-check-input" type="checkbox" name="permissions[]" 
                                                                 value="subjects-manage" id="subjects-manage"
                                                                 {{ in_array('subjects-manage', old('permissions', $userPermissions)) ? 'checked' : '' }}>
                                                             <label class="form-check-label" for="subjects-manage" style="font-size: 14px;">subjects-manage</label>
                                                         </div>
+                                                      
                                                         <div class="form-check mb-1">
                                                             <input class="form-check-input" type="checkbox" name="permissions[]" 
                                                                 value="sections-manage" id="sections-manage"

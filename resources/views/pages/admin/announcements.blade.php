@@ -1,6 +1,8 @@
 @extends('pages.admin.layout')
 
+
 @section('content')
+       
     {{--1 Page Title --}}
         <div class="row column_title">
             <div class="col-md-12">
@@ -12,9 +14,8 @@
     {{-- end of Title --}}
 
 
-
     {{-- Announcements Content --}}
-        <div class="row">
+        <div class="row" >
             <div class="col-md-12">
                 <div class="white_shd full margin_bottom_30">
                     <div class="full graph_head">

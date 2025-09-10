@@ -17,7 +17,7 @@
       <meta name="keywords" content="">
       <meta name="description" content="">
       <meta name="author" content="">
-
+ 
       <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.template/js/1.4.2/respond.min.js"></script>-->
@@ -30,6 +30,8 @@
    <body class="dashboard dashboard_1">
       <div class="full_container">
          <div class="inner_container">
+            {{-- {{ Route::currentRouteName() }}for testing what route are you in  --}}
+
             <!-- Sidebar  -->
                      @include('pages.admin.partials.sidebar')
             <!-- end sidebar -->
@@ -43,15 +45,15 @@
                <!-- dashboard inner -->
 
                <div class="midde_cont">
-                 <div class="container-fluid">
-                     @yield('content')
-                  </div>
+                     <div class="container-fluid">
+                           @yield('content')
+                     </div>
                   </div>
 
-                  <!-- footer -->
-                  <div class="container-fluid">
-                     @include('pages.admin.partials.footer')
-                  </div>
+                      <!-- footer -->
+                     <div class="container-fluid">
+                        @include('pages.admin.partials.footer')
+                     </div>
                </div>
                <!-- end dashboard inner -->
 

@@ -62,13 +62,13 @@
             @if(Auth::check())
                 @php $user = Auth::user(); @endphp
 
-                {{-- Admin Default permissions Sidebar--}}
+                {{-- Admin permissions Sidebar--}}
 
                
                 <!-- Admin Dashboard -->
                 @if(Auth::user()->hasRole('admin'))
                     <li class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                        <a href="{{ route('admin.dashboard') }}">
+                        <a href="{{ route('pages.admin.dashboard') }}">
                             <i class="fa fa-home yellow_color"></i> <span>Admin Dashboard</span>
                         </a>
                     </li>
@@ -82,7 +82,7 @@
 
 
 
-                {{-- Teacher Default permissions Sidebar--}}
+            
                 <!-- Teacher Dashboard -->
                 @can('dashboard-access')
                     @if(Auth::user()->hasRole('teacher'))
@@ -94,7 +94,9 @@
                     @endif
                 @endcan
 
-                <!-- Teacher Classroom Management -->
+
+
+                <!-- Teacher Classroom Management --> 
                 @if(Auth::user()->hasRole('teacher'))
                     <li class="{{ request()->routeIs('teacher.teacher_subjects.*') || request()->routeIs('teacher.*classroom*') ? 'active' : '' }}">
                         <a href="{{ route('teacher.teacher_subjects.index') }}">
@@ -102,7 +104,6 @@
                         </a>
                     </li>
                 @endif
-
                 {{-- end of Teacher Default permissions Sidebar--}}
 
 
@@ -111,49 +112,50 @@
 
 
             
-                   <!-- Content Management - Main Category -->
-                @if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
-                    <li class="{{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'active' : '' }}">
-                        <a href="#contentManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'true' : 'false' }}">
-                            <i class="fa fa-folder yellow_color"></i> <span>Content Management</span>
-                        </a>
-                        <ul class="collapse {{ request()->routeIs(['announcements.*', 'events.*', 'forms.*']) ? 'show' : '' }}" id="contentManagement">
-                            <!-- Announcements -->
-                            @can('announcements-manage')
-                                <li class="{{ request()->routeIs('announcements.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.announcements') }}">
-                                        <i class="fa fa-bullhorn"></i> <span>Announcements</span>
-                                    </a>
-                                </li>
-                            @endcan
-    
-                            <!-- Events -->
-                             
-                            @can('events-manage')
-                                <li class="{{ request()->routeIs('events.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.events') }}">
-                                        <i class="fa fa-calendar"></i> <span>Events</span>
-                                    </a>
-                                </li>
-                            @endcan
+                {{-- Content Management --}}
+@if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
+    <li class="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'active' : '' }}">
+        <a href="#contentManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'true' : 'false' }}">
+            <i class="fa fa-folder yellow_color"></i> <span>Content Management</span>
+        </a>
+        <ul class="collapse {{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'show' : '' }}" id="contentManagement">
+            <!-- Announcements -->
+            @can('announcements-manage')
+                <li class="{{ request()->routeIs('pages.admin.announcements*') ? 'active' : '' }}">
+                    <a href="{{ route('pages.admin.announcements') }}">
+                        <i class="fa fa-bullhorn"></i> <span>Announcements</span>
+                    </a>
+                </li>
+            @endcan
 
-                            <!-- Forms -->
-                            @can('forms-manage')
-                                <li class="{{ request()->routeIs('forms.*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.forms') }}">
-                                        <i class="fa fa-file"></i> <span>Forms</span>
-                                    </a>
-                                </li>
-                            @endcan
-                             
-                        </ul>
-                    </li>
-                @endif
+            <!-- Events -->
+            @can('events-manage')
+                <li class="{{ request()->routeIs('pages.admin.events*') ? 'active' : '' }}">
+                    <a href="{{ route('pages.admin.events') }}">
+                        <i class="fa fa-calendar"></i> <span>Events</span>
+                    </a>
+                </li>
+            @endcan
+
+            <!-- Forms -->
+            @can('forms-manage')
+                <li class="{{ request()->routeIs('pages.admin.forms*') ? 'active' : '' }}">
+                    <a href="{{ route('pages.admin.forms') }}">
+                        <i class="fa fa-file"></i> <span>Forms</span>
+                    </a>
+                </li>
+            @endcan
+             
+        </ul>
+    </li>
+@endif
+{{--end of Content Management --}}
+
 
 
 
                 
-<!-- Students Management -->
+                {{--Students Management  --}}
                 @can('students-manage')
                     <li class="{{ request()->routeIs('student-manage.*') ? 'active' : '' }}">
                         <a href="{{ route('student-manage.index') }}">
@@ -161,6 +163,69 @@
                         </a>
                     </li>
                 @endcan  
+                {{--end Students Management  --}}
+
+
+
+
+
+                <!-- Project Management Menu -->
+                @if(auth()->user()->can('projects-manage') || auth()->user()->can('projects-view-all') || auth()->user()->can('projects-approve') || auth()->user()->can('projects-grade') || auth()->user()->can('project-files-manage') || auth()->user()->can('project-files-view-all'))
+                    <li class="{{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'active' : '' }}">
+                        <a href="#projectManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'true' : 'false' }}">
+                            <i class="fa fa-tasks yellow_color"></i> <span>Project Management</span>
+                        </a>
+                        <ul class="collapse {{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'show' : '' }}" id="projectManagement">
+                            
+                            <!-- All Projects -->
+                            @if(auth()->user()->can('projects-manage') || auth()->user()->can('projects-view-all'))
+                                <li class="{{ request()->routeIs('pages.admin.projects.index') ? 'active' : '' }}">
+                                    <a href="{{ route('pages.admin.projects.index') }}">
+                                        <i class="fa fa-list"></i> <span>All Projects</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                            <!-- Create Project -->
+                            @can('projects-manage')
+                                <li class="{{ request()->routeIs('pages.admin.projects.create') ? 'active' : '' }}">
+                                    <a href="{{ route('pages.admin.projects.create') }}">
+                                        <i class="fa fa-plus"></i> <span>Create Project</span>
+                                    </a>
+                                </li>
+                            @endcan
+
+                            <!-- Pending Approvals -->
+                            @can('projects-approve')
+                                <li class="{{ request()->routeIs('pages.admin.projects.pending-approval') ? 'active' : '' }}">
+                                    <a href="{{ route('pages.admin.projects.pending-approval') }}">
+                                        <i class="fa fa-clock-o"></i> <span>Pending Approvals</span>
+                                    </a>
+                                </li>
+                            @endcan
+
+                            <!-- Grading -->
+                            @can('projects-grade')
+                                <li class="{{ request()->routeIs('pages.admin.projects.grading') ? 'active' : '' }}">
+                                    <a href="{{ route('pages.admin.projects.grading') }}">
+                                        <i class="fa fa-star"></i> <span>Project Grading</span>
+                                    </a>
+                                </li>
+                            @endcan
+
+                            <!-- Project Files -->
+                            @if(auth()->user()->can('project-files-manage') || auth()->user()->can('project-files-view-all'))
+                                <li class="{{ request()->routeIs('pages.admin.projects.project-files') ? 'active' : '' }}">
+                                    <a href="{{ route('pages.admin.projects.project-files') }}">
+                                        <i class="fa fa-folder-open"></i> <span>Project Files</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                        </ul>
+                    </li>
+                @endif
+                {{-- End of Project Management --}}
 
                    
 
@@ -171,7 +236,7 @@
                 @can('settings-manage')
                     @if(Auth::user()->hasRole('admin'))
                         <li class="{{ request()->routeIs('admin.usersmanage') || request()->routeIs('users.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.usersmanage') }}">
+                            <a href="{{ route('pages.admin.usersmanage') }}">
                                 <i class="fa fa-users yellow_color"></i> <span>User Management</span>
                             </a>
                         </li>
@@ -185,12 +250,15 @@
                 <!-- Student Dashboard -->
                 @if(Auth::user()->hasRole('student'))
                     <li class="{{ request()->routeIs('student.*') ? 'active' : '' }}">
-                        <a href="{{ route('student.dashboard.index') }}">
+                        <a href="{{ route('pages.student.dashboard.index') }}">
                             <i class="fa fa-graduation-cap yellow_color"></i> <span>Dashboard</span>
                         </a>
                     </li>
                 @endif
                 {{-- end of Student Default permissions Sidebar--}}
+
+
+
 
             @endif
         </ul>

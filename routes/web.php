@@ -10,8 +10,11 @@ use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TeacherSubjectsController;
-use App\Http\Controllers\ProjectController;
-use App\Http\Controllers\ProjectFileController;
+use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\ProjectFilesController;
+
+
+
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,7 +29,7 @@ Route::get('/dashboard', function () {
     $user = Auth::user();
     
     if ($user->hasRole('admin')) {
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('pages.admin.dashboard');
     } elseif ($user->hasRole('teacher')) {
         return redirect()->route('teacher');
     } elseif ($user->hasRole('student')) {
@@ -42,14 +45,14 @@ Route::get('/dashboard', function () {
 
 // Admin Route
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('pages.admin.dashboard');
     
 });
 
 //Events Route
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
 
-    // Direct events route - accessible as 'admin.events'
+    // Direct events route - accessible as 'pages.admin.events'
     Route::get('/events', [EventsController::class, 'index'])->middleware('can:events-manage')->name('events');
     
     // Events group with additional API routes
@@ -72,17 +75,240 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
 
 // Announcements Route - Use permission instead of role
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
     Route::get('/announcements', [AnnouncementsController::class, 'index'])->middleware('can:announcements-manage')->name('announcements');
 });
 
 
 
-
 // Forms Route - Use permission instead of role
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
     Route::get('/forms', [FormsController::class, 'index'])->middleware('can:forms-manage')->name('forms');
 });
+
+
+
+    
+
+// Project Management Routes - Compatible with Created Controllers
+
+
+// Project Management Routes - Compatible with Created Controllers
+Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
+    
+    // Projects Routes
+    Route::prefix('projects')->name('projects.')->group(function () {
+        
+        // All Projects - Main listing page
+        Route::get('/', [ProjectsController::class, 'index'])
+            ->middleware('can:projects-manage,projects-view-all')
+            ->name('index');
+        
+        // Create Project
+        Route::get('/create', [ProjectsController::class, 'create'])
+            ->middleware('can:projects-manage')
+            ->name('create');
+        
+        // Store Project
+        Route::post('/', [ProjectsController::class, 'store'])
+            ->middleware('can:projects-manage')
+            ->name('store');
+        
+        // Pending Approvals - Special page for projects awaiting approval
+        Route::get('/pending-approval', [ProjectsController::class, 'pendingApproval'])
+            ->middleware('can:projects-approve')
+            ->name('pending-approval');
+        
+        // Grading - Special page for grading projects
+        Route::get('/grading', [ProjectsController::class, 'grading'])
+            ->middleware('can:projects-grade')
+            ->name('grading');
+        
+        // Project Files - Main project files page (matches sidebar route)
+        Route::get('/project-files', [ProjectFilesController::class, 'index'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('project-files');
+        
+        // Alternative route name for backward compatibility
+        Route::get('/files', [ProjectFilesController::class, 'index'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('files.index');
+        
+        // Show specific project
+        Route::get('/{id}', [ProjectsController::class, 'show'])
+            ->middleware('can:projects-manage,projects-view-all')
+            ->name('show');
+        
+        // Edit Project
+        Route::get('/{id}/edit', [ProjectsController::class, 'edit'])
+            ->middleware('can:projects-manage')
+            ->name('edit');
+        
+        // Update Project
+        Route::put('/{id}', [ProjectsController::class, 'update'])
+            ->middleware('can:projects-manage')
+            ->name('update');
+        
+        // Delete Project
+        Route::delete('/{id}', [ProjectsController::class, 'destroy'])
+            ->middleware('can:projects-manage')
+            ->name('destroy');
+        
+        // Approve Project
+        Route::post('/{id}/approve', [ProjectsController::class, 'approve'])
+            ->middleware('can:projects-approve')
+            ->name('approve');
+        
+        // Reject Project
+        Route::post('/{id}/reject', [ProjectsController::class, 'reject'])
+            ->middleware('can:projects-approve')
+            ->name('reject');
+        
+        // Grade Project
+        Route::post('/{id}/grade', [ProjectsController::class, 'grade'])
+            ->middleware('can:projects-grade')
+            ->name('grade');
+        
+        // Team Management
+        Route::post('/{id}/team/add', [ProjectsController::class, 'addTeamMember'])
+            ->middleware('can:projects-manage')
+            ->name('team.add');
+        
+        Route::delete('/{id}/team/{userId}/remove', [ProjectsController::class, 'removeTeamMember'])
+            ->middleware('can:projects-manage')
+            ->name('team.remove');
+        
+        // Progress Updates
+        Route::post('/{id}/progress', [ProjectsController::class, 'updateProgress'])
+            ->middleware('can:projects-manage')
+            ->name('progress.update');
+        
+        // Project Status Updates
+        Route::post('/{id}/status', [ProjectsController::class, 'updateStatus'])
+            ->middleware('can:projects-manage,projects-approve')
+            ->name('status.update');
+        
+        // AJAX/API Routes for projects
+        Route::get('/data/list', [ProjectsController::class, 'getData'])
+            ->middleware('can:projects-manage,projects-view-all')
+            ->name('data');
+        
+        Route::get('/search/results', [ProjectsController::class, 'search'])
+            ->middleware('can:projects-manage,projects-view-all')
+            ->name('search');
+        
+        Route::get('/statistics/dashboard', [ProjectsController::class, 'getStatistics'])
+            ->middleware('can:projects-manage,projects-view-all')
+            ->name('statistics');
+        
+        // Project Files within Projects (alternative route structure)
+        Route::get('/{projectId}/files', [ProjectFilesController::class, 'getByProject'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('files');
+        
+    });
+    
+
+
+
+    // Project Files Routes (separate from projects for cleaner organization)
+    Route::prefix('project-files')->name('project-files.')->group(function () {
+        
+        // All Project Files - accessible to users who can manage or view all project files
+        Route::get('/', [ProjectFilesController::class, 'index'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('index');
+        
+        // Show specific file
+        Route::get('/{id}', [ProjectFilesController::class, 'show'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('show');
+        
+        // Upload file
+        Route::post('/upload', [ProjectFilesController::class, 'upload'])
+            ->middleware('can:project-files-manage')
+            ->name('upload');
+        
+        // Download file
+        Route::get('/{id}/download', [ProjectFilesController::class, 'download'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('download');
+        
+        // Delete file
+        Route::delete('/{id}/delete', [ProjectFilesController::class, 'destroy'])
+            ->middleware('can:project-files-manage')
+            ->name('delete');
+        
+        // Get files by project
+        Route::get('/project/{projectId}', [ProjectFilesController::class, 'getByProject'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('by-project');
+        
+        // API Routes for AJAX calls
+        Route::get('/data/list', [ProjectFilesController::class, 'getData'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('data');
+        
+        Route::get('/search/results', [ProjectFilesController::class, 'search'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('search');
+        
+        Route::get('/types/list', [ProjectFilesController::class, 'getFileTypes'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('types');
+    });
+
+});
+
+
+
+// Teacher specific routes
+Route::middleware(['auth'])->prefix('teacher')->name('teacher.')->group(function () {
+    
+    // Teacher can view projects they're assigned to or created
+    Route::get('/projects', [ProjectsController::class, 'teacherProjects'])
+        ->middleware('can:projects-manage,projects-view-all')
+        ->name('projects');
+    
+    // Teacher grading interface
+    Route::get('/grading', [ProjectsController::class, 'teacherGrading'])
+        ->middleware('can:projects-grade')
+        ->name('grading');
+        
+});
+
+
+
+
+
+
+// Student specific routes
+Route::middleware(['auth'])->prefix('student')->name('student.')->group(function () {
+    
+    // Student can view their own projects
+    Route::get('/projects', [ProjectsController::class, 'studentProjects'])
+        ->name('projects');
+    
+    // Student can view project files they have access to
+    Route::get('/project-files', [ProjectFilesController::class, 'studentFiles'])
+        ->name('project-files');
+        
+});
+
+
+
+
+
+
+Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
+    Route::prefix('projects')->name('projects.')->group(function () {
+        // Add this specific route for your sidebar
+        Route::get('/project-files', [ProjectFilesController::class, 'index'])
+            ->middleware('can:project-files-manage,project-files-view-all')
+            ->name('project-files');
+    });
+});
+
 
 
 
@@ -91,7 +317,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
 
 // User Management Routes
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('pages.admin.')->group(function () {
     
     // Main users management page
     Route::get('/users-manage', [UsersmanageController::class, 'usersManage'])->name('usersmanage');
@@ -108,6 +334,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Modal routes
     Route::get('/users/create-modal', [UsersmanageController::class, 'createUserModal'])->name('users.create-modal');
 });
+
+
+
 
 
 
@@ -168,20 +397,6 @@ Route::middleware(['auth', 'role:teacher'])->group(function () {
 
 
 // AL's Teacher Project Routes
-Route::prefix('teacher-subjects/{teacherSubject}')->group(function () {
-    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
-    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
-});
-
-Route::get('/teacher-subjects/{teacherSubject}/projects/{project}', [ProjectController::class, 'show'])
-    ->name('projects.show');
-// AL's Teacher Project Routes end.
-
-
-Route::prefix('project-files')->group(function() {
-    Route::get('{file}/edit', [ProjectFileController::class, 'edit'])->name('project-files.edit');
-    Route::put('{file}', [ProjectFileController::class, 'update'])->name('project-files.update');
-});
 
 
 
