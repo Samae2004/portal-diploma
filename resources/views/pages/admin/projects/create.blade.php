@@ -1,7 +1,7 @@
 @extends('pages.admin.layout')
 
 @section('content')
-    {{--1 Page Title --}}
+    {{-- Page Title --}}
     <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
@@ -9,7 +9,6 @@
             </div>
         </div>
     </div>
-    {{-- end of Title --}}
 
     {{-- Create Project Form --}}
     <div class="row">
@@ -23,81 +22,96 @@
                 <div class="full price_table padding_infor_info">
                     <div class="row">
                         <div class="col-lg-12">
-                            <form class="form-horizontal">
+                            <form class="form-horizontal" action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+
+                                {{-- Project Title --}}
                                 <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Project Title</label>
                                     <div class="col-sm-10">
-                                        <input type="text" class="form-control" placeholder="Enter project title">
+                                        <input type="text" name="name" class="form-control" placeholder="Enter project title" required>
                                     </div>
                                 </div>
+
+                                {{-- Description --}}
                                 <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Description</label>
                                     <div class="col-sm-10">
-                                        <textarea class="form-control" rows="4" placeholder="Enter project description"></textarea>
+                                        <textarea name="description" class="form-control" rows="4" placeholder="Enter project description"></textarea>
                                     </div>
                                 </div>
+
+                                {{-- Classroom Selection --}}
+                                <div class="form-group row">
+    <label class="col-sm-2 col-form-label">Select Classroom</label>
+    <div class="col-sm-10">
+        <select name="teacher_subject_id" class="form-control" required>
+            <option value="">-- Choose Classroom --</option>
+            @foreach($classrooms as $classroom)
+                <option value="{{ $classroom->id }}">
+                    {{ $classroom->subject->name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+</div>
+
+
+                                {{-- Project Files --}}
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label">Upload Files</label>
+                                    <div class="col-sm-10">
+                                        <input type="file" name="files[]" multiple class="form-control">
+                                        <small class="form-text text-muted">You can upload multiple files (PDF, DOC, PPTX, images, etc.)</small>
+                                    </div>
+                                </div>
+
+                                {{-- Optional: Project Type --}}
                                 <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Project Type</label>
                                     <div class="col-sm-10">
-                                        <select class="form-control">
-                                            <option>Web Development</option>
-                                            <option>Mobile Development</option>
-                                            <option>Desktop Application</option>
-                                            <option>Database Design</option>
-                                            <option>System Integration</option>
+                                        <select name="type" class="form-control">
+                                            <option value="Web Development">Web Development</option>
+                                            <option value="Mobile Development">Mobile Development</option>
+                                            <option value="Desktop Application">Desktop Application</option>
+                                            <option value="Database Design">Database Design</option>
+                                            <option value="System Integration">System Integration</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group row">
-                                    <label class="col-sm-2 col-form-label">Start Date</label>
-                                    <div class="col-sm-4">
-                                        <input type="date" class="form-control">
-                                    </div>
-                                    <label class="col-sm-2 col-form-label">End Date</label>
-                                    <div class="col-sm-4">
-                                        <input type="date" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <label class="col-sm-2 col-form-label">Team Members</label>
-                                    <div class="col-sm-10">
-                                        <select class="form-control" multiple>
-                                            <option>John Doe</option>
-                                            <option>Jane Smith</option>
-                                            <option>Mike Johnson</option>
-                                            <option>Sarah Wilson</option>
-                                            <option>David Brown</option>
-                                        </select>
-                                        <small class="form-text text-muted">Hold Ctrl to select multiple members</small>
-                                    </div>
-                                </div>
+
+                                {{-- Optional: Priority --}}
                                 <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Priority</label>
                                     <div class="col-sm-10">
-                                        <select class="form-control">
-                                            <option>Low</option>
-                                            <option>Medium</option>
-                                            <option>High</option>
-                                            <option>Critical</option>
+                                        <select name="priority" class="form-control">
+                                            <option value="Low">Low</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="High">High</option>
+                                            <option value="Critical">Critical</option>
                                         </select>
                                     </div>
                                 </div>
+
+                                {{-- Optional: Status --}}
                                 <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Status</label>
                                     <div class="col-sm-10">
-                                        <select class="form-control">
-                                            <option>Planning</option>
-                                            <option>In Progress</option>
-                                            <option>On Hold</option>
-                                            <option>Review</option>
-                                            <option>Completed</option>
+                                        <select name="status" class="form-control">
+                                            <option value="Planning">Planning</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="On Hold">On Hold</option>
+                                            <option value="Review">Review</option>
+                                            <option value="Completed">Completed</option>
                                         </select>
                                     </div>
                                 </div>
+
+                                {{-- Form Buttons --}}
                                 <div class="form-group row">
                                     <div class="col-sm-10 offset-sm-2">
                                         <button type="submit" class="btn btn-primary">Create Project</button>
-                                        <button type="button" class="btn btn-secondary ml-2">Cancel</button>
+                                        <a href="{{ route('projects.index') }}" class="btn btn-secondary ml-2">Cancel</a>
                                     </div>
                                 </div>
                             </form>
@@ -107,9 +121,9 @@
             </div>
         </div>
     </div>
-    {{-- End Create Project Form --}}
 
 @endsection
+
 
 @section('custom-js')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

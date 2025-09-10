@@ -1,183 +1,102 @@
-@extends('pages.admin.layout')
+@extends('pages.teacher.layout')
 
 @section('content')
-    {{--1 Page Title --}}
-    <div class="row column_title">
-        <div class="col-md-12">
-            <div class="page_title">
-             <h2>Project Details</h2>
+
+<div class="container-fluid pt-4">
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <!-- Project Name -->
+            <h4 class="mb-3">{{ $project->name }}</h4>
+
+            <!-- Project Description -->
+            <p class="text-muted">{{ $project->description ?? 'No description provided' }}</p>
+
+                <!-- Project Instructions -->
+            <div class="mb-3">
+                <h5>Instructions:</h5>
+                <ul>
+                    <li>Complete the project individually or in groups.</li>
+                    <li>Submit your files before the deadline.</li>
+                    <li>Ensure your work is clear and well-documented.</li>
+                </ul>
             </div>
+
+            <!-- Example Submissions -->
+<div class="mb-3">
+    <h5>Submission Status: (No Functions Yet)</h5>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Student Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>John Doe</td>
+                <td><span class="badge">Submitted</span></td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-primary">View</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Jane Smith</td>
+                <td><span class="badge">Not Yet Submitted</span></td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-secondary disabled">View</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="mb-3">
+    <h5>Project Files & Links:</h5>
+    <ul class="list-group">
+        @forelse($project->files as $file)
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ $file->original_name ?? basename($file->file_path) }}
+
+                <div class="btn-group" role="group">
+                    <!-- View Button -->
+                    <a href="{{ Str::startsWith($file->file_path, ['http', 'https']) ? $file->file_path : asset('storage/' . $file->file_path) }}" 
+                       target="_blank" class="btn btn-sm btn-primary">
+                       View
+                    </a>
+
+                    <!-- Edit Button -->
+                    <a href="{{ route('project-files.edit', $file->id) }}" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+                </div>
+            </li>
+        @empty
+            <li class="list-group-item text-muted">No files or links uploaded yet.</li>
+        @endforelse
+    </ul>
+</div>
+
+
+
+
+
+            <!-- Back Button -->
+            <div class="mt-4">
+    <a href="{{ route('teacher.show.classroom', $project->teacher_subject_id) }}" class="btn btn-secondary">
+        ← Back to Classroom
+    </a>
+</div>
+
         </div>
     </div>
-    {{-- end of Title --}}
 
-    {{-- Project Details Content --}}
-    <div class="row">
-        <!-- Project Overview -->
-        <div class="col-md-8">
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>E-Commerce Website Project</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="project-details">
-                                <h4>Project Description</h4>
-                                <p>A comprehensive e-commerce platform built with Laravel and Vue.js, featuring user authentication, product catalog, shopping cart, payment integration, and admin dashboard. This project aims to provide a complete online shopping experience with modern web technologies.</p>
-                                
-                                <h4>Project Objectives</h4>
-                                <ul>
-                                    <li>Develop a responsive e-commerce website</li>
-                                    <li>Implement secure payment processing</li>
-                                    <li>Create admin panel for inventory management</li>
-                                    <li>Optimize for mobile devices</li>
-                                    <li>Implement SEO best practices</li>
-                                </ul>
+</div>
 
-                                <h4>Technologies Used</h4>
-                                <div class="tech-stack">
-                                    <span class="badge badge-primary mr-2">Laravel</span>
-                                    <span class="badge badge-success mr-2">Vue.js</span>
-                                    <span class="badge badge-info mr-2">MySQL</span>
-                                    <span class="badge badge-warning mr-2">Bootstrap</span>
-                                    <span class="badge badge-danger mr-2">Stripe API</span>
-                                    <span class="badge badge-secondary mr-2">Redis</span>
-                                </div>
-
-                                <h4 class="mt-4">Project Timeline</h4>
-                                <div class="timeline">
-                                    <div class="timeline-item">
-                                        <span class="badge badge-success">Completed</span>
-                                        <strong>Phase 1:</strong> Requirements Analysis & Design (Week 1-2)
-                                    </div>
-                                    <div class="timeline-item">
-                                        <span class="badge badge-success">Completed</span>
-                                        <strong>Phase 2:</strong> Backend Development (Week 3-6)
-                                    </div>
-                                    <div class="timeline-item">
-                                        <span class="badge badge-success">Completed</span>
-                                        <strong>Phase 3:</strong> Frontend Development (Week 7-10)
-                                    </div>
-                                    <div class="timeline-item">
-                                        <span class="badge badge-warning">In Progress</span>
-                                        <strong>Phase 4:</strong> Testing & Deployment (Week 11-12)
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project Info Sidebar -->
-        <div class="col-md-4">
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>Project Information</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <table class="table table-borderless">
-                        <tr>
-                            <th>Status:</th>
-                            <td><span class="badge badge-success">In Progress</span></td>
-                        </tr>
-                        <tr>
-                            <th>Priority:</th>
-                            <td><span class="badge badge-danger">High</span></td>
-                        </tr>
-                        <tr>
-                            <th>Progress:</th>
-                            <td>
-                                <div class="progress">
-                                    <div class="progress-bar bg-success" style="width: 85%">85%</div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>Start Date:</th>
-                            <td>Oct 1, 2024</td>
-                        </tr>
-                        <tr>
-                            <th>End Date:</th>
-                            <td>Dec 15, 2024</td>
-                        </tr>
-                        <tr>
-                            <th>Team Leader:</th>
-                            <td>Alice Johnson</td>
-                        </tr>
-                        <tr>
-                            <th>Team Size:</th>
-                            <td>5 Members</td>
-                        </tr>
-                        <tr>
-                            <th>Budget:</th>
-                            <td>$15,000</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Team Members -->
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>Team Members</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <strong>Alice Johnson</strong> - Team Leader
-                            <br><small class="text-muted">Full Stack Developer</small>
-                        </li>
-                        <li class="mb-2">
-                            <strong>Bob Martinez</strong> - Backend Developer
-                            <br><small class="text-muted">Laravel Specialist</small>
-                        </li>
-                        <li class="mb-2">
-                            <strong>Carol Davis</strong> - Frontend Developer
-                            <br><small class="text-muted">Vue.js Expert</small>
-                        </li>
-                        <li class="mb-2">
-                            <strong>David Wilson</strong> - UI/UX Designer
-                            <br><small class="text-muted">Design Lead</small>
-                        </li>
-                        <li class="mb-2">
-                            <strong>Eva Rodriguez</strong> - Quality Assurance
-                            <br><small class="text-muted">Testing Specialist</small>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Project Actions -->
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>Actions</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <div class="d-grid gap-2">
-                        <button class="btn btn-primary btn-block">Edit Project</button>
-                        <button class="btn btn-success btn-block">Mark Complete</button>
-                        <button class="btn btn-info btn-block">View Files</button>
-                        <button class="btn btn-warning btn-block">Generate Report</button>
-                        <button class="btn btn-danger btn-block">Delete Project</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    {{-- End Project Details Content --}}
 
 @endsection
+
 
 @section('custom-js')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

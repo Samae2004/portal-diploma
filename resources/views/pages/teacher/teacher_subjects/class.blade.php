@@ -53,9 +53,9 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="mb-0">Projects</h5>
-                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#createProjectModal">
+                        <!-- <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#createProjectModal">
                             + Project
-                        </button>
+                        </button> -->
                     </div>    
 
                     <ul class="list-group">
@@ -140,7 +140,7 @@
 </div>
 
                     <!-- Create Project Modal -->
-                    <div class="modal fade" id="createProjectModal" tabindex="-1" aria-labelledby="createProjectModalLabel" aria-hidden="true">
+                    <!-- <div class="modal fade" id="createProjectModal" tabindex="-1" aria-labelledby="createProjectModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
                         <form action="{{ route('projects.store', $classroom->id) }}" method="POST" enctype="multipart/form-data">
@@ -160,16 +160,16 @@
                                 <div class="mb-3">
                                     <label class="form-label">Description</label>
                                     <textarea class="form-control" name="description" rows="3"></textarea>
-                                </div>
+                                </div> -->
                                 
                                 <!-- File Upload -->
-                                <div class="mb-3">
+                                <!-- <div class="mb-3">
                                     <label for="projectFiles" class="form-label">Upload Files (Optional)</label>
                                     <input type="file" class="form-control" id="projectFiles" name="files[]" multiple>
-                                </div>
+                                </div> -->
 
                                 <!-- External Links -->
-                                <div class="mb-3">
+                                <!-- <div class="mb-3">
                                     <label for="projectLinks" class="form-label">External Links (Optional)</label>
                                     <textarea class="form-control" id="projectLinks" name="links" rows="2" placeholder="Separate multiple links with commas"></textarea>
                                 </div>
@@ -182,7 +182,7 @@
                         </form>
                         </div>
                     </div>
-                    </div>
+                    </div> -->
                     <!-- Create Assignment Modal end-->
 
 

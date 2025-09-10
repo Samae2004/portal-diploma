@@ -31,5 +31,10 @@ class TeacherSubject extends Model
         return $this->hasMany(Project::class, 'teacher_subject_id');
     }
 
+    public function classroom()
+{
+    return $this->belongsTo(Classroom::class); // adjust model name
+}
+
     
 }
