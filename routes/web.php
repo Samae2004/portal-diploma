@@ -6,6 +6,7 @@ use App\Http\Controllers\EventsController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\FormsController;
 use App\Http\Controllers\StudentManageController;
+use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
@@ -301,6 +302,8 @@ Route::middleware(['auth'])->prefix('student')->name('student.')->group(function
 
 
 
+
+
 Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
     Route::prefix('projects')->name('projects.')->group(function () {
         // Add this specific route for your sidebar
@@ -429,7 +432,7 @@ Route::resource('projects', ProjectsController::class);
 Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/student', function () {
         return view('pages.student.dashboard.index');
-    })->name('student.dashboard.index');
+    })->name('pages.student.dashboard.index');
 });
 
 

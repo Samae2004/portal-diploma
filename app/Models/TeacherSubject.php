@@ -14,6 +14,7 @@ class TeacherSubject extends Model
     protected $fillable = [
         'teacher_id',
         'subject_id',
+        'section_id',
     ];
 
     public function subject()
@@ -25,6 +26,11 @@ class TeacherSubject extends Model
         return $this->belongsTo(User::class, 'teacher_id');
     }
 
+    public function section()
+    {
+        return $this->belongsTo(Section::class, 'section_id');
+    }
+    
     // Al Projects
     public function projects()
     {
@@ -32,9 +38,9 @@ class TeacherSubject extends Model
     }
 
     public function classroom()
-{
+    {
     return $this->belongsTo(Classroom::class); // adjust model name
-}
+    }
 
     
 }

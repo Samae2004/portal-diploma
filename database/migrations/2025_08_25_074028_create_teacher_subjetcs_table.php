@@ -20,6 +20,9 @@ return new class extends Migration
     // Foreign key to subjects
     $table->foreignId('subject_id')->constrained('subjects')->onDelete('cascade');
 
+    // Foreign key to sections
+    $table->foreignId('section_id')->constrained('sections')->onDelete('cascade');
+
     $table->timestamps();
 });
     }

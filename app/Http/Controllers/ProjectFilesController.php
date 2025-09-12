@@ -46,7 +46,7 @@ class ProjectFilesController extends Controller
                     $q->where('original_name', 'LIKE', "%{$search}%")
                       ->orWhere('description', 'LIKE', "%{$search}%")
                       ->orWhereHas('project', function ($projectQuery) use ($search) {
-                          $projectQuery->where('title', 'LIKE', "%{$search}%");
+                          $projectQuery->where('name', 'LIKE', "%{$search}%");
                       });
                 });
             }
@@ -68,7 +68,7 @@ class ProjectFilesController extends Controller
             $files = $query->paginate(15);
             
             // Get available projects for filter dropdown
-            $projects = Project::select('id', 'title')
+            $projects = Project::select('id', 'name')
                               ->when(!$user->can('project-files-view-all'), function ($projectQuery) use ($user) {
                                   $projectQuery->where(function ($q) use ($user) {
                                       $q->where('user_id', $user->id)
@@ -78,7 +78,7 @@ class ProjectFilesController extends Controller
                                         });
                                   });
                               })
-                              ->orderBy('title')
+                              ->orderBy('name')
                               ->get();
             
             if ($request->expectsJson()) {
@@ -89,7 +89,7 @@ class ProjectFilesController extends Controller
                 ]);
             }
             
-            return view('pages.admin.project-files.index', compact('files', 'projects'));
+            return view('pages.admin.projects.project-files', compact('files', 'projects'));
             
         } catch (Exception $e) {
             if ($request->expectsJson()) {
@@ -377,7 +377,7 @@ class ProjectFilesController extends Controller
                     $q->where('original_name', 'LIKE', "%{$search}%")
                       ->orWhere('description', 'LIKE', "%{$search}%")
                       ->orWhereHas('project', function ($projectQuery) use ($search) {
-                          $projectQuery->where('title', 'LIKE', "%{$search}%");
+                          $projectQuery->where('name', 'LIKE', "%{$search}%");
                       });
                 });
             }
@@ -429,7 +429,7 @@ class ProjectFilesController extends Controller
                     $q->where('original_name', 'LIKE', "%{$searchTerm}%")
                       ->orWhere('description', 'LIKE', "%{$searchTerm}%")
                       ->orWhereHas('project', function ($projectQuery) use ($searchTerm) {
-                          $projectQuery->where('title', 'LIKE', "%{$searchTerm}%");
+                          $projectQuery->where('name', 'LIKE', "%{$searchTerm}%");
                       });
                 });
             }

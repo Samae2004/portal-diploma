@@ -13,9 +13,8 @@
                 <h3 class="mb-1">{{ $classroom->subject->name }}</h3>
                 <div class="text-muted">
                     <span><strong>Code:</strong> {{ $classroom->subject->code }}</span>
-                    <!-- <span><strong>Section:</strong> {{ $classroom->section }}</span> -->
+                    <span><strong>Section:</strong> {{ $classroom->section->name }}</span>
                     <!-- <span><strong>School Year:</strong> {{ $classroom->school_year }}</span> -->
-                    <span><strong>Section:</strong>No Feature Yet</span>
                     <span><strong>School Year:</strong>No Feature Yet</span>
 
                 </div>
@@ -118,22 +117,23 @@
 
             <!-- Students -->
             <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5 class="mb-3">Students (No Functions Yet)</h5>
-                    <span class="badge">2 / 10 joined</span>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            John Doe
-                            <span class="badge bg-primary">2025001</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            Jane Smith
-                            <span class="badge bg-primary">2025002</span>
-                        </li>
-                        <li class="list-group-item text-muted">More students will appear here...</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="card-body">
+        <h5 class="mb-3">Students</h5>
+        <span class="badge">OverAll Student Count: {{ $classroom->section->students->count() }} -- {{ $classroom->section->capacity ?? 'N/A' }} joined</span>
+        
+        <ul class="list-group">
+            @forelse($classroom->section->students as $student)
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ $student->name }}
+                    <span class="badge bg-primary">{{ $student->student_number ?? '' }}</span>
+                </li>
+            @empty
+                <li class="list-group-item text-muted">No students in this section yet.</li>
+            @endforelse
+        </ul>
+    </div>
+</div>
+
         </div>
     </div>
 

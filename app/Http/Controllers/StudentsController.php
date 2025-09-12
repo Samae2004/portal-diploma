@@ -14,7 +14,7 @@ class StudentsController extends Controller
         //  $sidebarData = $this->getSidebarData();
         
         // Return dashboard view with all data
-        return view('pages.admin.dashboard.index');
+        return view('pages.student.dashboard.index');
         
     }
 

@@ -37,111 +37,59 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>project-documentation.pdf</td>
-                                            <td>E-Commerce Website</td>
-                                            <td><span class="badge badge-danger">PDF</span></td>
-                                            <td>2.5 MB</td>
-                                            <td>Alice Johnson</td>
-                                            <td>Dec 1, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>source-code.zip</td>
-                                            <td>Inventory Management</td>
-                                            <td><span class="badge badge-warning">ZIP</span></td>
-                                            <td>15.8 MB</td>
-                                            <td>Bob Martinez</td>
-                                            <td>Nov 30, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>database-schema.sql</td>
-                                            <td>Social Media Dashboard</td>
-                                            <td><span class="badge badge-info">SQL</span></td>
-                                            <td>567 KB</td>
-                                            <td>Carol Davis</td>
-                                            <td>Nov 28, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>wireframes.png</td>
-                                            <td>Task Management App</td>
-                                            <td><span class="badge badge-success">IMAGE</span></td>
-                                            <td>1.2 MB</td>
-                                            <td>Daniel Wilson</td>
-                                            <td>Nov 25, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>presentation.pptx</td>
-                                            <td>Hotel Booking System</td>
-                                            <td><span class="badge badge-primary">PPTX</span></td>
-                                            <td>8.3 MB</td>
-                                            <td>Eva Rodriguez</td>
-                                            <td>Nov 22, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>requirements.docx</td>
-                                            <td>Event Planning Portal</td>
-                                            <td><span class="badge badge-secondary">DOCX</span></td>
-                                            <td>945 KB</td>
-                                            <td>Frank Thompson</td>
-                                            <td>Nov 20, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>test-results.xlsx</td>
-                                            <td>Mobile App Development</td>
-                                            <td><span class="badge badge-success">XLSX</span></td>
-                                            <td>2.1 MB</td>
-                                            <td>Grace Lee</td>
-                                            <td>Nov 18, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>api-documentation.md</td>
-                                            <td>Web Portal Enhancement</td>
-                                            <td><span class="badge badge-dark">MD</span></td>
-                                            <td>156 KB</td>
-                                            <td>Henry Kim</td>
-                                            <td>Nov 15, 2024</td>
-                                            <td>
-                                                <button class="btn btn-info btn-xs">Download</button>
-                                                <button class="btn btn-primary btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                    </tbody>
+    @forelse($files as $file)
+        <tr>
+            {{-- File name (fallback to filename from path when original_name missing) --}}
+            <td>{{ $file->original_name ?? $file->file_name ?? basename($file->file_path) }}</td>
+
+            {{-- Project name (different projects may use 'name' or 'title') --}}
+            <td>{{ $file->project->name ?? $file->project->title ?? 'N/A' }}</td>
+
+            {{-- File type (fallback to extension from path) --}}
+            @php
+                $ft = $file->file_type ?? pathinfo($file->file_path, PATHINFO_EXTENSION);
+                $ftLabel = strtoupper($ft ?? 'N/A');
+            @endphp
+            <td><span class="badge badge-pill badge-light">{{ $ftLabel }}</span></td>
+
+            {{-- Size (if you have file_size column, show it; otherwise N/A) --}}
+            <td>
+                @if(!empty($file->file_size))
+                    {{ number_format($file->file_size / 1048576, 2) }} MB
+                @else
+                    N/A
+                @endif
+            </td>
+
+            {{-- Uploaded By (safely using relation if available) --}}
+            <td>{{ $file->uploadedBy->name ?? 'N/A' }}</td>
+
+            {{-- Upload Date --}}
+            <td>{{ $file->created_at ? $file->created_at->format('M d, Y') : 'N/A' }}</td>
+
+            {{-- Actions: use the route names that exist in your routes file --}}
+            <td>
+                {{-- Download --}}
+                <a href="{{ route('pages.admin.project-files.download', $file->id) }}" class="btn btn-info btn-xs">Download</a>
+
+                {{-- View --}}
+                <a href="{{ route('pages.admin.project-files.show', $file->id) }}" class="btn btn-primary btn-xs">View</a>
+
+                {{-- Delete: uses your DELETE route name pages.admin.project-files.delete --}}
+                <!-- <form action="{{ route('pages.admin.project-files.delete', $file->id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this file?')">Delete</button>
+                </form> -->
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="7" class="text-center text-muted">No project files available.</td>
+        </tr>
+    @endforelse
+</tbody>
+
                                 </table>
                             </div>
                         </div>

@@ -41,20 +41,23 @@
                                     </div>
                                 </div>
 
+
+                                <!-- AL Classroom Selection -->
                                 {{-- Classroom Selection --}}
                                 <div class="form-group row">
-    <label class="col-sm-2 col-form-label">Select Classroom</label>
-    <div class="col-sm-10">
-        <select name="teacher_subject_id" class="form-control" required>
-            <option value="">-- Choose Classroom --</option>
-            @foreach($classrooms as $classroom)
-                <option value="{{ $classroom->id }}">
-                    {{ $classroom->subject->name }}
-                </option>
-            @endforeach
-        </select>
-    </div>
-</div>
+                                    <label class="col-sm-2 col-form-label">Select Classroom</label>
+                                    <div class="col-sm-10">
+                                        <select name="teacher_subject_id" class="form-control" required>
+                                            <option value="">-- Choose Classroom --</option>
+                                            @foreach($classrooms as $classroom)
+                                                <option value="{{ $classroom->id }}">
+                                                    {{ $classroom->subject->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- End AL Classroom Selection -->
 
 
                                 {{-- Project Files --}}
@@ -67,7 +70,7 @@
                                 </div>
 
                                 {{-- Optional: Project Type --}}
-                                <div class="form-group row">
+                                <!-- <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Project Type</label>
                                     <div class="col-sm-10">
                                         <select name="type" class="form-control">
@@ -78,10 +81,10 @@
                                             <option value="System Integration">System Integration</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 {{-- Optional: Priority --}}
-                                <div class="form-group row">
+                                <!-- <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Priority</label>
                                     <div class="col-sm-10">
                                         <select name="priority" class="form-control">
@@ -91,10 +94,10 @@
                                             <option value="Critical">Critical</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 {{-- Optional: Status --}}
-                                <div class="form-group row">
+                                <!-- <div class="form-group row">
                                     <label class="col-sm-2 col-form-label">Status</label>
                                     <div class="col-sm-10">
                                         <select name="status" class="form-control">
@@ -105,7 +108,7 @@
                                             <option value="Completed">Completed</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 {{-- Form Buttons --}}
                                 <div class="form-group row">
