@@ -1,179 +1,173 @@
 @extends('pages.admin.layout')
 
-
 @section('content')
-    {{--1 Page Title --}}
+<div class="page-inner">
+    <!-- Go Back Button -->
+    
     <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
-             <h2>Forms</h2>
+                <h2>Manage Forms</h2>
             </div>
         </div>
     </div>
-    {{-- end of Title --}}
+    
 
+    <!-- Success Message -->
+    @if(session('success'))
+        <div class="alert alert-success" id="success-message">{{ session('success') }}</div>
+    @endif
 
-
-
-
-    {{-- Forms Content --}}
-    <div class="row">
-        <div class="col-md-12">
-            <div class="white_shd full margin_bottom_30">
-                <div class="full graph_head">
-                    <div class="heading1 margin_0">
-                        <h2>Forms Management</h2>
-                    </div>
-                </div>
-                <div class="full price_table padding_infor_info">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="table-responsive-sm">
-                                <table class="table table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>Form Title</th>
-                                            <th>Description</th>
-                                            <th>Created Date</th>
-                                            <th>Submissions</th>
-                                            <th>Status</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Student Registration Form</td>
-                                            <td>New student enrollment application</td>
-                                            <td>Dec 1, 2024</td>
-                                            <td><span class="badge badge-info">45</span></td>
-                                            <td><span class="badge badge-success">Active</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Course Evaluation</td>
-                                            <td>End of semester course feedback</td>
-                                            <td>Nov 28, 2024</td>
-                                            <td><span class="badge badge-info">128</span></td>
-                                            <td><span class="badge badge-success">Active</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Leave Application</td>
-                                            <td>Staff leave request form</td>
-                                            <td>Nov 25, 2024</td>
-                                            <td><span class="badge badge-info">12</span></td>
-                                            <td><span class="badge badge-warning">Draft</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Scholarship Application</td>
-                                            <td>Financial aid and scholarship request</td>
-                                            <td>Nov 20, 2024</td>
-                                            <td><span class="badge badge-info">67</span></td>
-                                            <td><span class="badge badge-success">Active</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Complaint Form</td>
-                                            <td>Student and staff complaint submission</td>
-                                            <td>Nov 15, 2024</td>
-                                            <td><span class="badge badge-info">8</span></td>
-                                            <td><span class="badge badge-secondary">Closed</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Event Registration</td>
-                                            <td>Registration for upcoming school events</td>
-                                            <td>Nov 10, 2024</td>
-                                            <td><span class="badge badge-info">234</span></td>
-                                            <td><span class="badge badge-success">Active</span></td>
-                                            <td>
-                                                <button class="btn btn-primary btn-xs">Edit</button>
-                                                <button class="btn btn-info btn-xs">View</button>
-                                                <button class="btn btn-danger btn-xs">Delete</button>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Upload Form -->
+      <a href="{{ url()->previous() }}" class="btn btn-secondary mb-3">← Go Back</a>
+    <div class="form-upload mb-4">
+        <form action="{{ route('pages.admin.forms.store') }}" method="POST" enctype="multipart/form-data" class="form-inline">
+            @csrf
+            <input type="file" name="file" class="form-control mr-2" required>
+            <button type="submit" class="btn btn-success">Upload</button>
+            
+        </form>
     </div>
-    {{-- End Forms Content --}}
 
+    <!-- Search -->
+    <div class="form-search mb-4">
+        <form method="GET" action="{{ route('pages.admin.forms') }}" class="form-inline">
+            <input type="text" name="search" placeholder="Search by filename..." value="{{ $search ?? '' }}" class="form-control mr-2">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    <!-- Forms Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Original Filename</th>
+                <th>Preview</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+       <tbody>
+    @forelse($forms as $form)
+        @php $fileUrl = asset('storage/'.$form->filename); @endphp
+        <tr>
+            <td>{{ $form->original_filename }}</td>
+            <td>
+                <button class="btn btn-info btn-sm view-file"
+                    data-type="{{ pathinfo($form->filename, PATHINFO_EXTENSION) }}"
+                    data-url="{{ $fileUrl }}">View</button>
+            </td>
+            <td>
+                <!-- Edit Button -->
+                <button class="btn btn-warning btn-sm edit-form-btn" data-id="{{ $form->id }}">
+                    Replace File
+                </button>
+
+                <!-- Delete Button -->
+                <form action="{{ route('pages.admin.forms.destroy', $form->id) }}" method="POST" class="delete-form d-inline">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+
+                <!-- Download -->
+                <a href="{{ route('pages.admin.forms.download', $form->id) }}" class="btn btn-success btn-sm">Download</a>
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="3" class="text-center text-danger">
+                @if(!empty($search))
+                    File not found for "<strong>{{ $search }}</strong>"
+                @else
+                    No files uploaded yet.
+                @endif
+            </td>
+        </tr>
+    @endforelse
+</tbody>
+
+    </table>
+</div>
+
+<!-- Preview Modal -->
+<div id="previewModal" class="modal">
+    <span class="close">&times;</span>
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+    <span class="close" id="editClose">&times;</span>
+    <div class="modal-content">
+        <h4>Replace File</h4>
+        <form id="editForm" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <input type="file" name="file" class="form-control mb-2" required>
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+    </div>
+</div>
 @endsection
 
-
-
-
-
-
+@section('custom-css')
+<style>
+.page-inner { padding: 100px; font-family: Arial, sans-serif; }
+.alert-success { background-color: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+.modal { display: none; position: fixed; z-index: 1000; padding-top: 60px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
+.modal-content { margin: auto; padding: 20px; max-width: 600px; background: #fff; border-radius: 8px; }
+.modal-content img, .modal-content iframe { width: 100%; height: 400px; }
+.close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
+.close:hover { color: #bbb; }
+</style>
+@endsection
 
 @section('custom-js')
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Popper.js (required for Bootstrap 4 modals and dropdowns) -->
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-
-<!-- Bootstrap 4 JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
-
-<!-- Your template's original scripts (if any) -->
-<script src="/template-admin/js/perfect-scrollbar.min.js"></script>
-<script src="/template-admin/js/bootstrap-select.js"></script>
-<script src="/template-admin/js/custom.js"></script>
-
-
-
-{{-- Content Management Script --}}
 <script>
-    // Keep Content Management menu open when on announcements page
-    document.addEventListener('DOMContentLoaded', function() {
-        // Find the Content Management collapse element
-        const contentManagementCollapse = document.getElementById('contentManagement');
-        
-        if (contentManagementCollapse) {
-            // Add Bootstrap's 'show' class to keep it expanded
-            contentManagementCollapse.classList.add('show');
-            
-            // Find the parent li element and add 'active' class
-            const parentLi = contentManagementCollapse.closest('li');
-            if (parentLi) {
-                parentLi.classList.add('active');
-            }
-            
-            // Find the toggle link and set aria-expanded to true
-            const toggleLink = document.querySelector('[data-toggle="collapse"][href="#contentManagement"]');
-            if (toggleLink) {
-                toggleLink.setAttribute('aria-expanded', 'true');
-            }
+// Auto-hide success message
+setTimeout(() => { let msg = document.getElementById('success-message'); if(msg) msg.style.display='none'; }, 3000);
+
+// Delete confirmation
+document.querySelectorAll('.delete-form').forEach(form => {
+    form.addEventListener('submit', function(e){ if(!confirm('Are you sure you want to delete this file?')) e.preventDefault(); });
+});
+
+// Preview modal
+const previewModal = document.getElementById('previewModal');
+const previewContent = document.getElementById('modalContent');
+const closePreview = document.querySelector('#previewModal .close');
+
+document.querySelectorAll('.view-file').forEach(btn => {
+    btn.addEventListener('click', function(){
+        const type = btn.dataset.type.toLowerCase();
+        const url = btn.dataset.url;
+        if(['jpg','jpeg','png'].includes(type)){
+            previewContent.innerHTML = `<img src="${url}">`;
+        } else if(type === 'pdf'){
+            previewContent.innerHTML = `<iframe src="${url}" frameborder="0"></iframe>`;
+        } else {
+            previewContent.innerHTML = `<p>Cannot preview this file type.</p>`;
         }
+        previewModal.style.display = 'block';
     });
+});
+
+closePreview.onclick = () => { previewModal.style.display = 'none'; }
+window.onclick = e => { if(e.target == previewModal) previewModal.style.display = 'none'; }
+
+// Edit modal
+const editModal = document.getElementById('editModal');
+const editClose = document.getElementById('editClose');
+const editForm = document.getElementById('editForm');
+
+document.querySelectorAll('.edit-form-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+        const id = btn.dataset.id;
+        editForm.action = "{{ route('pages.admin.forms.update', ':id') }}".replace(':id', id);// Adjust route if needed
+        editModal.style.display = 'block';
+    });
+});
+
+editClose.onclick = () => { editModal.style.display = 'none'; }
+window.onclick = e => { if(e.target == editModal) editModal.style.display = 'none'; }
 </script>
-{{-- Content Management Script --}}
-
-
 @endsection
