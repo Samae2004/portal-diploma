@@ -39,4 +39,6 @@ class Section extends Model
     {
         return $query->where('batch', $batch);
     }
+
+    
 }

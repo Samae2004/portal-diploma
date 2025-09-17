@@ -50,49 +50,59 @@ class TeacherSubjectsController extends Controller
      * Name: teacher.store.classroom
      */
     public function store(Request $request)
-    {
-        $request->validate([
-            'subject_id' => 'required|exists:subjects,id',
-             'section_ids' => 'required|array|min:1',
-                'section_ids.*' => 'exists:sections,id',
-        ], [
-            'subject_id.required' => 'Please select a subject for the classroom.',
-            'subject_id.exists' => 'The selected subject is invalid.',
+{
+    // Validate input
+    $request->validate([
+        'subject_id' => 'required|exists:subjects,id',
+        'section_id' => 'required|exists:sections,id',
+    ], [
+        'subject_id.required' => 'Please select a subject for the classroom.',
+        'subject_id.exists' => 'The selected subject is invalid.',
+        'section_id.required' => 'Please select a section for the classroom.',
+        'section_id.exists' => 'The selected section is invalid.',
+    ]);
+
+    $teacherId = Auth::id();
+    $subjectId = $request->subject_id;
+    $sectionId = $request->section_id;
+
+    // Check if teacher already has a classroom for this subject & section
+    $existing = TeacherSubject::where('teacher_id', $teacherId)
+                              ->where('subject_id', $subjectId)
+                              ->where('section_id', $sectionId)
+                              ->first();
+
+    if ($existing) {
+        return redirect()->back()
+                         ->withInput()
+                         ->withErrors(['section_id' => 'A classroom for this subject and section already exists.']);
+    }
+
+    try {
+        $classroom = TeacherSubject::create([
+            'teacher_id' => $teacherId,
+            'subject_id' => $subjectId,
+            'section_id' => $sectionId,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
-        $teacherId = Auth::id();
-        $subjectId = $request->subject_id;
+        // Optional: send invite to students in this section
+        // $students = Section::find($sectionId)->students;
+        // foreach ($students as $student) {
+        //     // Send notification or email
+        // }
 
-        // Check if teacher already has a classroom for this subject
-        $existingClassroom = TeacherSubject::where('teacher_id', $teacherId)
-                                         ->where('subject_id', $subjectId)
-                                         ->first();
-
-        if ($existingClassroom) {
-            return redirect()->back()
-                           ->withInput()
-                           ->withErrors(['subject_id' => 'You already have a classroom for this subject.']);
-        }
-
-        $subject = Subject::find($subjectId);
-
-        try {
-            $classroom = TeacherSubject::create([
-                'teacher_id' => $teacherId,
-                'subject_id' => $subject->id,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-
-            return redirect()->route('teacher.teacher_subjects.index')
-                           ->with('success', "Classroom for {$subject->name} created successfully! You can now start managing your class.");
-
-        } catch (\Exception $e) {
-            return redirect()->back()
-                           ->withInput()
-                           ->withErrors(['error' => 'Failed to create classroom. Please try again.']);
-        }
+        return redirect()->route('teacher.teacher_subjects.index')
+                         ->with('success', "Classroom for {$classroom->subject->name} in section {$classroom->section->name} created successfully!");
+    } catch (\Exception $e) {
+        return redirect()->back()
+                         ->withInput()
+                         ->withErrors(['error' => 'Failed to create classroom. Please try again.']);
     }
+}
+
+
 
     /**
      * Display the specified classroom
@@ -104,7 +114,7 @@ class TeacherSubjectsController extends Controller
         $teacherId = Auth::id();
         
         // Ensure teacher can only view their own classrooms (with projects -> AL)
-        $classroom = TeacherSubject::with(['subject', 'projects'])   
+        $classroom = TeacherSubject::with(['subject', 'projects', 'section.students'])   
                                   ->where('id', $id)
                                   ->where('teacher_id', $teacherId)
                                   ->firstOrFail();

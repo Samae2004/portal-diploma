@@ -264,173 +264,65 @@
                             @endif
 
                             <!-- Form uses the correct route that matches your route definition -->
-                            <form action="{{ route('teacher.store.classroom') }}" method="POST" id="createClassroomForm">
-                                @csrf
-                                
-                                <div class="form-group">
-                                    <label for="subject_id" class="form-label">
-                                        <i class="fa fa-book"></i> Select Subject <span class="text-danger">*</span>
-                                    </label>
-                                    <select name="subject_id" id="subject_id" class="form-control @error('subject_id') is-invalid @enderror" required>
-                                        <option value="">-- Choose a Subject --</option>
-                                        @forelse($subjects as $subject)
-                                            <option value="{{ $subject->id }}" 
-                                                    data-code="{{ $subject->code ?? 'N/A' }}" 
-                                                    data-description="{{ $subject->description ?? 'No description available' }}"
-                                                    {{ old('subject_id') == $subject->id ? 'selected' : '' }}>
-                                                {{ $subject->name }} 
-                                                @if($subject->code)
-                                                    ({{ $subject->code }})
-                                                @endif
-                                            </option>
-                                        @empty
-                                            <option value="" disabled>No subjects available</option>
-                                        @endforelse
-                                    </select>
-                                    @error('subject_id')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                    <small class="form-text text-muted">
-                                        <i class="fa fa-info-circle"></i> Select the subject for your new classroom
-                                    </small>
-                                </div>
+                            <form action="{{ route('teacher.store.classroom') }}" method="POST">
+    @csrf
 
-                                <!-- Section Selection -->
-                                <div class="form-group">
-                                    <label class="form-label">
-                                        <i class="fa fa-users"></i> Select Sections <span class="text-danger">*</span>
-                                        <span id="selectedCount" class="selected-sections-count" style="display: none;">0 selected</span>
-                                    </label>
-                                    
-                                    @if($sections && $sections->count() > 0)
-                                        <!-- Select All Option -->
-                                        <div class="select-all-sections">
-                                            <div class="custom-control custom-checkbox">
-                                                <input type="checkbox" class="custom-control-input" id="selectAllSections">
-                                                <label class="custom-control-label" for="selectAllSections">
-                                                    <strong>Select All Sections</strong>
-                                                </label>
-                                            </div>
-                                        </div>
+    {{-- Subject Selection --}}
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Subject</label>
+        <div class="col-sm-10">
+            <select name="subject_id" class="form-control" required>
+                <option value="">-- Select Subject --</option>
+                @foreach($subjects as $subject)
+                    <option value="{{ $subject->id }}"
+                        {{ old('subject_id') == $subject->id ? 'selected' : '' }}>
+                        {{ $subject->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+    </div>
 
-                                        <!-- Sections List -->
-                                        <div class="sections-container">
-                                            @foreach($sections as $section)
-                                                <div class="section-item" data-section-id="{{ $section->id }}">
-                                                    <div class="custom-control custom-checkbox">
-                                                        <input type="checkbox" 
-                                                               class="custom-control-input section-checkbox" 
-                                                               id="section_{{ $section->id }}" 
-                                                               name="section_ids[]" 
-                                                               value="{{ $section->id }}"
-                                                               {{ in_array($section->id, old('section_ids', [])) ? 'checked' : '' }}>
-                                                        <label class="custom-control-label" for="section_{{ $section->id }}">
-                                                            <div class="section-info">
-                                                                <div>
-                                                                    <div class="section-name">{{ $section->name }}</div>
-                                                                    <div class="section-details">
-                                                                        <i class="fa fa-graduation-cap"></i> Section ID: {{ $section->id }}
-                                                                        @if($section->students_count ?? false)
-                                                                            | <i class="fa fa-user"></i> {{ $section->students_count }} students
-                                                                        @endif
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <div class="alert alert-info">
-                                            <i class="fa fa-info-circle"></i> No sections are available. Please contact the administrator to create sections first.
-                                        </div>
-                                    @endif
+    {{-- Section Selection (single) --}}
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">
+            <i class="fa fa-users"></i> Section <span class="text-danger">*</span>
+        </label>
+        <div class="col-sm-10">
+            <select name="section_id" class="form-control" required>
+                <option value="">-- Select Section --</option>
+                @foreach($sections as $section)
+                    <option value="{{ $section->id }}"
+                        {{ old('section_id') == $section->id ? 'selected' : '' }}>
+                        {{ $section->name }}
+                        @if($section->students_count ?? false)
+                            ({{ $section->students_count }} students)
+                        @endif
+                    </option>
+                @endforeach
+            </select>
 
-                                    @error('section_ids')
-                                        <div class="invalid-feedback" style="display: block;">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                    @error('section_ids.*')
-                                        <div class="invalid-feedback" style="display: block;">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                    
-                                    <small class="form-text text-muted">
-                                        <i class="fa fa-info-circle"></i> Select one or more sections for your classroom. Students from selected sections will be able to access this classroom.
-                                    </small>
-                                </div>
+            @error('section_id')
+                <div class="invalid-feedback" style="display: block;">
+                    {{ $message }}
+                </div>
+            @enderror
 
-                                <!-- Subject Preview Card -->
-                                <div id="subjectPreview" class="card border-info mb-3" style="display: none;">
-                                    <div class="card-header bg-info text-white">
-                                        <h5 class="card-title mb-0">
-                                            <i class="fa fa-eye"></i> Subject Preview
-                                        </h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <p><strong>Subject Name:</strong> <span id="previewName">-</span></p>
-                                                <p><strong>Subject Code:</strong> <span id="previewCode">-</span></p>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <p><strong>Description:</strong></p>
-                                                <p id="previewDescription" class="text-muted">-</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+            <small class="form-text text-muted">
+                <i class="fa fa-info-circle"></i> Select a section for your classroom. Students from this section will be able to access it.
+            </small>
+        </div>
+    </div>
 
-                                <!-- Current Teacher Info -->
-                                <div class="card border-light mb-3">
-                                    <div class="card-header bg-light">
-                                        <h5 class="card-title mb-0">
-                                            <i class="fa fa-user-tie"></i> Classroom Teacher
-                                        </h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="teacher-avatar mr-3">
-                                                <i class="fa fa-user-circle fa-3x text-primary"></i>
-                                            </div>
-                                            <div>
-                                                <h5 class="mb-1">{{ Auth::user()->name }}</h5>
-                                                <p class="text-muted mb-0">{{ Auth::user()->email }}</p>
-                                                <small class="text-success">
-                                                    <i class="fa fa-check-circle"></i> Currently logged in teacher
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+    {{-- Submit Button --}}
+    <div class="form-group row">
+        <div class="col-sm-10 offset-sm-2">
+            <button type="submit" class="btn btn-primary">Create Classroom</button>
+            <button type="button" class="btn btn-secondary ml-2">Cancel</button>
+        </div>
+    </div>
+</form>
 
-                                <!-- Duplicate Check Warning (if applicable) -->
-                                <div id="duplicateWarning" class="alert alert-warning" style="display: none;">
-                                    <i class="fa fa-exclamation-triangle"></i> 
-                                    <strong>Note:</strong> You may already have a classroom for this subject. Please check your existing classrooms before proceeding.
-                                </div>
-
-                                <!-- Form Actions -->
-                                <div class="form-actions">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <a href="{{ route('teacher.teacher_subjects.index') }}" class="btn btn-secondary btn-block">
-                                                <i class="fa fa-times"></i> Cancel
-                                            </a>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
-                                                <i class="fa fa-save"></i> Create Classroom
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
                         </div>
                     </div>
                 </div>

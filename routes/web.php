@@ -6,6 +6,7 @@ use App\Http\Controllers\EventsController;
 use App\Http\Controllers\AnnouncementsController;
 use App\Http\Controllers\FormsController;
 use App\Http\Controllers\StudentManageController;
+use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
@@ -357,6 +358,8 @@ Route::middleware(['auth'])->prefix('student')->name('student.')->group(function
         ->name('project-files');
         
 });
+
+
 
 
 
