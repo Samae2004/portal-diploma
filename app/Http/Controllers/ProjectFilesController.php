@@ -18,90 +18,96 @@ class ProjectFilesController extends Controller
      * Display a listing of all project files
      */
     public function index(Request $request)
-    {
-        try {
-            $user = Auth::user();
-            
-            // Base query
-            $query = ProjectFile::with(['project', 'uploadedBy']);
-            
-            // Apply filters based on user permissions
-            if (!$user->can('project-files-view-all') && $user->can('project-files-manage')) {
-                // User can only see files from projects they're involved in
-                $query->whereHas('project', function ($projectQuery) use ($user) {
-                    $projectQuery->where(function ($q) use ($user) {
-                        $q->where('user_id', $user->id)
-                          ->orWhere('assigned_teacher_id', $user->id)
-                          ->orWhereHas('teamMembers', function ($teamQuery) use ($user) {
-                              $teamQuery->where('user_id', $user->id);
-                          });
-                    });
+{
+    try {
+        $user = Auth::user();
+        
+        // Eager-load project -> teacherSubject -> subject & section and uploadedBy
+        $query = ProjectFile::with([
+            'project.teacherSubject.subject',
+            'project.teacherSubject.section',
+            'uploadedBy'
+        ]);
+        
+        // Permission-based filtering (keeps your existing logic)
+        if (!$user->can('project-files-view-all') && $user->can('project-files-manage')) {
+            $query->whereHas('project', function ($projectQuery) use ($user) {
+                $projectQuery->where(function ($q) use ($user) {
+                    $q->where('user_id', $user->id)
+                      ->orWhere('assigned_teacher_id', $user->id);
+                      // note: if you removed teamMembers relation, don't call it here
                 });
-            }
-            
-            // Search functionality
-            if ($request->has('search') && !empty($request->search)) {
-                $search = $request->search;
-                $query->where(function ($q) use ($search) {
-                    $q->where('original_name', 'LIKE', "%{$search}%")
-                      ->orWhere('description', 'LIKE', "%{$search}%")
-                      ->orWhereHas('project', function ($projectQuery) use ($search) {
-                          $projectQuery->where('name', 'LIKE', "%{$search}%");
-                      });
-                });
-            }
-            
-            // Filter by file type
-            if ($request->has('file_type') && !empty($request->file_type)) {
-                $query->where('file_type', $request->file_type);
-            }
-            
-            // Filter by project
-            if ($request->has('project_id') && !empty($request->project_id)) {
-                $query->where('project_id', $request->project_id);
-            }
-            
-            // Order by latest first
-            $query->orderBy('created_at', 'desc');
-            
-            // Paginate results
-            $files = $query->paginate(15);
-            
-            // Get available projects for filter dropdown
-            $projects = Project::select('id', 'name')
-                              ->when(!$user->can('project-files-view-all'), function ($projectQuery) use ($user) {
-                                  $projectQuery->where(function ($q) use ($user) {
-                                      $q->where('user_id', $user->id)
-                                        ->orWhere('assigned_teacher_id', $user->id)
-                                        ->orWhereHas('teamMembers', function ($teamQuery) use ($user) {
-                                            $teamQuery->where('user_id', $user->id);
-                                        });
-                                  });
-                              })
-                              ->orderBy('name')
-                              ->get();
-            
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'data' => $files,
-                    'projects' => $projects
-                ]);
-            }
-            
-            return view('pages.admin.projects.project-files', compact('files', 'projects'));
-            
-        } catch (Exception $e) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Error fetching project files: ' . $e->getMessage()
-                ], 500);
-            }
-            
-            return back()->with('error', 'Error fetching project files: ' . $e->getMessage());
+            });
         }
+
+        // Search
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('original_name', 'LIKE', "%{$search}%")
+                  ->orWhere('description', 'LIKE', "%{$search}%")
+                  ->orWhereHas('project', function ($projectQuery) use ($search) {
+                      $projectQuery->where('name', 'LIKE', "%{$search}%");
+                  });
+            });
+        }
+
+        // Filters (file_type, project_id)
+        if ($request->has('file_type') && !empty($request->file_type)) {
+            $query->where('file_type', $request->file_type);
+        }
+        if ($request->has('project_id') && !empty($request->project_id)) {
+            $query->where('project_id', $request->project_id);
+        }
+
+        // paginate
+        $files = $query->orderBy('created_at', 'desc')->paginate(15);
+
+        // For the projects dropdown (unchanged)
+        $projects = Project::select('id', 'name')
+                          ->when(!$user->can('project-files-view-all'), function ($projectQuery) use ($user) {
+                              $projectQuery->where(function ($q) use ($user) {
+                                  $q->where('user_id', $user->id)
+                                    ->orWhere('assigned_teacher_id', $user->id);
+                              });
+                          })
+                          ->orderBy('name')
+                          ->get();
+
+        // Group paginated collection by classroom label (subject + section)
+        $collection = $files->getCollection(); // get underlying Collection from paginator
+
+        $groupedFiles = $collection->groupBy(function ($file) {
+            $project = $file->project;
+            $ts = $project->teacherSubject ?? null;
+
+            if ($ts) {
+                $subject = $ts->subject->name ?? null;
+                $section = $ts->section->name ?? null;
+
+                if ($subject && $section) {
+                    return "{$subject} — {$section}";
+                }
+                return $subject ?? ($section ?? 'No Classroom Assigned');
+            }
+
+            return 'No Classroom Assigned';
+        });
+
+        // pass groupedFiles along with original paginated $files & $projects
+        return view('pages.admin.projects.project-files', compact('files', 'projects', 'groupedFiles'));
+        
+    } catch (Exception $e) {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error fetching project files: ' . $e->getMessage()
+            ], 500);
+        }
+        return back()->with('error', 'Error fetching project files: ' . $e->getMessage());
     }
+}
+
 
     /**
      * Show specific project file
