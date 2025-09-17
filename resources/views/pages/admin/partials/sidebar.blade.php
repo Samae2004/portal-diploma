@@ -156,15 +156,26 @@
 
                 
                 {{--Students Management  --}}
-                @can('students-manage')
-                    <li class="{{ request()->routeIs('student-manage.*') ? 'active' : '' }}">
-                        <a href="{{ route('student-manage.index') }}">
-                            <i class="fa fa-graduation-cap yellow_color"></i> <span>Students Management</span>
-                        </a>
-                    </li>
-                @endcan  
+   
+            @can('students-manage')
+                <li class="{{ request()->routeIs('students-manage.*') ? 'active' : '' }}">
+                    <a href="{{ route('student-manage.index') }}">
+                        <i class="fa fa-graduation-cap yellow_color"></i> 
+                        <span>Students Management</span>
+                    </a>
+                </li>
+            @endcan  
+
+          
+                
+             
                 {{--end Students Management  --}}
 
+                
+
+             
+
+                
 
 
 

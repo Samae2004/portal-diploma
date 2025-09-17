@@ -10,6 +10,7 @@ use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\UsersmanageController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TeacherSubjectsController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\ProjectFilesController;
@@ -50,6 +51,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('pages.admin.dashboard');
     
 });
+ Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('pages.admin.dashboard');
+
+
 
 //Events Route
 Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
@@ -78,14 +82,72 @@ Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(functi
 
 // Announcements Route - Use permission instead of role
 Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
+
+    // Direct announcements route - accessible as 'admin.announcements'
     Route::get('/announcements', [AnnouncementsController::class, 'index'])->middleware('can:announcements-manage')->name('announcements');
+    
+    // Announcements group with additional API routes
+    Route::prefix('announcements')->name('announcements.')->group(function () {
+        // API Routes for AJAX calls
+        Route::get('/data', [AnnouncementsController::class, 'getData'])->name('data');
+        Route::post('/store', [AnnouncementsController::class, 'store'])->name('store');
+        Route::put('/update/{id}', [AnnouncementsController::class, 'update'])->name('update');
+        Route::delete('/delete/{id}', [AnnouncementsController::class, 'destroy'])->name('delete');
+        
+        // Additional API routes
+        Route::get('/upcoming', [AnnouncementsController::class, 'upcoming'])->name('upcoming');
+        Route::get('/today', [AnnouncementsController::class, 'today'])->name('today');
+        Route::get('/search', [AnnouncementsController::class, 'search'])->name('search');
+        Route::get('/month/{year}/{month}', [AnnouncementsController::class, 'getMonthData'])->name('month.data');
+        Route::get('/statistics', [AnnouncementsController::class, 'getStatistics'])->name('statistics');
+    });
+    
 });
 
 
 
 // Forms Route - Use permission instead of role
+// Forms Route - Use permission instead of role
+// Forms Route - Use permission instead of role
 Route::middleware(['auth'])->prefix('admin')->name('pages.admin.')->group(function () {
-    Route::get('/forms', [FormsController::class, 'index'])->middleware('can:forms-manage')->name('forms');
+    // Route::get('/forms', [FormsController::class, 'index'])->middleware('can:forms-manage')->name('forms');
+
+    
+    
+});
+
+
+
+
+Route::get('/forms', [FormsController::class, 'index'])->name('pages.admin.forms');
+Route::post('/forms', [FormsController::class, 'store'])->name('pages.admin.forms.store');
+Route::put('/forms/{form}/update', [FormsController::class, 'update'])->name('pages.admin.forms.update');
+Route::delete('/forms/{form}', [FormsController::class, 'destroy'])->name('pages.admin.forms.destroy');
+Route::get('/forms/{form}/download', [FormsController::class, 'download'])->name('pages.admin.forms.download');
+
+    
+    
+
+
+
+
+
+//Eliza mae Subject-manage area modified not done.
+
+Route::middleware(['auth', 'permission:subject-manage'])->group(function () {
+    
+    // Main resource routes for students with admin prefix
+    Route::prefix('admin')->group(function () {
+        Route::resource('subject-manage', App\Http\Controllers\StudentManageController::class)->names([
+            'index' => 'subject-manage.index',
+            'create' => 'subject-manage.create', 
+            'store' => 'subject-manage.store',
+            'show' => 'subject-manage.show',
+            'edit' => 'subject-manage.edit',
+            'update' => 'subject-manage.update',
+            'destroy' => 'subject-manage.destroy'
+        ]);
+    });
 });
 
 
@@ -400,13 +462,13 @@ Route::middleware(['auth', 'role:teacher'])->group(function () {
 // AL's Teacher Routes end.
 
 // AL's Teacher Project Routes
-Route::prefix('teacher-subjects/{teacherSubject}')->group(function () {
-    Route::get('/projects', [ProjectsController::class, 'index'])->name('projects.index');
-    Route::post('/projects', [ProjectsController::class, 'store'])->name('projects.store');
-});
+// Route::prefix('teacher-subjects/{teacherSubject}')->group(function () {
+//     // Route::get('/projects', [ProjectsController::class, 'index'])->name('projects.index');
+//     // Route::post('/projects', [ProjectsController::class, 'store'])->name('projects.store');
+// });
 
-Route::get('/teacher-subjects/{teacherSubject}/projects/{project}', [ProjectsController::class, 'show'])
-    ->name('projects.show');
+// Route::get('/teacher-subjects/{teacherSubject}/projects/{project}', [ProjectsController::class, 'show'])
+//     ->name('projects.show');
 
 Route::get('teacher-subjects/{teacherSubject}', [TeacherSubjectsController::class, 'show'])
     ->name('teacher-subjects.show');

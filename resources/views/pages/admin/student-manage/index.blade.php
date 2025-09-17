@@ -35,6 +35,7 @@
     <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
+                
              <h2>Students Management</h2>
             </div>
         </div>
@@ -43,6 +44,7 @@
 
 
 <div class="container-fluid">
+    <a href="{{ url()->previous() }}" class="btn btn-secondary mb-3">← Go Back</a>
     <div class="row">
         <div class="col-12">
             <div class="white_shd full margin_bottom_30">
@@ -104,9 +106,11 @@
                                         <button type="submit" class="btn btn-primary btn-block">
                                             <i class="fa fa-filter"></i> Filter
                                         </button>
+                                        
                                         <a href="{{ route('student-manage.index') }}" class="btn btn-secondary btn-block mt-2">
                                             <i class="fa fa-refresh"></i> Clear
                                         </a>
+                                        
                                     </div>
                                 </div>
                             </form>
@@ -230,31 +234,32 @@
                                                                    class="btn btn-sm btn-info" title="View">
                                                                     <i class="fa fa-eye"></i>
                                                                 </a>
-                                                                <button type="button" 
-                                                                        class="btn btn-sm btn-warning" 
-                                                                        title="Edit"
-                                                                        data-student-id="{{ $student->id }}"
-                                                                        data-first-name="{{ $student->first_name }}"
-                                                                        data-last-name="{{ $student->last_name }}"
-                                                                        data-middle-name="{{ $student->middle_name }}"
-                                                                        data-extension-name="{{ $student->extension_name }}"
-                                                                        data-contact-number="{{ $student->contact_number }}"
-                                                                        data-email-address="{{ $student->email_address }}"
-                                                                        data-street-no="{{ $student->street_no }}"
-                                                                        data-street-address="{{ $student->street_address }}"
-                                                                        data-barangay="{{ $student->barangay }}"
-                                                                        data-municipality-city="{{ $student->municipality_city }}"
-                                                                        data-district-province="{{ $student->district_province }}"
-                                                                        data-sex="{{ $student->sex }}"
-                                                                        data-date-of-birth="{{ $student->date_of_birth }}"
-                                                                        data-age="{{ $student->age }}"
-                                                                        data-civil-status="{{ $student->civil_status }}"
-                                                                        data-highest-grade-completed="{{ $student->highest_grade_completed }}"
-                                                                        data-nationality="{{ $student->nationality }}"
-                                                                        data-section-id="{{ $student->section_id }}"
-                                                                        onclick="openEditModal(this)">
-                                                                    <i class="fa fa-edit"></i>
-                                                                </button>
+                                                               <button type="button" 
+                                                                    class="btn btn-sm btn-warning" 
+                                                                    title="Edit"
+                                                                    data-student-id="{{ $student->id }}"
+                                                                    data-first-name="{{ $student->first_name }}"
+                                                                    data-last-name="{{ $student->last_name }}"
+                                                                    data-middle-name="{{ $student->middle_name }}"
+                                                                    data-extension-name="{{ $student->extension_name }}"
+                                                                    data-contact-number="{{ $student->contact_number }}"
+                                                                    data-email-address="{{ $student->email_address }}"
+                                                                    data-street-no="{{ $student->street_no }}"
+                                                                    data-street-address="{{ $student->street_address }}"
+                                                                    data-barangay="{{ $student->barangay }}"
+                                                                    data-municipality-city="{{ $student->municipality_city }}"
+                                                                    data-district-province="{{ $student->district_province }}"
+                                                                    data-sex="{{ $student->sex }}"
+                                                                    data-date-of-birth="{{ \Carbon\Carbon::parse($student->date_of_birth)->format('Y-m-d') }}"
+                                                                    data-age="{{ $student->age }}"
+                                                                    data-civil-status="{{ $student->civil_status }}"
+                                                                    data-highest-grade-completed="{{ $student->highest_grade_completed }}"
+                                                                    data-nationality="{{ $student->nationality }}"
+                                                                    data-section-id="{{ $student->section_id }}"
+                                                                    onclick="openEditModal(this)">
+                                                                <i class="fa fa-edit"></i>
+                                                        </button>
+
                                                                 <button type="button" 
                                                                         class="btn btn-sm btn-danger" 
                                                                         title="Delete"
@@ -355,7 +360,7 @@
 
                             <div class="form-group">
                                 <label class="form_label">Date of Birth</label>
-                                <input type="date" class="form-control" id="edit_date_of_birth" name="date_of_birth" required>
+                                <input type="text" class="form-control" id="edit_date_of_birth" name="date_of_birth" required>
                             </div>
 
                             <div class="form-group">
