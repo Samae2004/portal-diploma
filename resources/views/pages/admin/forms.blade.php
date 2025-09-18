@@ -1,16 +1,19 @@
 @extends('pages.admin.layout')
 
 @section('content')
-<div class="page-inner">
-    <!-- Go Back Button -->
-    
+
     <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
-                <h2>Manage Forms</h2>
+                <h2>Forms</h2>
             </div>
         </div>
     </div>
+
+<div class="page-inner">
+    <!-- Go Back Button -->
+    
+
     
 
     <!-- Success Message -->

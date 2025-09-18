@@ -69,7 +69,7 @@
                 @if(Auth::user()->hasRole('admin'))
                     <li class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <a href="{{ route('pages.admin.dashboard') }}">
-                            <i class="fa fa-home yellow_color"></i> <span>Admin Dashboard</span>
+                            <i class="fa fa-home darkgreen_color"></i> <span>Admin Dashboard</span>
                         </a>
                     </li>
                 @endif
@@ -88,7 +88,7 @@
                     @if(Auth::user()->hasRole('teacher'))
                         <li class="{{ request()->routeIs('teacher*') ? 'active' : '' }}">
                             <a href="{{ route('teacher') }}">
-                                <i class="fa fa-home yellow_color"></i> <span>Dashboard</span>
+                                <i class="fa fa-home darkgreen_color"></i> <span>Dashboard</span>
                             </a>
                         </li>
                     @endif
@@ -100,7 +100,7 @@
                 @if(Auth::user()->hasRole('teacher'))
                     <li class="{{ request()->routeIs('teacher.teacher_subjects.*') || request()->routeIs('teacher.*classroom*') ? 'active' : '' }}">
                         <a href="{{ route('teacher.teacher_subjects.index') }}">
-                            <i class="fa fa-building yellow_color"></i> <span>My Classrooms</span>
+                            <i class="fa fa-building darkgreen_color"></i> <span>My Classrooms</span>
                         </a>
                     </li>
                 @endif
@@ -116,7 +116,7 @@
 @if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
     <li class="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'active' : '' }}">
         <a href="#contentManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'true' : 'false' }}">
-            <i class="fa fa-folder yellow_color"></i> <span>Content Management</span>
+            <i class="fa fa-folder darkgreen_color"></i> <span>Content Management</span>
         </a>
         <ul class="collapse {{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'show' : '' }}" id="contentManagement">
             <!-- Announcements -->
@@ -160,7 +160,7 @@
             @can('students-manage')
                 <li class="{{ request()->routeIs('students-manage.*') ? 'active' : '' }}">
                     <a href="{{ route('student-manage.index') }}">
-                        <i class="fa fa-graduation-cap yellow_color"></i> 
+                        <i class="fa fa-graduation-cap darkgreen_color"></i> 
                         <span>Students Management</span>
                     </a>
                 </li>
@@ -184,7 +184,7 @@
                 @if(auth()->user()->can('projects-manage') || auth()->user()->can('projects-view-all') || auth()->user()->can('projects-approve') || auth()->user()->can('projects-grade') || auth()->user()->can('project-files-manage') || auth()->user()->can('project-files-view-all'))
                     <li class="{{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'active' : '' }}">
                         <a href="#projectManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'true' : 'false' }}">
-                            <i class="fa fa-tasks yellow_color"></i> <span>Project Management</span>
+                            <i class="fa fa-tasks darkgreen_color"></i> <span>Project Management</span>
                         </a>
                         <ul class="collapse {{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'show' : '' }}" id="projectManagement">
                             
@@ -248,7 +248,7 @@
                     @if(Auth::user()->hasRole('admin'))
                         <li class="{{ request()->routeIs('admin.usersmanage') || request()->routeIs('users.*') ? 'active' : '' }}">
                             <a href="{{ route('pages.admin.usersmanage') }}">
-                                <i class="fa fa-users yellow_color"></i> <span>User Management</span>
+                                <i class="fa fa-users darkgreen_color"></i> <span>User Management</span>
                             </a>
                         </li>
                     @endif
@@ -262,7 +262,7 @@
                 @if(Auth::user()->hasRole('student'))
                     <li class="{{ request()->routeIs('student.*') ? 'active' : '' }}">
                         <a href="{{ route('pages.student.dashboard.index') }}">
-                            <i class="fa fa-graduation-cap yellow_color"></i> <span>Dashboard</span>
+                            <i class="fa fa-graduation-cap darkgreen_color"></i> <span>Dashboard</span>
                         </a>
                     </li>
                 @endif
