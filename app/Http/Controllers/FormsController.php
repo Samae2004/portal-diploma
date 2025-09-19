@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Form;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpPresentation\IOFactory; // For PPTX
+use PhpOffice\PhpWord\IOFactory as WordIO; // For DOCX
 
 class FormsController extends Controller
 {
@@ -19,6 +21,7 @@ class FormsController extends Controller
 
         return view('pages.admin.forms', compact('forms', 'search'));
     }
+    
 
     public function store(Request $request)
     {
@@ -78,4 +81,88 @@ class FormsController extends Controller
     {
         return Storage::disk('public')->download($form->filename, $form->original_filename);
     }
+
+    public function convertToPdf($filename)
+    {
+        $inputPath = storage_path("app/public/{$filename}");
+        $outputDir = storage_path("app/public/previews");
+
+        // Ensure output folder exists
+        if (!file_exists($outputDir)) {
+            mkdir($outputDir, 0777, true);
+        }
+
+        // Delete previous PDF preview if exists
+        $pdfPath = $outputDir . '/' . pathinfo($filename, PATHINFO_FILENAME) . '.pdf';
+        if (file_exists($pdfPath)) {
+            unlink($pdfPath);
+        }
+
+        // Full path to LibreOffice
+        $soffice = '"C:\Program Files\LibreOffice\program\soffice.exe"';
+
+        // Build command
+        $cmd = "{$soffice} --headless --convert-to pdf --outdir \"{$outputDir}\" \"{$inputPath}\"";
+
+        // Execute command
+        exec($cmd, $output, $returnVar);
+
+        if ($returnVar !== 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Conversion failed',
+                'output' => $output,
+                'return_var' => $returnVar
+            ]);
+        }
+
+        // Return the PDF preview
+        return redirect()->route('forms.preview', pathinfo($filename, PATHINFO_FILENAME) . '.pdf');
+    }
+
+    /**
+     * Preview the generated PDF
+     */
+   public function preview($pdfFilename)
+{
+    $previewPath = storage_path("app/public/previews/{$pdfFilename}");
+    $originalFile = storage_path("app/public/" . pathinfo($pdfFilename, PATHINFO_FILENAME));
+
+    // Detect the original extension (docx, pptx, etc.)
+    $extensions = ['docx', 'pptx', 'xlsx'];
+    $found = false;
+    foreach ($extensions as $ext) {
+        if (file_exists($originalFile . '.' . $ext)) {
+            $originalFile .= '.' . $ext;
+            $found = true;
+            break;
+        }
+    }
+
+    if (!$found) {
+        return abort(404, 'Original file not found.');
+    }
+
+    // If PDF doesn't exist, generate it
+    if (!file_exists($previewPath)) {
+        $outputDir = storage_path("app/public/previews");
+        if (!file_exists($outputDir)) mkdir($outputDir, 0777, true);
+
+        $soffice = '"C:\Program Files\LibreOffice\program\soffice.exe"';
+        $cmd = "{$soffice} --headless --convert-to pdf --outdir \"{$outputDir}\" \"{$originalFile}\"";
+        exec($cmd, $output, $returnVar);
+
+        if ($returnVar !== 0 || !file_exists($previewPath)) {
+            return abort(500, 'PDF conversion failed.');
+        }
+    }
+
+    // Return PDF for inline display
+    return response()->file($previewPath);
 }
+
+}
+
+
+    
+

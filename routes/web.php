@@ -124,6 +124,13 @@ Route::post('/forms', [FormsController::class, 'store'])->name('pages.admin.form
 Route::put('/forms/{form}/update', [FormsController::class, 'update'])->name('pages.admin.forms.update');
 Route::delete('/forms/{form}', [FormsController::class, 'destroy'])->name('pages.admin.forms.destroy');
 Route::get('/forms/{form}/download', [FormsController::class, 'download'])->name('pages.admin.forms.download');
+Route::get('/forms/convert/{filename}', [FormsController::class, 'convertToPdf'])->name('forms.convert');
+Route::get('/forms/preview/{pdfFilename}', [FormsController::class, 'preview'])->name('forms.preview');
+
+
+
+
+
 
     
     
@@ -134,21 +141,6 @@ Route::get('/forms/{form}/download', [FormsController::class, 'download'])->name
 
 //Eliza mae Subject-manage area modified not done.
 
-Route::middleware(['auth', 'permission:subject-manage'])->group(function () {
-    
-    // Main resource routes for students with admin prefix
-    Route::prefix('admin')->group(function () {
-        Route::resource('subject-manage', App\Http\Controllers\StudentManageController::class)->names([
-            'index' => 'subject-manage.index',
-            'create' => 'subject-manage.create', 
-            'store' => 'subject-manage.store',
-            'show' => 'subject-manage.show',
-            'edit' => 'subject-manage.edit',
-            'update' => 'subject-manage.update',
-            'destroy' => 'subject-manage.destroy'
-        ]);
-    });
-});
 
 
 
