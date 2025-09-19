@@ -44,8 +44,8 @@
 
 /* Main menu items when active */
 .sidebar_blog_2 ul.components > li.active > a {
-    background-color: #007bff !important; /* Blue background for active item */
-    color: #ffffff !important; /* White text */
+    background-color: #9bd7c5 !important; /* Blue background for active item */
+    color: #193e35 !important; /* White text */
     border-radius: 4px;
     box-shadow: 0 2px 4px rgba(0,123,255,0.3);
 }
@@ -65,23 +65,23 @@
     border-radius: 4px;
     margin-left: 10px;
     padding-left: 15px;
-    border-left: 3px solid #ffc107; /* Yellow accent border */
+    border-left: 3px solid #2e6a58; /* Yellow accent border */
     font-weight: bold;
 }
 
 /* Specific styling for collapsed submenu items */
 .sidebar_blog_2 ul.collapse > li.active > a {
     background-color: #28a745 !important; /* Green for active submenu */
-    color: #ffffff !important;
+    color: #9bd7c5 !important;
     border-radius: 4px;
     font-weight: bold;
-    border-left: 3px solid #ffc107;
+    border-left: 3px solid #2e6a58;
 }
 
 /* Submenu items hover effect */
 .sidebar_blog_2 ul.components > li > ul > li > a:hover {
-    background-color: #f8f9fa !important;
-    color: #007bff !important;
+    background-color: #8fcbb9 !important;
+    color: #0e4a38ff !important;
     border-radius: 4px;
     margin-left: 10px;
     padding-left: 15px;
@@ -91,17 +91,17 @@
 /* Active parent menu when submenu is active */
 .sidebar_blog_2 ul.components > li:has(ul li.active) > a {
     background-color: rgba(0,123,255,0.1) !important;
-    color: #007bff !important;
+    color: #9bd7c5 !important;
     border-radius: 4px;
 }
 
 /* Icon color changes for active items */
 .sidebar_blog_2 ul.components > li.active > a > i {
-    color: #ffc107 !important; /* Yellow color for active icons */
+    color: #2e6a58 !important; /* Yellow color for active icons */
 }
 
 .sidebar_blog_2 ul.components > li > ul > li.active > a > i {
-    color: #ffc107 !important; /* Yellow color for active submenu icons */
+    color: #2e6a58 !important; /* Yellow color for active submenu icons */
 }
 
 /* Smooth transitions for all menu items */

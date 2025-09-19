@@ -1,15 +1,28 @@
 @extends('pages.admin.layout')
 
 @section('content')
+<<<<<<< HEAD
 <div class="page-inner">
     <!-- Go Back Button -->
+=======
+
+>>>>>>> c82047603aeedf614467e34a816f6aa72bb9bf9c
     <div class="row column_title">
         <div class="col-md-12">
             <div class="page_title">
-                <h2>Manage Forms</h2>
+                <h2>Forms</h2>
             </div>
         </div>
     </div>
+<<<<<<< HEAD
+=======
+
+<div class="page-inner">
+    <!-- Go Back Button -->
+    
+
+    
+>>>>>>> c82047603aeedf614467e34a816f6aa72bb9bf9c
 
     <!-- Success Message -->
     @if(session('success'))

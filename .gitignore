@@ -2,6 +2,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 *.log
 .DS_Store
 .env
@@ -27,6 +28,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 =======
+=======
+>>>>>>> dd4fd91 (Initial commit)
 =======
 >>>>>>> dd4fd91 (Initial commit)
 =======
@@ -86,6 +89,9 @@ Thumbs.db
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> dd4fd91 (Initial commit)
+=======
 >>>>>>> dd4fd91 (Initial commit)
 =======
 >>>>>>> dd4fd91 (Initial commit)
