@@ -9,14 +9,40 @@ class StudentsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request )
-    {
-        //  $sidebarData = $this->getSidebarData();
+    // public function index(Request $request )
+    // {
+    //     //  $sidebarData = $this->getSidebarData();
         
-        // Return dashboard view with all data
-        return view('pages.student.dashboard.index');
+    //     // Return dashboard view with all data
+    //     return view('pages.student.dashboard.index');
         
+    // }
+
+    public function index(Request $request)
+{
+    $user = auth()->user();
+    $student = $user->student; // Assuming User has a student relationship
+    
+    if (!$student) {
+        // Handle case where user is not a student
+        return view('pages.student.dashboard.index', ['classrooms' => collect()]);
     }
+    
+    // Get the student's section
+    $section = $student->section;
+    
+    if (!$section) {
+        return view('pages.student.dashboard.index', ['classrooms' => collect()]);
+    }
+    
+    // Get all TeacherSubjects (classrooms) for the student's section
+    $classrooms = \App\Models\TeacherSubject::where('section_id', $section->id)
+        ->with(['subject', 'teacher'])
+        ->get();
+    
+    return view('pages.student.dashboard.index', compact('classrooms'));
+}
+
 
     /**
      * Show the form for creating a new resource.
