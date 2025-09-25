@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Announcement;
+use App\Models\Event;
+
 
 class StudentsController extends Controller
 {
@@ -25,14 +28,14 @@ class StudentsController extends Controller
     
     if (!$student) {
         // Handle case where user is not a student
-        return view('pages.student.dashboard.index', ['classrooms' => collect()]);
+        return view('pages.student.dashboard.index', ['classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
     }
     
     // Get the student's section
     $section = $student->section;
     
     if (!$section) {
-        return view('pages.student.dashboard.index', ['classrooms' => collect()]);
+        return view('pages.student.dashboard.index', ['classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
     }
     
     // Get all TeacherSubjects (classrooms) for the student's section
@@ -40,8 +43,13 @@ class StudentsController extends Controller
         ->with(['subject', 'teacher'])
         ->get();
     
-    return view('pages.student.dashboard.index', compact('classrooms'));
+    // Fetch latest announcements and events
+    $announcements = \App\Models\Announcement::latest()->take(5)->get(); // Limit to 5 for dashboard
+    $events = \App\Models\Event::latest()->take(5)->get();
+    
+    return view('pages.student.dashboard.index', compact('classrooms', 'announcements', 'events'));
 }
+
 
 
     /**

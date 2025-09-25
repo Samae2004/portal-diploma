@@ -108,6 +108,55 @@
 </div>
 @endif
 
+<div class="col-lg-6">
+    <div class="white_shd full margin_bottom_30">
+        <div class="full graph_head">
+            <div class="heading1 margin_0">
+                <h2><i class="fa fa-question-circle"></i> Announcements & Events</h2>
+            </div>
+        </div>
+
+        <div class="msg_list_main">
+            
+            {{-- Announcements Section --}}
+            <div class="p-2 mb-3 rounded"> {{-- light blue --}}
+                <h5 class="mb-2"><i class="fa fa-comments-o"></i> Announcements</h5>
+                @forelse ($announcements as $announcement)                    
+                <ul class="msg_list">
+                    <li>
+                        <span>
+                            <span class="name_user">{{ $announcement->title }}</span>
+                            <span class="msg_user text-primary">{{ $announcement->description ?? 'No description.' }}</span>
+                            <span class="time_ago">{{ $announcement->created_at->diffForHumans() }}</span>
+                        </span>
+                    </li>
+                </ul>
+                @empty
+                <p class="text-muted">No announcements available.</p>
+                @endforelse
+            </div>
+
+            {{-- Events Section --}}
+            <div class="p-2 rounded"> {{-- light green --}}
+                <h5 class="mb-2"><i class="fa fa-calendar"></i> Events</h5>
+                @forelse ($events as $event)                    
+                <ul class="msg_list">
+                    <li>
+                        <span>
+                            <span class="name_user">{{ $event->title }}</span>
+                            <span class="msg_user text-success">{{ $event->description ?? 'No description.' }}</span>
+                            <span class="time_ago">{{ $event->created_at->diffForHumans() }}</span>
+                        </span>
+                    </li>
+                </ul>
+                @empty
+                <p class="text-muted">No events available.</p>
+                @endforelse
+            </div>
+
+        </div>
+    </div>
+</div>
 {{-- end of Title --}}
 
 
