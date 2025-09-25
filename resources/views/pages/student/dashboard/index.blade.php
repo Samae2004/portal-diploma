@@ -174,6 +174,34 @@
 </div>
 {{-- end of Title --}}
 
+{{-- Notifications --}}
+@if($notifications->count() > 0)
+<div class="row">
+    <div class="col-md-12">
+        <div class="white_shd full margin_bottom_30">
+            <div class="full graph_head">
+                <div class="heading1 margin_0">
+                    <h2>Notifications</h2>
+                </div>
+            </div>
+            <div class="full inner_elements">
+                <ul class="list-group">
+                    @foreach($notifications as $notification)
+                    <li class="list-group-item">
+                        <a href="{{ route('student.classroom.show', $notification->data['classroom_id']) }}" class="text-decoration-none">
+                            {{ $notification->data['message'] }}
+                        </a>
+                        <small class="text-muted">{{ $notification->created_at->diffForHumans() }}</small>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
+
 
 
 @endsection

@@ -8,6 +8,8 @@ use App\Models\TeacherSubject; // Model for teacher_subjects
 use App\Models\Subject; // Model for subjects
 use App\Models\Section; // Model for Sections
 use Illuminate\Support\Str;
+use App\Notifications\ClassroomInvitationNotification;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * @method \Illuminate\Routing\Controller middleware($middleware, array $options = [])
@@ -92,6 +94,13 @@ class TeacherSubjectsController extends Controller
         // foreach ($students as $student) {
         //     // Send notification or email
         // }
+
+        // Send invitations to students in the section
+        $students = $classroom->section->students;
+        foreach ($students as $student) {
+            $student->user->notify(new ClassroomInvitationNotification($classroom));
+        }
+
 
         return redirect()->route('teacher.teacher_subjects.index')
                          ->with('success', "Classroom for {$classroom->subject->name} in section {$classroom->section->name} created successfully!");

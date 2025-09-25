@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\TeacherSubject;
 
 class StudentsController extends Controller
 {
@@ -27,16 +28,55 @@ class StudentsController extends Controller
         return view('pages.student.dashboard.index', ['user' => $user, 'classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
     }
 
-    // Get all TeacherSubjects (classrooms) for the student's section
-    $classrooms = \App\Models\TeacherSubject::where('section_id', $section->id)
-        ->with(['subject', 'teacher'])
-        ->get();
+    $readNotifications = auth()->user()->notifications()
+    ->where('type', 'App\\Notifications\\ClassroomInvitationNotification')
+    ->whereNotNull('read_at')
+    ->get();
+
+$readNotificationClassroomIds = $readNotifications->map(function ($notification) {
+    return $notification->data['classroom_id'] ?? null;
+})->filter()->unique();
+
+$classrooms = TeacherSubject::with(['subject', 'teacher'])
+    ->whereIn('id', $readNotificationClassroomIds)
+    ->get();
 
     // Fetch latest announcements and events
-    $announcements = \App\Models\Announcement::latest()->take(5)->get(); // Limit to 5 for dashboard
-    $events = \App\Models\Event::latest()->take(5)->get();
+    $announcements = \App\Models\Announcement::latest()->get(); // Limit to 5 for dashboard
+    $events = \App\Models\Event::latest()->get();
+    $notifications = auth()->user()->notifications()->latest()->take(5)->get();
 
-    return view('pages.student.dashboard.index', compact('user', 'classrooms', 'announcements', 'events'));
+
+    return view('pages.student.dashboard.index', compact('user', 'classrooms', 'announcements', 'events', 'notifications'));
+}
+
+
+public function showClassroom($id)
+{
+    $user = auth()->user();
+    $student = $user->student;
+
+    if (!$student) {
+        abort(403, 'Unauthorized');
+    }
+
+    // Get the classroom, but only if it's in the student's section
+    $classroom = TeacherSubject::with(['subject', 'teacher', 'section', 'projects'])
+        ->where('id', $id)
+        ->where('section_id', $student->section_id)
+        ->firstOrFail();
+
+    // Mark the invitation notification as read
+    $notification = $user->notifications()
+        ->where('type', 'App\\Notifications\\ClassroomInvitationNotification')
+        ->where('data->classroom_id', $id)
+        ->first();
+
+    if ($notification && is_null($notification->read_at)) {
+        $notification->markAsRead();
+    }
+
+    return view('pages.student.classroom.show', compact('classroom'));
 }
 
 
