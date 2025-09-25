@@ -9,15 +9,6 @@ class StudentsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request )
-    {
-        //  $sidebarData = $this->getSidebarData();
-        
-        // Return dashboard view with all data
-        return view('pages.student.dashboard.index');
-        
-<<<<<<< HEAD
-    // }
 
     public function index(Request $request)
 {
@@ -49,9 +40,6 @@ class StudentsController extends Controller
 }
 
 
-=======
-    }
->>>>>>> b66594ad0834cb7cea3da26ebce32556b6a183c3
 
     /**
      * Show the form for creating a new resource.

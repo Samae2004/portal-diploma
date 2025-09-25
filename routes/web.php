@@ -484,68 +484,15 @@ Route::resource('projects', ProjectsController::class);
 
 // Student-only routes (if needed) 
 Route::middleware(['auth', 'role:student'])->group(function () {
-<<<<<<< HEAD
     // Route::get('/student', function () {
     //     return view('pages.student.dashboard.index');
     // })->name('pages.student.dashboard.index');
     Route::get('/student', [StudentsController::class, 'index'])->name('pages.student.dashboard.index');
    
-=======
-    Route::get('/student', function () {
-        return view('pages.student.dashboard.index');
-    })->name('pages.student.dashboard.index');
-
-
-    // For viewing classroom
-
-
-Route::get('/student/dashboard', [StudentsController::class, 'dashboard'])
-    ->name('student.dashboard');
-
->>>>>>> b66594ad0834cb7cea3da26ebce32556b6a183c3
 });
 
 
-Route::get('/student', function () {
-    $student = auth()->user();
-    // safe defaults
-    $totalClassrooms   = 0;
-    $totalSubjects     = 0;
-    $classrooms        = collect();
-    $recentClassrooms  = collect();
-    $announcements     = collect();
-    $events            = collect();
 
-    // Fetch announcements safely
-    if (class_exists(\App\Models\Announcement::class)) {
-        try {
-            $announcements = \App\Models\Announcement::latest()->take(5)->get();
-        } catch (\Throwable $e) {
-            $announcements = collect();
-        }
-    }
-
-    // Fetch events safely
-    if (class_exists(\App\Models\Event::class)) {
-        try {
-            $events = \App\Models\Event::latest()->take(5)->get();
-        } catch (\Throwable $e) {
-            $events = collect();
-        }
-          
-
-    }
-
-    return view('pages.student.dashboard.index', compact(
-        'student',
-        'totalClassrooms',
-        'totalSubjects',
-        'classrooms',
-        'recentClassrooms',
-        'announcements',
-        'events'
-    ));
-})->middleware(['auth', 'role:student'])->name('pages.student.dashboard.index');
 
 // Student joins a teacherSubject classroom
 // Route::post('/student/join/{teacherSubject}', [StudentsController::class, 'joinClass'])
