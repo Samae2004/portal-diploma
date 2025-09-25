@@ -1697,12 +1697,12 @@ a[data-toggle="collapse"] {
 }
 
 .dash_blog {
-    min-height: 650px;
+    min-height: 150px;
     background: #fff;
     border-radius: 5px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
     float: left;
-    width: 100%;
+    width: 70%;
     margin-bottom: 15px;
 }
 
@@ -1744,7 +1744,7 @@ a[data-toggle="collapse"] {
 }
 
 .task_list li {
-    padding: 20px 40px;
+    padding: 10px 10px;
     border-bottom: solid #eee 1px;
     line-height: normal;
     font-size: 16px;
@@ -1856,13 +1856,13 @@ button.main_bt {
 }
 
 .msg_list_main ul li {
-    padding: 22px 40px;
+    padding: 10x 10px;
     border-bottom: solid #eee 1px;
     line-height: normal;
     font-size: 14px;
     border-left: solid 5px #666;
     float: left;
-    width: 100%;
+    width: 98%;
     display: flex;
     position: relative;
 }

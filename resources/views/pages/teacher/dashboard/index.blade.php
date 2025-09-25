@@ -166,93 +166,6 @@
             </div>
         </div>
 
-                    {{-- AL's announcements and events teacher dashboard --}}
-                    <div class="row column4 graph">
-                    {{-- AL's Announcements Teacher Dashboard --}}               
-                        <div class="col-md-6">
-                            <div class="dash_blog">
-                                <div class="dash_blog_inner">
-                                    <div class="dash_head">
-                                        <h3>
-                                            <span><i class="fa fa-comments-o"></i> Announcements</span>
-                                        </h3>
-                                    </div>
-                                    <div class="list_cont">
-                                        <p>Newest First</p>
-                                    </div>
-                                    @php
-                                        $announcements = $announcements ?? collect();
-                                        $count = $announcements->count();
-                                        // show a viewport tall enough for five items; become scrollable only when there are more than 5
-                                        $containerStyle = $count > 5 ? 'max-height:560px; overflow-y:auto;' : '';
-                                    @endphp
-
-                                    <div class="msg_list_main" style="{{ $containerStyle }}">
-                                        @foreach ($announcements as $announcement)                    
-                                        <ul class="msg_list">
-                                            <li>
-                                                <span>
-                                                    <img src="{{ asset('template-admin/images/layout_img/msg2.png') }}" class="img-responsive" alt="#" />
-                                                </span>
-                                                <span>
-                                                    <span class="name_user">{{ $announcement->title }}</span>
-                                                    <span class="msg_user">{{ $announcement->description ?? 'No description.' }}</span>
-                                                    <span class="time_ago">{{ optional($announcement->created_at)->diffForHumans() }}</span>
-                                                </span>
-                                            </li>
-                                        </ul>
-                                        @endforeach
-                                    </div>
-                                    <div class="read_more">
-                                        {{-- <div class="center">
-                                            <a class="main_bt read_bt" href="#">Read More (no functions)</a>
-                                        </div> --}}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        {{-- AL's Announcements Teacher Dashboard End. --}}
-
-                        <div class="col-md-6 margin_bottom_30">
-                           <div class="dash_blog">
-                              <div class="dash_blog_inner">
-                                 <div class="dash_head">
-                                    <h3><span><i class="fa fa-calendar"></i> {{ now()->format('F j, Y') }}</span></h3>
-                                 </div>
-                                 <div class="list_cont">
-                                        <p>On-going Event: If none, then none. If there are any, then the name of the event will show </p>
-                                    </div>
-                                    @php
-                                        $announcements = $announcements ?? collect();
-                                        $count = $announcements->count();
-                                        $containerStyle = $count > 5 ? 'max-height:560px; overflow-y:auto;' : '';
-                                    @endphp
-
-                                    <div class="msg_list_main" style="{{ $containerStyle }}">
-                                        @foreach ($events as $event)                    
-                                        <ul class="msg_list">
-                                            <li>
-                                                <span>
-                                                    <img src="{{ asset('template-admin/images/layout_img/msg2.png') }}" class="img-responsive" alt="#" />
-                                                </span>
-                                                <span>
-                                                    <span class="name_user">{{ $event->title }}</span>
-                                                    <span class="msg_user">{{ $event->description ?? 'No description.' }}</span>
-                                                    <span class="time_ago">{{ optional($event->created_at)->diffForHumans() }}</span>
-                                                </span>
-                                            </li>
-                                        </ul>
-                                        @endforeach
-                                    </div>
-                                 <div class="read_more">
-                                    {{-- <div class="center"><a class="main_bt read_bt" href="#">Read More</a></div> --}}
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     {{-- AL's announcements and events teacher dashboard end --}}
-
         <!-- Quick Actions -->
         <div class="row">
             <div class="col-md-12">
@@ -308,11 +221,6 @@
                     <div class="full progress_bar_inner">
                         <div class="padding_infor_info">
                             @if($classrooms->count() > 0)
-                            {{-- classroom sort --}}
-                            @php
-                                $classrooms = ($classrooms ?? collect())->sortByDesc('created_at')->values();
-                            @endphp
-                            {{-- End classroom sort --}}
                                 @foreach($classrooms as $classroom)
                                     <div class="classroom-card mb-3">
                                         <div class="card border-left-primary">

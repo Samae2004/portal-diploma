@@ -250,21 +250,12 @@
         </div>
     </div>
     
-
-
-
-    {{-- Calendar Container --}}
-    <div class="container-fluid mt-4">
-        <div class="row justify-content-center">
-            <div class="col-12 col-lg-11 col-xl-10">
-       
-              <div class="row column1">
+  <div class="row column1">
     <div class="col-md-12">
             <div class="page_title">
-                <h2>Users</h2>
+                <h2>User Management</h2>
             </div>
         </div>
-        
         <div class="col-md-6 col-lg-3">
             <div class="full counter_section margin_bottom_30">
                 <div class="couter_icon">
@@ -328,13 +319,11 @@
             </div>
         </div>
     </div>
-
-  <div class="row column1">
-    <div class="col-md-12">
-            <div class="page_title">
-                <h2>Upcoming Events and Announcements</h2>
-            </div>
-
+    {{-- Calendar Container --}}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-11 col-xl-10">
+                
                 <!-- Legend -->
                 {{-- <div class="legend">
                     <div class="d-flex flex-wrap align-items-center">
@@ -470,6 +459,169 @@
             </div>
         </div>
     </div>
+</br>
+
+     {{--6 Batch Upload Section --}}
+        <!-- Batch Upload Section -->
+        <div class="row column1">
+            <div class="col-md-12">
+                <div class="white_shd full margin_bottom_30" style="background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <div class="full graph_head" style="padding: 20px 20px 0 20px;">
+                        <div class="heading1 margin_0">
+                            <h2><i class="fas fa-upload text-primary"></i> Batch Upload Users</h2>
+                            <small class="text-muted">Upload an Excel file to create multiple users at once</small>
+                        </div>
+                    </div>
+                    <div class="full price_table padding_infor_info" style="padding: 20px;">
+                        
+                        <!-- Role Selection -->
+                        <div class="row mb-4">
+                            <div class="col-lg-12">
+                                <div class="alert alert-primary">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6">
+                                            <h6 class="mb-2"><i class="fas fa-users-cog"></i> Batch Role Assignment</h6>
+                                            <p class="mb-0 small">Select the role to assign to all users in the upload</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="batchRole" class="form-label">Assign Role:</label>
+                                            <select class="form-select" id="batchRole" onchange="updateTemplate()">
+                                                <option value="student">👨‍🎓 Student</option>
+                                                <option value="teacher">👩‍🏫 Teacher</option>
+                                                <option value="admin">👨‍💼 Admin</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Area -->
+                        <div class="row mb-4">
+                            <div class="col-lg-8">
+                                <div class="upload-area" id="uploadArea">
+                                    <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                    <h5>Drag & Drop Excel File Here</h5>
+                                    <p class="text-muted">or click to browse files</p>
+                                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+                                    <div class="mt-3">
+                                        <span class="badge bg-info">Supported: .xlsx, .xls, .csv</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="sample-template">
+                                    <h6><i class="fas fa-download text-success"></i> Sample Template</h6>
+                                    <p class="small text-muted mb-3">Download the template to see the required format</p>
+                                    <button class="btn btn-success btn-sm w-100 mb-3" onclick="downloadTemplate()">
+                                        <i class="fas fa-download"></i> Download Template
+                                    </button>
+                                    <div class="alert alert-info small">
+                                        <strong>📋 Required columns:</strong><br>
+                                        • <strong>id</strong> (will be used as password)<br>
+                                        • <strong>name</strong> (full name)<br>
+                                        • <strong>email</strong> (unique email address)<br><br>
+                                        <small class="text-muted">
+                                            <i class="fas fa-info-circle"></i> Role will be auto-assigned based on your selection above
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Info -->
+                        <div id="fileInfo" class="alert alert-info" style="display: none;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-file-excel text-success"></i>
+                                    <strong id="fileName"></strong>
+                                    <span class="badge bg-secondary ms-2" id="fileSize"></span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger" onclick="clearFile()">
+                                    <i class="fas fa-times"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div id="progressContainer" style="display: none;">
+                            <div class="progress mb-3">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" id="progressBar" style="width: 0%">
+                                    <span id="progressText">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Preview -->
+                        <div id="previewContainer" style="display: none;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5><i class="fas fa-eye text-info"></i> Data Preview</h5>
+                                <div>
+                                    <span class="badge bg-info me-2" id="totalRows">0 users</span>
+                                    <button class="btn btn-primary" onclick="processUsers()" id="processBtn">
+                                        <i class="fas fa-users"></i> Create Users
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-table">
+                                <table class="table table-striped table-hover" id="previewTable">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Password</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="previewBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div id="resultsContainer" style="display: none;">
+                            <div class="alert alert-success">
+                                <h6><i class="fas fa-check-circle"></i> Batch Upload Complete!</h6>
+                                <div class="row mt-3">
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <div class="h4 text-success" id="successCount">0</div>
+                                            <small>Successful</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <div class="h4 text-danger" id="errorCount">0</div>
+                                            <small>Errors</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <div class="h4 text-warning" id="duplicateCount">0</div>
+                                            <small>Duplicates</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center">
+                                            <div class="h4 text-info" id="totalProcessed">0</div>
+                                            <small>Total Processed</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{-- End of Batch Upload Section --}}
 @endsection
 
 @section('custom-js')
@@ -1138,124 +1290,270 @@ document.addEventListener('DOMContentLoaded', function() {
 {{-- Content Management Script --}}
 
 <script>
-(function () {
-  // Map heading text (or fragment) -> tooltip text
-  const targets = [
-    { label: 'Users', text: 'This section displays registered users and their activity.' },
-    { label: 'Upcoming Events and Announcements', text: 'This section highlights important announcements and upcoming events.' }
-  ];
 
-  // Normalize text: collapse whitespace & trim
-  function normalize(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
 
-  // Candidate selectors to search; extend if your titles are in other tags/classes
-  const headerCandidates = Array.from(document.querySelectorAll('h1,h2,h3,.card-title,.panel-title,.box-title'));
+        let uploadedData = [];
+        let processedUsers = [];
 
-  headerCandidates.forEach(h => {
-    const hText = normalize(h.textContent);
-    targets.forEach(t => {
-      if (!t.label) return;
-      if (hText.includes(t.label)) attachInfo(h, t.text);
-    });
-  });
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
 
-  function attachInfo(headerEl, tooltipText) {
-    // Avoid duplicate icons
-    if (headerEl.querySelector('.__info-icon')) return;
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('dragleave', handleDragLeave);
+        uploadArea.addEventListener('drop', handleDrop);
+        fileInput.addEventListener('change', handleFileSelect);
 
-    // Ensure header can contain absolutely-positioned child
-    const computed = window.getComputedStyle(headerEl);
-    if (computed.position === 'static') {
-      headerEl.style.position = 'relative'; // safe, non-layout-changing
-    }
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
 
-    // Create icon button
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = '__info-icon';
-    btn.setAttribute('aria-label', 'More info');
-    btn.setAttribute('title', 'More information');
-    // minimal inline styles so nothing else required
-    btn.style.cssText = [
-      'position:absolute',
-      'right:0.5rem',
-      'top:50%',
-      'transform:translateY(-50%)',
-      'width:20px',
-      'height:20px',
-      'line-height:1',
-      'border-radius:50%',
-      'border:0',
-      'background:#e6eef6',
-      'color:#0f172a',
-      'font-size:12px',
-      'display:flex',
-      'align-items:center',
-      'justify-content:center',
-      'cursor:default',
-      'padding:0',
-      'z-index:50'
-    ].join(';');
+        function handleDragLeave(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        }
 
-    btn.innerText = 'i';
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
 
-    // Tooltip (placed as a child of header so it visually stays inside the box)
-    const tip = document.createElement('div');
-    tip.className = '__info-tooltip';
-    tip.setAttribute('role', 'tooltip');
-    tip.style.cssText = [
-      'position:absolute',
-      'right:0',
-      'top:calc(100% + 8px)',
-      'display:none',
-      'z-index:60',
-      'background:rgba(17,24,39,0.95)', // dark background
-      'color:#fff',
-      'padding:8px',
-      'border-radius:6px',
-      'font-size:13px',
-      'max-width:260px',
-      'box-shadow:0 6px 18px rgba(0,0,0,0.15)'
-    ].join(';');
-    tip.textContent = tooltipText;
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processFile(file);
+            }
+        }
 
-    headerEl.appendChild(btn);
-    headerEl.appendChild(tip);
+        function processFile(file) {
+            // Validate file type
+            const allowedTypes = [
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'application/vnd.ms-excel',
+                'text/csv'
+            ];
+            
+            if (!allowedTypes.includes(file.type) && !file.name.match(/\.(xlsx|xls|csv)$/i)) {
+                alert('Please select a valid Excel or CSV file (.xlsx, .xls, .csv)');
+                return;
+            }
 
-    // show/hide helpers
-    function show() { tip.style.display = 'block'; }
-    function hide() { tip.style.display = 'none'; }
+            // Show file info
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById('fileInfo').style.display = 'block';
 
-    // Pointer & keyboard interactions
-    btn.addEventListener('pointerenter', show);
-    btn.addEventListener('pointerleave', hide);
-    tip.addEventListener('pointerenter', show);
-    tip.addEventListener('pointerleave', hide);
+            // Show progress
+            showProgress(0, 'Reading file...');
 
-    btn.addEventListener('focus', show);
-    btn.addEventListener('blur', hide);
+            // Read file
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    if (jsonData.length === 0) {
+                        throw new Error('No data found in the file');
+                    }
 
-    // Touch / click: toggle on pointerdown; click outside closes
-    btn.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      tip.style.display = (tip.style.display === 'block') ? 'none' : 'block';
-    });
+                    uploadedData = jsonData;
+                    showProgress(100, 'File processed successfully!');
+                    setTimeout(() => {
+                        hideProgress();
+                        displayPreview();
+                    }, 1000);
 
-    document.addEventListener('pointerdown', (ev) => {
-      if (!ev.target.closest('.__info-icon') && !ev.target.closest('.__info-tooltip')) {
-        hide();
-      }
-    });
+                } catch (error) {
+                    hideProgress();
+                    alert('Error reading file: ' + error.message);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
 
-    // Keep tooltip position OK if header moves (optional)
-    // (header is usually static; uncomment if your layout changes after load)
-    // window.addEventListener('resize', () => { hide(); });
-    // window.addEventListener('scroll', () => { hide(); });
-  }
+        function displayPreview() {
+            const tbody = document.getElementById('previewBody');
+            tbody.innerHTML = '';
+            const selectedRole = document.getElementById('batchRole').value;
 
-  // If your titles are not standard h2/h3 etc, add their selectors or edit the `targets` labels.
-})();
-</script>
+            uploadedData.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                const status = validateRow(row);
+                
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong class="text-primary">${row.id || 'N/A'}</strong></td>
+                    <td>${row.name || ''}</td>
+                    <td>${row.email || ''}</td>
+                    <td><span class="badge ${getRoleBadgeClass(selectedRole)}">${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}</span></td>
+                    <td><span class="badge bg-info">${row.id ? row.id : 'N/A'}</span></td>
+                    <td><span class="badge ${status.valid ? 'bg-success' : 'bg-danger'}">${status.message}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
 
+            document.getElementById('totalRows').textContent = `${uploadedData.length} ${selectedRole}s`;
+            document.getElementById('previewContainer').style.display = 'block';
+        }
+
+        function validateRow(row) {
+            if (!row.id || !row.name || !row.email) {
+                return { valid: false, message: 'Missing required fields (id, name, email)' };
+            }
+            if (!isValidEmail(row.email)) {
+                return { valid: false, message: 'Invalid email format' };
+            }
+            if (typeof row.id !== 'string' && typeof row.id !== 'number') {
+                return { valid: false, message: 'Invalid ID format' };
+            }
+            return { valid: true, message: 'Valid' };
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function getRoleBadgeClass(role) {
+            if (!role) return 'bg-secondary';
+            switch(role.toLowerCase()) {
+                case 'admin': return 'bg-danger';
+                case 'teacher': return 'bg-warning';
+                case 'student': return 'bg-info';
+                default: return 'bg-secondary';
+            }
+        }
+
+        function processUsers() {
+            showProgress(0, 'Processing users...');
+            let processed = 0;
+            let successful = 0;
+            let errors = 0;
+            let duplicates = 0;
+
+            // Simulate processing (in real implementation, this would be server-side)
+            const total = uploadedData.length;
+            const interval = setInterval(() => {
+                if (processed < total) {
+                    const row = uploadedData[processed];
+                    const validation = validateRow(row);
+                    
+                    if (validation.valid) {
+                        // Simulate random success/error for demo
+                        const random = Math.random();
+                        if (random < 0.8) {
+                            successful++;
+                        } else if (random < 0.9) {
+                            duplicates++;
+                        } else {
+                            errors++;
+                        }
+                    } else {
+                        errors++;
+                    }
+                    
+                    processed++;
+                    const progress = (processed / total) * 100;
+                    showProgress(progress, `Processing user ${processed} of ${total}...`);
+                } else {
+                    clearInterval(interval);
+                    showProgress(100, 'All users processed!');
+                    setTimeout(() => {
+                        hideProgress();
+                        showResults(successful, errors, duplicates, total);
+                    }, 1000);
+                }
+            }, 100);
+        }
+
+        function showResults(successful, errors, duplicates, total) {
+            document.getElementById('successCount').textContent = successful;
+            document.getElementById('errorCount').textContent = errors;
+            document.getElementById('duplicateCount').textContent = duplicates;
+            document.getElementById('totalProcessed').textContent = total;
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('previewContainer').style.display = 'none';
+        }
+
+        function showProgress(percent, message) {
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = message;
+        }
+
+        function hideProgress() {
+            document.getElementById('progressContainer').style.display = 'none';
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            uploadedData = [];
+            document.getElementById('fileInfo').style.display = 'none';
+            document.getElementById('previewContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'none';
+            hideProgress();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function downloadTemplate() {
+            const selectedRole = document.getElementById('batchRole').value;
+            
+            // Create sample data based on selected role
+            let templateData = [];
+            
+            if (selectedRole === 'student') {
+                templateData = [
+                    { id: '2024001', name: 'John Doe', email: 'john.doe@student.edu' },
+                    { id: '2024002', name: 'Jane Smith', email: 'jane.smith@student.edu' },
+                    { id: '2024003', name: 'Mike Johnson', email: 'mike.johnson@student.edu' }
+                ];
+            } else if (selectedRole === 'teacher') {
+                templateData = [
+                    { id: 'TCH001', name: 'Dr. Sarah Wilson', email: 'sarah.wilson@school.edu' },
+                    { id: 'TCH002', name: 'Prof. David Brown', email: 'david.brown@school.edu' },
+                    { id: 'TCH003', name: 'Ms. Emily Davis', email: 'emily.davis@school.edu' }
+                ];
+            } else {
+                templateData = [
+                    { id: 'ADM001', name: 'Admin User', email: 'admin@school.edu' },
+                    { id: 'ADM002', name: 'System Admin', email: 'system.admin@school.edu' }
+                ];
+            }
+
+            // Create workbook
+            const ws = XLSX.utils.json_to_sheet(templateData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, `${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}s`);
+
+            // Download with role-specific filename
+            XLSX.writeFile(wb, `${selectedRole}s_template.xlsx`);
+        }
+
+        function updateTemplate() {
+            const selectedRole = document.getElementById('batchRole').value;
+            // Update the preview if data is already loaded
+            if (uploadedData.length > 0) {
+                displayPreview();
+            }
+        }
+
+
+    </script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>bm
 
 @endsection

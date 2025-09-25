@@ -69,4 +69,9 @@ class User extends Authenticatable
                $this->student->contact_number !== '09000000000';
     }
     
+    public function classrooms()
+{
+    return $this->belongsToMany(Classroom::class, 'classroom_student', 'student_id', 'classroom_id');
+}
+
 }

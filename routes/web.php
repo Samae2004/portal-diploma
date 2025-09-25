@@ -124,6 +124,13 @@ Route::post('/forms', [FormsController::class, 'store'])->name('pages.admin.form
 Route::put('/forms/{form}/update', [FormsController::class, 'update'])->name('pages.admin.forms.update');
 Route::delete('/forms/{form}', [FormsController::class, 'destroy'])->name('pages.admin.forms.destroy');
 Route::get('/forms/{form}/download', [FormsController::class, 'download'])->name('pages.admin.forms.download');
+Route::get('/forms/convert/{filename}', [FormsController::class, 'convertToPdf'])->name('forms.convert');
+Route::get('/forms/preview/{pdfFilename}', [FormsController::class, 'preview'])->name('forms.preview');
+
+
+
+
+
 
     
     
@@ -134,21 +141,6 @@ Route::get('/forms/{form}/download', [FormsController::class, 'download'])->name
 
 //Eliza mae Subject-manage area modified not done.
 
-Route::middleware(['auth', 'permission:subject-manage'])->group(function () {
-    
-    // Main resource routes for students with admin prefix
-    Route::prefix('admin')->group(function () {
-        Route::resource('subject-manage', App\Http\Controllers\StudentManageController::class)->names([
-            'index' => 'subject-manage.index',
-            'create' => 'subject-manage.create', 
-            'store' => 'subject-manage.store',
-            'show' => 'subject-manage.show',
-            'edit' => 'subject-manage.edit',
-            'update' => 'subject-manage.update',
-            'destroy' => 'subject-manage.destroy'
-        ]);
-    });
-});
 
 
 
@@ -436,54 +428,15 @@ Route::middleware(['auth', 'permission:students-manage'])->group(function () {
 });
 
 
-// AL's Show Announcements on Teacher Dashboard
-Route::get('/teacher', function () {
-    $teacher = auth()->user();
-    // safe defaults — avoid referencing models that may not exist
-    $totalClassrooms = 0;
-    $totalSubjects = 0;
-    $classrooms = collect();
-    $recentClassrooms = collect();
-    $announcements = collect();
 
-    if (class_exists(\App\Models\Announcement::class) && class_exists(\App\Models\Event::class) && class_exists(\App\Models\TeacherSubject::class) && class_exists(\App\Models\Subject::class)) {
-        try {
-            $announcements = \App\Models\Announcement::latest()->get();
-            $events = \App\Models\Event::latest()->get();
-            $classrooms = \App\Models\TeacherSubject::where('teacher_id', $teacher->id)->get();
-            $totalClassrooms = $classrooms->count();
-            $recentClassrooms = \App\Models\TeacherSubject::where('teacher_id', $teacher->id)
-                ->latest('created_at')->take(5)->get();
-            $totalSubjects = \App\Models\Subject::count();
-        } catch (\Throwable $e) {
-            $announcements = collect();
-            $events = collect();
-            $classrooms = collect();
-            $recentClassrooms = collect();
-            $totalClassrooms = 0;
-            $totalSubjects = 0;
-        }
-    }
-
-    return view('pages.teacher.dashboard.index', compact(
-        'teacher',
-        'totalClassrooms',
-        'totalSubjects',
-        'classrooms',
-        'recentClassrooms',
-        'announcements',
-        'events'
-    ));
-})->middleware(['auth', 'role:teacher'])->name('teacher');
 
 
 
 
 // AL's Teacher Routes - CONSOLIDATED AND FIXED
 Route::middleware(['auth', 'role:teacher'])->group(function () {
-    
     // Teacher Dashboard
-    // Route::get('/teacher', [TeacherController::class, 'index'])->name('teacher');
+    Route::get('/teacher', [TeacherController::class, 'index'])->name('teacher');
     
     // Classroom Routes - All in one group, no duplicates
     Route::get('/classroom', [TeacherSubjectsController::class, 'index'])
@@ -531,15 +484,76 @@ Route::resource('projects', ProjectsController::class);
 
 // Student-only routes (if needed) 
 Route::middleware(['auth', 'role:student'])->group(function () {
+<<<<<<< HEAD
     // Route::get('/student', function () {
     //     return view('pages.student.dashboard.index');
     // })->name('pages.student.dashboard.index');
     Route::get('/student', [StudentsController::class, 'index'])->name('pages.student.dashboard.index');
    
+=======
+    Route::get('/student', function () {
+        return view('pages.student.dashboard.index');
+    })->name('pages.student.dashboard.index');
+
+
+    // For viewing classroom
+
+
+Route::get('/student/dashboard', [StudentsController::class, 'dashboard'])
+    ->name('student.dashboard');
+
+>>>>>>> b66594ad0834cb7cea3da26ebce32556b6a183c3
 });
 
 
+Route::get('/student', function () {
+    $student = auth()->user();
+    // safe defaults
+    $totalClassrooms   = 0;
+    $totalSubjects     = 0;
+    $classrooms        = collect();
+    $recentClassrooms  = collect();
+    $announcements     = collect();
+    $events            = collect();
 
+    // Fetch announcements safely
+    if (class_exists(\App\Models\Announcement::class)) {
+        try {
+            $announcements = \App\Models\Announcement::latest()->take(5)->get();
+        } catch (\Throwable $e) {
+            $announcements = collect();
+        }
+    }
+
+    // Fetch events safely
+    if (class_exists(\App\Models\Event::class)) {
+        try {
+            $events = \App\Models\Event::latest()->take(5)->get();
+        } catch (\Throwable $e) {
+            $events = collect();
+        }
+          
+
+    }
+
+    return view('pages.student.dashboard.index', compact(
+        'student',
+        'totalClassrooms',
+        'totalSubjects',
+        'classrooms',
+        'recentClassrooms',
+        'announcements',
+        'events'
+    ));
+})->middleware(['auth', 'role:student'])->name('pages.student.dashboard.index');
+
+// Student joins a teacherSubject classroom
+// Route::post('/student/join/{teacherSubject}', [StudentsController::class, 'joinClass'])
+//      ->name('student.joinClass');
+
+
+
+     
 
 
 

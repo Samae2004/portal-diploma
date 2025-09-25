@@ -42,5 +42,7 @@ class TeacherSubject extends Model
     return $this->belongsTo(Classroom::class); // adjust model name
     }
 
+   
+
     
 }
