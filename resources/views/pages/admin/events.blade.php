@@ -399,7 +399,7 @@
                                     <label for="editEventStartDate" class="form-label">
                                         <i class="fas fa-calendar-day mr-1"></i>Start Date *
                                     </label>
-                                    <input type="date" class="form-control" id="editEventStartDate" required>
+                                    <input type="date" class="form-control" id="editEventStartDate">
                                 </div>
                             </div>
                             <div class="col-md-6">

@@ -250,21 +250,12 @@
         </div>
     </div>
     
-
-
-
-    {{-- Calendar Container --}}
-    <div class="container-fluid mt-4">
-        <div class="row justify-content-center">
-            <div class="col-12 col-lg-11 col-xl-10">
-       
-              <div class="row column1">
+  <div class="row column1">
     <div class="col-md-12">
             <div class="page_title">
-                <h2>Users</h2>
+                <h2>User Management</h2>
             </div>
         </div>
-        
         <div class="col-md-6 col-lg-3">
             <div class="full counter_section margin_bottom_30">
                 <div class="couter_icon">
@@ -328,13 +319,11 @@
             </div>
         </div>
     </div>
-
-  <div class="row column1">
-    <div class="col-md-12">
-            <div class="page_title">
-                <h2>Upcoming Events and Announcements</h2>
-            </div>
-
+    {{-- Calendar Container --}}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-11 col-xl-10">
+                
                 <!-- Legend -->
                 {{-- <div class="legend">
                     <div class="d-flex flex-wrap align-items-center">
@@ -1301,7 +1290,6 @@ document.addEventListener('DOMContentLoaded', function() {
 {{-- Content Management Script --}}
 
 <script>
-<<<<<<< HEAD
 
 
         let uploadedData = [];
@@ -1566,129 +1554,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     </script>
-     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-     {{-- End of the Batch upload --}}
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>bm
 
-=======
-(function () {
-  // Map heading text (or fragment) -> tooltip text
-  const targets = [
-    { label: 'Users', text: 'This section displays registered users and their activity.' },
-    { label: 'Upcoming Events and Announcements', text: 'This section highlights important announcements and upcoming events.' }
-  ];
-
-  // Normalize text: collapse whitespace & trim
-  function normalize(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
-
-  // Candidate selectors to search; extend if your titles are in other tags/classes
-  const headerCandidates = Array.from(document.querySelectorAll('h1,h2,h3,.card-title,.panel-title,.box-title'));
-
-  headerCandidates.forEach(h => {
-    const hText = normalize(h.textContent);
-    targets.forEach(t => {
-      if (!t.label) return;
-      if (hText.includes(t.label)) attachInfo(h, t.text);
-    });
-  });
-
-  function attachInfo(headerEl, tooltipText) {
-    // Avoid duplicate icons
-    if (headerEl.querySelector('.__info-icon')) return;
-
-    // Ensure header can contain absolutely-positioned child
-    const computed = window.getComputedStyle(headerEl);
-    if (computed.position === 'static') {
-      headerEl.style.position = 'relative'; // safe, non-layout-changing
-    }
-
-    // Create icon button
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = '__info-icon';
-    btn.setAttribute('aria-label', 'More info');
-    btn.setAttribute('title', 'More information');
-    // minimal inline styles so nothing else required
-    btn.style.cssText = [
-      'position:absolute',
-      'right:0.5rem',
-      'top:50%',
-      'transform:translateY(-50%)',
-      'width:20px',
-      'height:20px',
-      'line-height:1',
-      'border-radius:50%',
-      'border:0',
-      'background:#e6eef6',
-      'color:#0f172a',
-      'font-size:12px',
-      'display:flex',
-      'align-items:center',
-      'justify-content:center',
-      'cursor:default',
-      'padding:0',
-      'z-index:50'
-    ].join(';');
-
-    btn.innerText = 'i';
-
-    // Tooltip (placed as a child of header so it visually stays inside the box)
-    const tip = document.createElement('div');
-    tip.className = '__info-tooltip';
-    tip.setAttribute('role', 'tooltip');
-    tip.style.cssText = [
-      'position:absolute',
-      'right:0',
-      'top:calc(100% + 8px)',
-      'display:none',
-      'z-index:60',
-      'background:rgba(17,24,39,0.95)', // dark background
-      'color:#fff',
-      'padding:8px',
-      'border-radius:6px',
-      'font-size:13px',
-      'max-width:260px',
-      'box-shadow:0 6px 18px rgba(0,0,0,0.15)'
-    ].join(';');
-    tip.textContent = tooltipText;
-
-    headerEl.appendChild(btn);
-    headerEl.appendChild(tip);
-
-    // show/hide helpers
-    function show() { tip.style.display = 'block'; }
-    function hide() { tip.style.display = 'none'; }
-
-    // Pointer & keyboard interactions
-    btn.addEventListener('pointerenter', show);
-    btn.addEventListener('pointerleave', hide);
-    tip.addEventListener('pointerenter', show);
-    tip.addEventListener('pointerleave', hide);
-
-    btn.addEventListener('focus', show);
-    btn.addEventListener('blur', hide);
-
-    // Touch / click: toggle on pointerdown; click outside closes
-    btn.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      tip.style.display = (tip.style.display === 'block') ? 'none' : 'block';
-    });
-
-    document.addEventListener('pointerdown', (ev) => {
-      if (!ev.target.closest('.__info-icon') && !ev.target.closest('.__info-tooltip')) {
-        hide();
-      }
-    });
-
-    // Keep tooltip position OK if header moves (optional)
-    // (header is usually static; uncomment if your layout changes after load)
-    // window.addEventListener('resize', () => { hide(); });
-    // window.addEventListener('scroll', () => { hide(); });
-  }
-
-  // If your titles are not standard h2/h3 etc, add their selectors or edit the `targets` labels.
-})();
-</script>
-
-
->>>>>>> c82047603aeedf614467e34a816f6aa72bb9bf9c
 @endsection

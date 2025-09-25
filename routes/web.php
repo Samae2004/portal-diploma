@@ -36,7 +36,7 @@ Route::get('/dashboard', function () {
     } elseif ($user->hasRole('teacher')) {
         return redirect()->route('teacher');
     } elseif ($user->hasRole('student')) {
-        return redirect()->route('student.dashboard.index');
+        return redirect()->route('pages.student.dashboard.index');
     }
     
     return redirect()->route('welcome'); // fallback
@@ -487,10 +487,65 @@ Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/student', function () {
         return view('pages.student.dashboard.index');
     })->name('pages.student.dashboard.index');
+
+
+    // For viewing classroom
+
+
+Route::get('/student/dashboard', [StudentsController::class, 'dashboard'])
+    ->name('student.dashboard');
+
 });
 
 
+Route::get('/student', function () {
+    $student = auth()->user();
+    // safe defaults
+    $totalClassrooms   = 0;
+    $totalSubjects     = 0;
+    $classrooms        = collect();
+    $recentClassrooms  = collect();
+    $announcements     = collect();
+    $events            = collect();
 
+    // Fetch announcements safely
+    if (class_exists(\App\Models\Announcement::class)) {
+        try {
+            $announcements = \App\Models\Announcement::latest()->take(5)->get();
+        } catch (\Throwable $e) {
+            $announcements = collect();
+        }
+    }
+
+    // Fetch events safely
+    if (class_exists(\App\Models\Event::class)) {
+        try {
+            $events = \App\Models\Event::latest()->take(5)->get();
+        } catch (\Throwable $e) {
+            $events = collect();
+        }
+          
+
+    }
+
+    return view('pages.student.dashboard.index', compact(
+        'student',
+        'totalClassrooms',
+        'totalSubjects',
+        'classrooms',
+        'recentClassrooms',
+        'announcements',
+        'events'
+    ));
+})->middleware(['auth', 'role:student'])->name('pages.student.dashboard.index');
+
+// Student joins a teacherSubject classroom
+// Route::post('/student/join/{teacherSubject}', [StudentsController::class, 'joinClass'])
+//      ->name('student.joinClass');
+
+
+
+     
 
 
 

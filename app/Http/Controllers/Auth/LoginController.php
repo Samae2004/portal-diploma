@@ -18,8 +18,10 @@ class LoginController extends Controller
            
         } elseif ($user->hasRole('teacher')) {
             return redirect()->route('teacher.teacher');
+        }elseif ($user->hasRole('student')) {
+            return redirect()->route('student.dashboard.index');
+   
         }
-
         return redirect()->route('login');
     }
-}
+    }
