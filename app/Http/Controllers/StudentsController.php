@@ -25,29 +25,29 @@ class StudentsController extends Controller
 {
     $user = auth()->user();
     $student = $user->student; // Assuming User has a student relationship
-    
+
     if (!$student) {
         // Handle case where user is not a student
-        return view('pages.student.dashboard.index', ['classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
+        return view('pages.student.dashboard.index', ['user' => $user, 'classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
     }
-    
+
     // Get the student's section
     $section = $student->section;
-    
+
     if (!$section) {
-        return view('pages.student.dashboard.index', ['classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
+        return view('pages.student.dashboard.index', ['user' => $user, 'classrooms' => collect(), 'announcements' => collect(), 'events' => collect()]);
     }
-    
+
     // Get all TeacherSubjects (classrooms) for the student's section
     $classrooms = \App\Models\TeacherSubject::where('section_id', $section->id)
         ->with(['subject', 'teacher'])
         ->get();
-    
+
     // Fetch latest announcements and events
     $announcements = \App\Models\Announcement::latest()->take(5)->get(); // Limit to 5 for dashboard
     $events = \App\Models\Event::latest()->take(5)->get();
-    
-    return view('pages.student.dashboard.index', compact('classrooms', 'announcements', 'events'));
+
+    return view('pages.student.dashboard.index', compact('user', 'classrooms', 'announcements', 'events'));
 }
 
 

@@ -1,7 +1,42 @@
-@extends('pages.admin.layout')
+@extends('pages.student.layout')
 
-@section('customm-css')
+@section('custom-css')
+<style>
+.student-avatar {
+    flex-shrink: 0;
+}
 
+.white_shd {
+    background: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.375rem;
+}
+
+.full.graph_head {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+}
+
+.full.progress_bar_inner {
+    padding: 0;
+}
+
+.padding_infor_info {
+    padding: 1.5rem;
+}
+
+.margin_bottom_30 {
+    margin-bottom: 2rem;
+}
+
+.heading1.margin_0 h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #495057;
+}
+</style>
 
 @endsection
 
@@ -14,59 +49,39 @@
             <h2>Student Dashboard</h2>
         </div>
     </div>
-                    <!-- tab style 3 -->
-                        <div class="col-md-6">
-                           <div class="white_shd full margin_bottom_30">
-                              <div class="full graph_head">
-                                 <div class="heading1 margin_0">
-                                    <h2>Tab Bar Style 3</h2>
-                                 </div>
-                              </div>
-                              <div class="full inner_elements">
-                                 <div class="row">
-                                    <div class="col-md-12">
-                                       <div class="tab_style3">
-                                          <div class="tabbar padding_infor_info">
-                                             <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                                <a class="nav-link active" id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">Home</a>
-                                                <a class="nav-link" id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">Profile</a>
-                                                <a class="nav-link" id="v-pills-messages-tab" data-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">Messages</a>
-                                                <a class="nav-link" id="v-pills-settings-tab" data-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">Settings</a>
-                                             </div>
-                                             <div class="tab-content" id="v-pills-tabContent">
-                                                <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
-                                                   <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et 
-                                                      quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos 
-                                                      qui ratione voluptatem sequi nesciunt.
-                                                   </p>
-                                                </div>
-                                                <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
-                                                   <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et 
-                                                      quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos 
-                                                      qui ratione voluptatem sequi nesciunt.
-                                                   </p>
-                                                </div>
-                                                <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
-                                                   <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et 
-                                                      quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos 
-                                                      qui ratione voluptatem sequi nesciunt.
-                                                   </p>
-                                                </div>
-                                                <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">
-                                                   <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et 
-                                                      quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos 
-                                                      qui ratione voluptatem sequi nesciunt.
-                                                   </p>
-                                                </div>
-                                             </div>
-                                          </div>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
 </div>
+
+<!-- Welcome Section -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="white_shd full margin_bottom_30">
+            <div class="full graph_head">
+                <div class="heading1 margin_0">
+                    <h2><i class="fa fa-user-graduate"></i> Welcome back, {{ $user->name }}!</h2>
+                </div>
+            </div>
+            <div class="full progress_bar_inner">
+                <div class="padding_infor_info">
+                    <div class="d-flex align-items-center">
+                        <div class="student-avatar mr-4">
+                            <i class="fa fa-user-circle fa-4x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-1">{{ $user->name }}</h4>
+                            <p class="text-muted mb-0">{{ $user->email }}</p>
+                            <p class="text-muted mb-0">
+                                <i class="fa fa-calendar"></i> Member since {{ $user->created_at->format('F Y') }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                    <!-- tab style 3 -->
+                        
+
 
 {{-- Display Classrooms --}}
 @if($classrooms->count() > 0)

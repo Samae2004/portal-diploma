@@ -535,8 +535,9 @@ Route::middleware(['auth', 'role:student'])->group(function () {
     //     return view('pages.student.dashboard.index');
     // })->name('pages.student.dashboard.index');
     Route::get('/student', [StudentsController::class, 'index'])->name('pages.student.dashboard.index');
-
+   
 });
+
 
 
 
