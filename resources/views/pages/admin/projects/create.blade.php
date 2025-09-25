@@ -52,6 +52,8 @@
                                             @foreach($classrooms as $classroom)
                                                 <option value="{{ $classroom->id }}">
                                                     {{ $classroom->subject->name }}
+                                                    <p> / </p>
+                                                    {{ $classroom->section->name }}
                                                 </option>
                                             @endforeach
                                         </select>

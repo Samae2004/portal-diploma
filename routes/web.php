@@ -36,7 +36,7 @@ Route::get('/dashboard', function () {
     } elseif ($user->hasRole('teacher')) {
         return redirect()->route('teacher');
     } elseif ($user->hasRole('student')) {
-        return redirect()->route('student.dashboard.index');
+        return redirect()->route('pages.student.dashboard.index');
     }
     
     return redirect()->route('welcome'); // fallback
@@ -436,15 +436,54 @@ Route::middleware(['auth', 'permission:students-manage'])->group(function () {
 });
 
 
+// AL's Show Announcements on Teacher Dashboard
+Route::get('/teacher', function () {
+    $teacher = auth()->user();
+    // safe defaults — avoid referencing models that may not exist
+    $totalClassrooms = 0;
+    $totalSubjects = 0;
+    $classrooms = collect();
+    $recentClassrooms = collect();
+    $announcements = collect();
 
+    if (class_exists(\App\Models\Announcement::class) && class_exists(\App\Models\Event::class) && class_exists(\App\Models\TeacherSubject::class) && class_exists(\App\Models\Subject::class)) {
+        try {
+            $announcements = \App\Models\Announcement::latest()->get();
+            $events = \App\Models\Event::latest()->get();
+            $classrooms = \App\Models\TeacherSubject::where('teacher_id', $teacher->id)->get();
+            $totalClassrooms = $classrooms->count();
+            $recentClassrooms = \App\Models\TeacherSubject::where('teacher_id', $teacher->id)
+                ->latest('created_at')->take(5)->get();
+            $totalSubjects = \App\Models\Subject::count();
+        } catch (\Throwable $e) {
+            $announcements = collect();
+            $events = collect();
+            $classrooms = collect();
+            $recentClassrooms = collect();
+            $totalClassrooms = 0;
+            $totalSubjects = 0;
+        }
+    }
+
+    return view('pages.teacher.dashboard.index', compact(
+        'teacher',
+        'totalClassrooms',
+        'totalSubjects',
+        'classrooms',
+        'recentClassrooms',
+        'announcements',
+        'events'
+    ));
+})->middleware(['auth', 'role:teacher'])->name('teacher');
 
 
 
 
 // AL's Teacher Routes - CONSOLIDATED AND FIXED
 Route::middleware(['auth', 'role:teacher'])->group(function () {
+    
     // Teacher Dashboard
-    Route::get('/teacher', [TeacherController::class, 'index'])->name('teacher');
+    // Route::get('/teacher', [TeacherController::class, 'index'])->name('teacher');
     
     // Classroom Routes - All in one group, no duplicates
     Route::get('/classroom', [TeacherSubjectsController::class, 'index'])
