@@ -68,6 +68,45 @@
                         </div>
 </div>
 
+{{-- Display Classrooms --}}
+@if($classrooms->count() > 0)
+<div class="row">
+    <div class="col-md-12">
+        <div class="white_shd full margin_bottom_30">
+            <div class="full graph_head">
+                <div class="heading1 margin_0">
+                    <h2>My Classrooms</h2>
+                </div>
+            </div>
+            <div class="full inner_elements">
+                <div class="row">
+                    @foreach($classrooms as $classroom)
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ $classroom->subject->name ?? 'N/A' }}</h5>
+                                <p class="card-text">
+                                    Teacher: {{ $classroom->teacher->name ?? 'N/A' }}<br>
+                                    Section: {{ $classroom->section->name ?? 'N/A' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@else
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            No classrooms assigned yet.
+        </div>
+    </div>
+</div>
+@endif
 
 {{-- end of Title --}}
 

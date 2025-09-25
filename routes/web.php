@@ -531,9 +531,11 @@ Route::resource('projects', ProjectsController::class);
 
 // Student-only routes (if needed) 
 Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('/student', function () {
-        return view('pages.student.dashboard.index');
-    })->name('pages.student.dashboard.index');
+    // Route::get('/student', function () {
+    //     return view('pages.student.dashboard.index');
+    // })->name('pages.student.dashboard.index');
+    Route::get('/student', [StudentsController::class, 'index'])->name('pages.student.dashboard.index');
+
 });
 
 
