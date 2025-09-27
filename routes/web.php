@@ -521,5 +521,17 @@ Route::middleware('auth')->group(function () {
 
 });
 
+// AL's Notification modal route
+Route::get('/notifications', function () {
+    return response()->json([
+        'notifications' => [
+            ['title' => 'New Announcement', 'message' => 'Check the latest update.', 'time' => '2 hours ago'],
+            ['title' => 'Assignment Due', 'message' => 'Submit your project soon.', 'time' => '1 day ago']
+        ]
+    ]);
+})->middleware('auth')->name('notifications');
+// end
+
+
 //Laravel Breeze/Fortify auth routes
 require __DIR__ . '/auth.php';
