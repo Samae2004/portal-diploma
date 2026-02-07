@@ -65,12 +65,15 @@ class ProjectsController extends Controller
     /**
      * Store new project
      */
-    public function store(Request $request)
+    public function store(Request $request, $teacherSubject = null)
 {
+    // Get teacher_subject_id from route parameter or form data
+    $teacherSubjectId = $teacherSubject ?: $request->teacher_subject_id;
+
     $request->validate([
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'teacher_subject_id' => 'required|exists:teacher_subjects,id',
+        'teacher_subject_id' => 'sometimes|exists:teacher_subjects,id',
         'student_id' => 'nullable|exists:users,id',
         'files.*' => 'nullable|file|mimes:pdf,doc,docx,pptx,zip,png,jpg,jpeg|max:10240',
     ]);
@@ -79,7 +82,7 @@ class ProjectsController extends Controller
         $project = Project::create([
             'name' => $request->name,
             'description' => $request->description,
-            'teacher_subject_id' => $request->teacher_subject_id,
+            'teacher_subject_id' => $teacherSubjectId,
             'student_id' => $request->student_id,
         ]);
 
@@ -113,9 +116,15 @@ class ProjectsController extends Controller
     /**
      * Show a single project
      */
-    public function show($id)
+    public function show($idOrTeacherSubject, $projectId = null)
     {
-        $project = Project::with(['teacherSubject', 'student', 'files'])->findOrFail($id);
+        if ($projectId) {
+            // New route: /teacher/classroom/{teacherSubject}/project/{project}
+            $project = Project::with(['teacherSubject', 'student', 'files.uploadedBy'])->findOrFail($projectId);
+        } else {
+            // Admin route: /admin/projects/{id} or /teacher/projects/{id}
+            $project = Project::with(['teacherSubject', 'student', 'files.uploadedBy'])->findOrFail($idOrTeacherSubject);
+        }
 
         $user = Auth::user();
         if (!$user->can('projects-view-all') && $project->student_id !== $user->id) {

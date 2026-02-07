@@ -174,7 +174,133 @@
 
 
 
-   {{--5 Edit User Form (Modal )--}}
+   {{--5 Create User Form --}}
+    @if(isset($createRole) && $createRole)
+    <div class="row column1">
+        <div class="col-md-12">
+            <div class="white_shd full margin_bottom_30">
+                <div class="full graph_head">
+                    <div class="heading1 margin_0">
+                        <h2><i class="fa fa-user-plus"></i> Create New {{ ucfirst($createRole) }}</h2>
+                    </div>
+                </div>
+                <div class="full padding_infor_info">
+                    @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    @endif
+
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    @endif
+
+                    <form action="{{ route('pages.admin.users.store') }}" method="POST" class="p-4">
+                        @csrf
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{-- Name Field --}}
+                                <div class="form-group mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                        value="{{ old('name') }}" required autocomplete="name">
+                                    @error('name')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Email Field --}}
+                                <div class="form-group mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                        value="{{ old('email') }}" required autocomplete="email">
+                                    @error('email')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Password Field --}}
+                                <div class="form-group mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                        required autocomplete="new-password" minlength="6">
+                                    <small class="text-muted">Minimum 6 characters. Default password will be used if left empty.</small>
+                                    @error('password')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                {{-- Role Field --}}
+                                <div class="form-group mb-4">
+                                    <label for="role" class="form-label">Role</label>
+                                    <select class="form-control" id="role" name="role" required onchange="updatePermissionsByRole()">
+                                        <option value="">Select Role</option>
+                                        <option value="admin" {{ $createRole == 'admin' ? 'selected' : '' }}>
+                                            👨‍💼 Admin
+                                        </option>
+                                        <option value="teacher" {{ $createRole == 'teacher' ? 'selected' : '' }}>
+                                            👩‍🏫 Teacher
+                                        </option>
+                                        <option value="student" {{ $createRole == 'student' ? 'selected' : '' }}>
+                                            👨‍🎓 Student
+                                        </option>
+                                    </select>
+                                    @error('role')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Role Description --}}
+                                <div class="alert alert-info" id="roleDescription" style="font-size: 16px;">
+                                    <strong>Default Role Permissions:</strong>
+                                    <div id="rolePermissionsList" style="font-size: 14px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Form Actions --}}
+                        <div class="row">
+                            <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted">
+                                            <small>
+                                                <i class="fas fa-info-circle"></i>
+                                                After creation, the user can login with their email and their role-specific ID as password (e.g., student_id, teacher_id, or admin_id).
+                                            </small>
+                                        </div>
+                                    <div class="d-flex mt-3">
+                                        <a href="{{ route('pages.admin.usersmanage') }}" class="btn btn-secondary mr-2">
+                                            <i class="fa fa-arrow-left"></i> Back to User Management
+                                        </a>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Create {{ ucfirst($createRole) }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+    {{-- End of Create User Form --}}
+
+
+
+   {{--6 Edit User Form (Modal )--}}
     @if(isset($user))
     <!-- Edit User Modal -->
     <div class="modal fade" id="editUserModal" tabindex="-1" role="dialog" aria-labelledby="editUserModalLabel" aria-hidden="true">
@@ -622,7 +748,7 @@ function updatePermissionsByRole() {
     const selectedRole = document.getElementById('role').value;
     const description = document.getElementById('roleDescription');
     const permissionsList = document.getElementById('rolePermissionsList');
-    
+
     if (selectedRole && rolePermissions[selectedRole]) {
         const permissions = rolePermissions[selectedRole];
         permissionsList.innerHTML = `
@@ -634,6 +760,21 @@ function updatePermissionsByRole() {
         description.style.display = 'block';
     } else {
         description.style.display = 'none';
+    }
+}
+
+function toggleSectionField() {
+    const selectedRole = document.getElementById('role').value;
+    const sectionField = document.getElementById('sectionField');
+    const sectionSelect = document.getElementById('section_id');
+
+    if (selectedRole === 'student') {
+        sectionField.style.display = 'block';
+        sectionSelect.required = true;
+    } else {
+        sectionField.style.display = 'none';
+        sectionSelect.required = false;
+        sectionSelect.value = '';
     }
 }
 
@@ -668,6 +809,7 @@ function resetToRoleDefaults() {
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
     updatePermissionsByRole();
+    toggleSectionField();
 });
 
 </script>

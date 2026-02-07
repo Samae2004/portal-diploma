@@ -1,0 +1,11 @@
+student_id,full_name,email,temporary_password,course_program,year_section,contact_number
+STU001,Juan Dela Cruz,juan.delacruz@student.edu,password123,BSIT,3A,09123456789
+STU002,Maria Santos,maria.santos@student.edu,password123,BSIT,3A,09987654321
+STU003,Pedro Reyes Jr.,pedro.reyes@student.edu,password123,BSIT,3B,09112233445
+STU004,Ana Garcia,ana.garcia@student.edu,password123,BSCS,2A,09445566778
+STU005,Carlos Mendoza III,carlos.mendoza@student.edu,password123,BSCS,2B,09123456789
+STU006,Luz Fernandez,luz.fernandez@student.edu,password123,BSIT,4A,09987654321
+STU007,Roberto Cruz Jr.,roberto.cruz@student.edu,password123,BSIT,4B,09112233445
+STU008,Sofia Reyes,sofia.reyes@student.edu,password123,BSCS,1A,09445566778
+STU009,Miguel Santos,miguel.santos@student.edu,password123,BSCS,1B,09123456789
+STU010,Carmen Dela Cruz,carmen.delacruz@student.edu,password123,BSIT,2A,09987654321

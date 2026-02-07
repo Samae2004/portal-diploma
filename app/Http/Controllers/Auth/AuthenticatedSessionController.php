@@ -28,6 +28,20 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $user = Auth::user();
+
+        // Check for student relationship first (more reliable than role)
+        if ($user->student) {
+            return redirect()->route('student.dashboard');
+        }
+
+        // Then check roles
+        if ($user->hasRole('admin')) {
+            return redirect()->route('admin.admin');
+        } elseif ($user->hasRole('teacher')) {
+            return redirect()->route('teacher');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

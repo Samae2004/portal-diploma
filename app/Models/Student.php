@@ -4,8 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
 
 class Student extends Model
@@ -14,6 +12,7 @@ class Student extends Model
 
     protected $fillable = [
         'user_id',
+        'student_id',
         'last_name',
         'first_name',
         'middle_name',
@@ -34,107 +33,45 @@ class Student extends Model
         'section_id',
     ];
 
-    protected $casts = [
-        'date_of_birth' => 'date',
-    ];
-
-    /**
-     * Get the user that owns the student profile
-     */
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    /**
-     * Get the section this student belongs to
-     */
-    public function section(): BelongsTo
-    {
-        return $this->belongsTo(Section::class);
-    }
-
-    /**
-     * Get all projects created by this student
-     */
-    public function projects(): HasMany
-    {
-        return $this->hasMany(Project::class);
-    }
-
-    /**
-     * Get all reactions made by this student
-     */
-    public function projectReactions(): HasMany
-    {
-        return $this->hasMany(ProjectReaction::class);
-    }
-
-    /**
-     * Get student's full name with extension
-     */
-    public function getFullNameAttribute(): string
-    {
-        $parts = array_filter([
-            $this->first_name,
-            $this->middle_name,
-            $this->last_name,
-            $this->extension_name
-        ]);
-        
-        return implode(' ', $parts);
-    }
-
-    /**
-     * Get student's complete address
-     */
-    public function getCompleteAddressAttribute(): string
-    {
-        $parts = array_filter([
-            $this->street_no,
-            $this->street_address,
-            $this->barangay,
-            $this->municipality_city,
-            $this->district_province
-        ]);
-        
-        return implode(', ', $parts);
-    }
-
-    /**
-     * Calculate age based on date of birth
-     */
-    public function calculateAge(): int
-    {
-        return Carbon::parse($this->date_of_birth)->age;
-    }
-
     /**
      * Boot method to auto-calculate age
      */
     protected static function boot()
     {
         parent::boot();
-        
+
         static::saving(function ($student) {
-            $student->age = $student->calculateAge();
+            // Only calculate age if it's not already set or is null
+            if (!$student->age) {
+                $student->age = $student->calculateAge();
+            }
         });
     }
 
     /**
-     * Scope to get students from a specific section
+     * Calculate age based on date of birth
      */
-    public function scopeInSection($query, $sectionId)
+    public function calculateAge()
     {
-        return $query->where('section_id', $sectionId);
+        if ($this->date_of_birth) {
+            return Carbon::parse($this->date_of_birth)->age;
+        }
+        return null;
     }
 
     /**
-     * Scope to get students by sex
+     * Relationship with User
      */
-    public function scopeBySex($query, $sex)
+    public function user()
     {
-        return $query->where('sex', $sex);
+        return $this->belongsTo(User::class);
     }
-  
+
+    /**
+     * Relationship with Section
+     */
+    public function section()
+    {
+        return $this->belongsTo(Section::class);
+    }
 }

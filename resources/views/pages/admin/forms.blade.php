@@ -29,6 +29,10 @@
         <form action="{{ route('pages.admin.forms.store') }}" method="POST" enctype="multipart/form-data" class="form-inline">
             @csrf
             <input type="file" name="file" class="form-control mr-2" required>
+            <select name="audience" class="form-control mr-2" required>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
             <button type="submit" class="btn btn-success">Upload</button>
         </form>
     </div>
@@ -47,6 +51,7 @@
             <p>Supporting Files to view before downloading (JPEG, PNG, JPG, GIF, PDF)</p>
             <tr>
                 <th>Original Filename</th>
+                <th>Audience</th>
                 <th>Preview</th>
                 <th>Actions</th>
             </tr>
@@ -56,6 +61,7 @@
             @php $fileUrl = asset('storage/'.$form->filename); @endphp
             <tr>
                 <td>{{ $form->original_filename }}</td>
+                <td>{{ ucfirst($form->audience) }}</td>
                 <td>
                     <button class="btn btn-info btn-sm view-file"
                         data-id="{{ $form->id }}"
@@ -77,7 +83,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="3" class="text-center text-danger">
+                <td colspan="4" class="text-center text-danger">
                     @if(!empty($search))
                         File not found for "<strong>{{ $search }}</strong>"
                     @else
@@ -105,6 +111,10 @@
             @csrf
             @method('PUT')
             <input type="file" name="file" class="form-control mb-2" required>
+            <select name="audience" class="form-control mb-2" required>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
             <button type="submit" class="btn btn-primary">Update</button>
         </form>
     </div>

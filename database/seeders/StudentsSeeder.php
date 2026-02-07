@@ -45,12 +45,13 @@ class StudentsSeeder extends Seeder
                     'password' => Hash::make('password123'),
                 ],
                 'student_data' => [
+                    'student_id' => 'STU001',
                     'last_name' => 'Econg',
                     'first_name' => 'Eliza Mae',
                     'middle_name' => 'Grancapal',
                     'extension_name' => null,
                     'contact_number' => '0993-933-9834',
-                    'email_address' => 'maria.cruz@student.com',
+                    'email_address' => 'elizamae.econg@student.com',
                     'street_no' => '123',
                     'street_address' => 'Rizal Street',
                     'barangay' => 'Poblacion',
@@ -72,6 +73,7 @@ class StudentsSeeder extends Seeder
                     'password' => Hash::make('password123'),
                 ],
                 'student_data' => [
+                    'student_id' => 'STU002',
                     'last_name' => 'TINIO',
                     'first_name' => 'AL FRANCIS BERT',
                     'middle_name' => 'TUBOG',
@@ -100,6 +102,7 @@ class StudentsSeeder extends Seeder
                     'password' => Hash::make('password123'),
                 ],
                 'student_data' => [
+                    'student_id' => 'STU003',
                     'last_name' => 'Garcia',
                     'first_name' => 'Ana',
                     'middle_name' => 'Rose',
@@ -127,6 +130,7 @@ class StudentsSeeder extends Seeder
                     'password' => Hash::make('password123'),
                 ],
                 'student_data' => [
+                    'student_id' => 'STU004',
                     'last_name' => 'Mendoza',
                     'first_name' => 'Carlos',
                     'middle_name' => 'Eduardo',
@@ -156,26 +160,38 @@ class StudentsSeeder extends Seeder
             try {
                 // Check if user already exists
                 $existingUser = User::where('email', $data['user_data']['email'])->first();
-                
+
                 if ($existingUser) {
-                    $this->command->warn("⚠️  User already exists: {$data['user_data']['email']} - Skipping");
-                    $skipped++;
+                    // Check if student profile already exists
+                    $existingStudent = Student::where('user_id', $existingUser->id)->first();
+                    if ($existingStudent) {
+                        $this->command->warn("⚠️  Student profile already exists: {$data['user_data']['email']} - Skipping");
+                        $skipped++;
+                        continue;
+                    }
+
+                    // Create student profile for existing user
+                    $data['student_data']['user_id'] = $existingUser->id;
+                    $student = Student::create($data['student_data']);
+
+                    $this->command->info("✅ Created student profile for existing user: {$student->full_name} ({$existingUser->email})");
+                    $created++;
                     continue;
                 }
 
                 // Create user
                 $user = User::create($data['user_data']);
-                
+
                 // Assign student role
                 $user->assignRole($studentRole);
-                
+
                 // Create student profile
                 $data['student_data']['user_id'] = $user->id;
                 $student = Student::create($data['student_data']);
-                
+
                 $this->command->info("✅ Created student: {$student->full_name} ({$user->email})");
                 $created++;
-                
+
             } catch (\Exception $e) {
                 $this->command->error("❌ Failed to create student: {$data['user_data']['name']} - " . $e->getMessage());
             }

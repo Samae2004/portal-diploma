@@ -274,8 +274,110 @@
                 </div>
             </div>
 
-            <!-- Recent Activity / Help Section -->
+             <div class="col-lg-6">
+    <div class="white_shd full margin_bottom_30">
+        <div class="full graph_head">
+            <div class="heading1 margin_0">
+                <h2><i class="fa fa-question-circle"></i> Announcements & Events</h2>
+            </div>
+        </div>
+
+        <div class="msg_list_main">
+
+            {{-- Announcements Section --}}
+            <div class="p-2 mb-3 rounded"> {{-- light blue --}}
+                <h5 class="mb-2"><i class="fa fa-comments-o"></i> Announcements</h5>
+                @forelse ($announcements as $announcement)
+                <ul class="msg_list">
+                    <li class="clickable-item" data-type="announcement" data-id="{{ $announcement->id }}" style="cursor: pointer;">
+                        <span>
+                            <span class="name_user">{{ $announcement->title }}</span>
+                            <span class="msg_user text-primary">{{ $announcement->description ?? 'No description.' }}</span>
+                            <span class="time_ago">{{ $announcement->created_at->diffForHumans() }}</span>
+                        </span>
+                    </li>
+                </ul>
+                @empty
+                <p class="text-muted">No announcements available.</p>
+                @endforelse
+            </div>
+
+            {{-- Events Section --}}
+            <div class="p-2 rounded"> {{-- light green --}}
+                <h5 class="mb-2"><i class="fa fa-calendar"></i> Events</h5>
+                @forelse ($events as $event)
+                <ul class="msg_list">
+                    <li class="clickable-item" data-type="event" data-id="{{ $event->id }}" style="cursor: pointer;">
+                        <span>
+                            <span class="name_user">{{ $event->title }}</span>
+                            <span class="msg_user text-success">{{ $event->description ?? 'No description.' }}</span>
+                            <span class="time_ago">{{ $event->created_at->diffForHumans() }}</span>
+                        </span>
+                    </li>
+                </ul>
+                @empty
+                <p class="text-muted">No events available.</p>
+                @endforelse
+            </div>
+
+        </div>
+    </div>
+</div>
+{{-- end of Title --}}
+
+            <!-- Forms & Help Section -->
             <div class="col-md-4">
+                <!-- Forms Section -->
+                <div class="white_shd full margin_bottom_30">
+                    <div class="full graph_head">
+                        <div class="heading1 margin_0">
+                            <h2><i class="fa fa-file-text"></i> Forms & Documents</h2>
+                        </div>
+                    </div>
+                    <div class="full progress_bar_inner">
+                        <div class="padding_infor_info">
+                            @if($forms->count() > 0)
+                                @foreach($forms as $form)
+                                <div class="form-item mb-3">
+                                    <div class="card border-left-info">
+                                        <div class="card-body p-2">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-8">
+                                                    <h6 class="card-title mb-1">
+                                                        <i class="fa fa-file text-info"></i>
+                                                        {{ Str::limit($form->original_filename, 20) }}
+                                                    </h6>
+                                                    <small class="text-muted">
+                                                        <i class="fa fa-calendar"></i> {{ $form->created_at->diffForHumans() }}
+                                                    </small>
+                                                </div>
+                                                <div class="col-md-4 text-right">
+                                                    <button class="btn btn-info btn-sm view-file"
+                                                        data-id="{{ $form->id }}"
+                                                        data-type="{{ pathinfo($form->filename, PATHINFO_EXTENSION) }}"
+                                                        data-url="{{ asset('storage/'.$form->filename) }}">
+                                                        <i class="fa fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            @else
+                                <div class="text-center py-4">
+                                    <i class="fa fa-file-o fa-2x text-muted mb-2"></i>
+                                    <h6 class="text-muted">No Forms Available</h6>
+                                    <p class="text-muted small">Forms and documents will appear here when uploaded by administrators.</p>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+               
+
+                <!-- Getting Started -->
                 <div class="white_shd full margin_bottom_30">
                     <div class="full graph_head">
                         <div class="heading1 margin_0">

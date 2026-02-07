@@ -14,13 +14,13 @@ class LoginController extends Controller
     {
 
         if ($user->hasRole('admin')) {
-            return redirect()->route('admin.dashboard');
-           
+            return redirect()->route('admin.admin');
+
         } elseif ($user->hasRole('teacher')) {
-            return redirect()->route('teacher.teacher');
-        }elseif ($user->hasRole('student')) {
-            return redirect()->route('student.dashboard.index');
-   
+            return redirect()->route('teacher');
+        } elseif ($user->hasRole('student')) {
+            return redirect()->route('student.dashboard');
+
         }
         return redirect()->route('login');
     }

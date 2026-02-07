@@ -9,6 +9,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Response;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\StudentsImport;
 
 class StudentManageController extends Controller
 {
@@ -110,7 +113,7 @@ class StudentManageController extends Controller
             $user = User::create([
                 'name' => $fullName,
                 'email' => $request->email_address,
-                'password' => bcrypt('password123'), // Default password
+                'password' => bcrypt($request->student_id), // Use student_id as password
                 'role' => 'student'
             ]);
 
@@ -310,7 +313,7 @@ class StudentManageController extends Controller
 
         try {
             DB::beginTransaction();
-            
+
             $studentIds = $request->student_ids;
             $action = $request->action;
 
@@ -318,18 +321,18 @@ class StudentManageController extends Controller
                 case 'delete':
                     // Get students with their user relationships
                     $students = Student::with('user')->whereIn('id', $studentIds)->get();
-                    
+
                     // Delete corresponding users
                     $userIds = $students->pluck('user.id')->filter();
                     if ($userIds->count() > 0) {
                         User::whereIn('id', $userIds)->delete();
                     }
-                    
+
                     // Delete students
                     $deletedCount = Student::whereIn('id', $studentIds)->delete();
-                    
+
                     DB::commit();
-                    
+
                     return redirect()->back()
                         ->with('success', "{$deletedCount} student(s) and their user accounts deleted successfully!");
 
@@ -337,18 +340,131 @@ class StudentManageController extends Controller
                     $updatedCount = Student::whereIn('id', $studentIds)
                         ->update(['section_id' => $request->new_section_id]);
                     $sectionName = Section::find($request->new_section_id)->name;
-                    
+
                     DB::commit();
-                    
+
                     return redirect()->back()
                         ->with('success', "{$updatedCount} student(s) moved to {$sectionName} successfully!");
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
-            
+
             return redirect()->back()
                 ->with('error', 'Failed to perform bulk action. Please try again.');
+        }
+    }
+
+    /**
+     * Show the batch upload page.
+     */
+    public function showBatchUpload()
+    {
+        return view('pages.admin.students.batch-upload');
+    }
+
+    /**
+     * Download CSV template with columns matching the students table.
+     */
+    public function downloadTemplate()
+    {
+        // Get the fillable columns from Student model, excluding user_id and section_id
+        $fillableColumns = [
+            'student_id',
+            'last_name',
+            'first_name',
+            'middle_name',
+            'extension_name',
+            'contact_number',
+            'email_address',
+            'street_no',
+            'street_address',
+            'barangay',
+            'municipality_city',
+            'district_province',
+            'sex',
+            'date_of_birth',
+            'age',
+            'civil_status',
+            'highest_grade_completed',
+            'nationality',
+            'section'
+        ];
+
+        // Create CSV content with headers
+        $csvContent = implode(',', $fillableColumns) . "\n";
+
+        // Add a sample row with example data
+        $sampleData = [
+            'STU001',
+            'Dela Cruz',
+            'Juan',
+            '',
+            'Jr.',
+            '9123456789',
+            'juan.delacruz@student.edu',
+            '',
+            'N/A',
+            'N/A',
+            'N/A',
+            'N/A',
+            'Male',
+            '2006-01-01',
+            '18',
+            'Single',
+            'Grade 12',
+            'Filipino',
+            'BSIT 3A'
+        ];
+
+        $csvContent .= implode(',', $sampleData) . "\n";
+
+        // Return CSV response
+        return Response::make($csvContent, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="students_template.csv"',
+        ]);
+    }
+
+    /**
+     * Handle batch upload of students from CSV file.
+     */
+    public function batchUpload(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'csv_file' => 'required|file|mimes:csv,txt|max:10240', // 10MB max
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        try {
+            $file = $request->file('csv_file');
+            \Illuminate\Support\Facades\Log::info('Starting batch upload with file: ' . $file->getClientOriginalName());
+
+            // Import the CSV using Laravel Excel
+            $import = new StudentsImport();
+            Excel::import($import, $file);
+
+            $results = $import->getResults();
+
+            $message = "Import completed. ";
+            $message .= "Successful: {$results['successful']}, ";
+            $message .= "Duplicates: {$results['duplicates']}, ";
+            $message .= "Errors: {$results['errors']}";
+
+            if ($results['errors'] > 0) {
+                $message .= "\n\nError details:\n" . implode("\n", $results['errors_list']);
+            }
+
+            return redirect()->back()->with('success', $message);
+
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Failed to import CSV file. Error: ' . $e->getMessage());
         }
     }
 }

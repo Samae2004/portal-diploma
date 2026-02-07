@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\PermissionRegistrar;
 use App\Http\Controllers\UsersmanageController;
+use App\Models\Section;
 
 class UsersmanageController extends Controller
 {
@@ -54,18 +55,35 @@ class UsersmanageController extends Controller
         $user = null;
         $roles = null;
         $permissions = null;
-        
+        $createRole = null;
+
         if ($request->has('edit_user')) {
             $userId = $request->get('edit_user');
             $user = User::with(['roles', 'permissions'])->find($userId);
-            
+
             if ($user) {
                 $roles = Role::all();
                 $permissions = Permission::all();
             }
         }
-        
-        
+
+        // Check if we need to show create form
+        if ($request->has('role')) {
+            $createRole = $request->get('role');
+            if (in_array($createRole, ['admin', 'teacher', 'student'])) {
+                $roles = Role::all();
+                $permissions = Permission::all();
+            } else {
+                $createRole = null;
+            }
+        }
+
+        // Load sections for student creation
+        $sections = null;
+        if ($createRole === 'student') {
+            $sections = Section::all();
+        }
+
         // Always load roles and permissions for create form
         if (!$roles) {
             $roles = Role::all();
@@ -206,8 +224,9 @@ class UsersmanageController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6',
+            'password' => 'sometimes|string|min:6',
             'role' => 'required|string|exists:roles,name',
+            'section_id' => 'required_if:role,student|exists:sections,id',
             'permissions' => 'sometimes|array',
             'permissions.*' => 'string|exists:permissions,name'
         ]);
@@ -215,17 +234,98 @@ class UsersmanageController extends Controller
         try {
             DB::beginTransaction();
 
+            // Set default password if not provided (for manual user creation)
+            $password = $request->password ?? 'password123';
+
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
-                'password' => Hash::make($request->password),
+                'password' => Hash::make($password), // Temporary password, will be updated
             ]);
+
+            // Create role-specific record with ID
+            $roleId = null;
+            if ($request->role === 'student') {
+                $student = Student::create([
+                    'user_id' => $user->id,
+                    'student_id' => $request->student_id ?? strtoupper(substr(md5(uniqid()), 0, 8)),
+                    'first_name' => $request->first_name ?? $request->name,
+                    'last_name' => $request->last_name ?? '',
+                    'email_address' => $request->email,
+                    'contact_number' => $request->contact_number ?? '0000000000',
+                    'street_address' => $request->street_address ?? 'Default Address',
+                    'barangay' => $request->barangay ?? 'Default Barangay',
+                    'municipality_city' => $request->municipality_city ?? 'Default City',
+                    'district_province' => $request->district_province ?? 'Default Province',
+                    'sex' => $request->sex ?? 'Male',
+                    'date_of_birth' => $request->date_of_birth ?? '2000-01-01',
+                    'age' => $request->age ?? 24,
+                    'civil_status' => $request->civil_status ?? 'Single',
+                    'highest_grade_completed' => $request->highest_grade_completed ?? 'High School',
+                    'nationality' => $request->nationality ?? 'Filipino',
+                    'section_id' => $request->section_id ?? 1,
+                ]);
+                $roleId = $student->student_id;
+            } elseif ($request->role === 'teacher') {
+                $teacher = Teacher::create([
+                    'user_id' => $user->id,
+                    'teacher_id' => $request->teacher_id ?? strtoupper(substr(md5(uniqid()), 0, 8)),
+                    'first_name' => $request->first_name ?? $request->name,
+                    'last_name' => $request->last_name ?? '',
+                    'email_address' => $request->email,
+                    'contact_number' => $request->contact_number ?? '0000000000',
+                    'department' => $request->department ?? 'Default Department',
+                    'position' => $request->position ?? 'Default Position',
+                    'employment_status' => $request->employment_status ?? 'Active',
+                    'educational_attainment' => $request->educational_attainment ?? 'Bachelor\'s Degree',
+                    'specialization' => $request->specialization ?? 'General',
+                    'years_of_experience' => $request->years_of_experience ?? 0,
+                    'street_address' => $request->street_address ?? 'Default Address',
+                    'barangay' => $request->barangay ?? 'Default Barangay',
+                    'municipality_city' => $request->municipality_city ?? 'Default City',
+                    'district_province' => $request->district_province ?? 'Default Province',
+                    'sex' => $request->sex ?? 'Male',
+                    'date_of_birth' => $request->date_of_birth ?? '1980-01-01',
+                    'age' => $request->age ?? 44,
+                    'civil_status' => $request->civil_status ?? 'Married',
+                ]);
+                $roleId = $teacher->teacher_id;
+            } elseif ($request->role === 'admin') {
+                $admin = Admin::create([
+                    'user_id' => $user->id,
+                    'admin_id' => $request->admin_id ?? strtoupper(substr(md5(uniqid()), 0, 8)),
+                    'first_name' => $request->first_name ?? $request->name,
+                    'last_name' => $request->last_name ?? '',
+                    'email_address' => $request->email,
+                    'contact_number' => $request->contact_number ?? '0000000000',
+                ]);
+                $roleId = $admin->admin_id;
+            }
+
+            // Update user password to use the role-specific ID
+            if ($roleId) {
+                $user->update([
+                    'password' => Hash::make($roleId)
+                ]);
+            }
 
             // Clear cache before role assignment
             app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-            // Assign role
-            $user->assignRole($request->role);
+            // Assign role with error checking
+            try {
+                $user->assignRole($request->role);
+                \Log::info("Role '{$request->role}' assigned to user {$user->id} ({$user->name})");
+            } catch (\Exception $e) {
+                \Log::error("Failed to assign role '{$request->role}' to user {$user->id}: " . $e->getMessage());
+                throw $e;
+            }
+
+            // Verify role was assigned
+            if (!$user->hasRole($request->role)) {
+                \Log::error("Role verification failed for user {$user->id} - role '{$request->role}' not assigned");
+                throw new \Exception("Failed to assign role '{$request->role}' to user");
+            }
 
             // Assign custom permissions if provided
             if ($request->has('permissions') && !empty($request->permissions)) {

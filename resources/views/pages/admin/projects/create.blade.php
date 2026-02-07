@@ -22,7 +22,7 @@
                 <div class="full price_table padding_infor_info">
                     <div class="row">
                         <div class="col-lg-12">
-                            <form class="form-horizontal" action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data">
+                            <form class="form-horizontal" action="{{ route('pages.admin.projects.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
 
                                 {{-- Project Title --}}
@@ -114,7 +114,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-10 offset-sm-2">
                                         <button type="submit" class="btn btn-primary">Create Project</button>
-                                        <a href="{{ route('projects.index') }}" class="btn btn-secondary ml-2">Cancel</a>
+                                        <a href="{{ route('pages.admin.projects.index') }}" class="btn btn-secondary ml-2">Cancel</a>
                                     </div>
                                 </div>
                             </form>

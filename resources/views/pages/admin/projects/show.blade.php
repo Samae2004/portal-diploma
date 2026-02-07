@@ -22,53 +22,25 @@
                 </ul>
             </div>
 
-            <!-- Example Submissions -->
-<div class="mb-3">
-    <h5>Submission Status: (No Functions Yet)</h5>
-    <table class="table table-bordered">
-        <thead class="table-light">
-            <tr>
-                <th>Student Name</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>John Doe</td>
-                <td><span class="badge">Submitted</span></td>
-                <td>
-                    <a href="#" class="btn btn-sm btn-primary">View</a>
-                </td>
-            </tr>
-            <tr>
-                <td>Jane Smith</td>
-                <td><span class="badge">Not Yet Submitted</span></td>
-                <td>
-                    <a href="#" class="btn btn-sm btn-secondary disabled">View</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+
 
 <div class="mb-3">
     <h5>Project Files & Links:</h5>
     <ul class="list-group">
         @forelse($project->files as $file)
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                {{ $file->original_name ?? basename($file->file_path) }}
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ $file->original_name ?? basename($file->file_path) }}</strong>
+                        @if($file->uploadedBy)
+                            <br><small class="text-muted">Uploaded by: {{ $file->uploadedBy->name }}</small>
+                        @endif
+                    </div>
 
-                <div class="btn-group" role="group">
                     <!-- View Button -->
-                    <a href="{{ Str::startsWith($file->file_path, ['http', 'https']) ? $file->file_path : asset('storage/' . $file->file_path) }}" 
+                    <a href="{{ Str::startsWith($file->file_path, ['http', 'https']) ? $file->file_path : asset('storage/' . $file->file_path) }}"
                        target="_blank" class="btn btn-sm btn-primary">
                        View
-                    </a>
-
-                    <!-- Edit Button -->
-                    <a href="{{ route('project-files.edit', $file->id) }}" class="btn btn-sm btn-warning">
-                        Edit
                     </a>
                 </div>
             </li>

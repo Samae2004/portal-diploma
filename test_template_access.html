@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Template Access</title>
+</head>
+<body>
+    <h1>Test Template Download</h1>
+    <button onclick="downloadStudentTemplate()">Download Student Template</button>
+    <button onclick="downloadTeacherTemplate()">Download Teacher Template</button>
+    <button onclick="downloadAdminTemplate()">Download Admin Template</button>
+
+    <script>
+        function downloadStudentTemplate() {
+            const link = document.createElement('a');
+            link.href = '/templates/student_template.csv';
+            link.download = 'student_template.csv';
+            link.click();
+        }
+
+        function downloadTeacherTemplate() {
+            const link = document.createElement('a');
+            link.href = '/templates/teacher_template.csv';
+            link.download = 'teacher_template.csv';
+            link.click();
+        }
+
+        function downloadAdminTemplate() {
+            const link = document.createElement('a');
+            link.href = '/templates/admin_template.csv';
+            link.download = 'admin_template.csv';
+            link.click();
+        }
+    </script>
+</body>
+</html>

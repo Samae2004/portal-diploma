@@ -1,0 +1,4 @@
+student_id,last_name,first_name,middle_name,extension_name,contact_number,email_address,street_no,street_address,barangay,municipality_city,district_province,sex,age,civil_status,date_of_birth,highest_grade_completed,section
+STU001,Dela Cruz,Juan,,Jr.,9123456789,juan.delacruz@student.edu,,N/A,N/A,N/A,N/A,Male,18,Single,2006-01-01,Grade 12,BSIT 3A
+STU002,Santos,Maria,,Ms.,9987654321,maria.santos@student.edu,,N/A,N/A,N/A,N/A,Female,18,Single,2006-01-01,Grade 12,BSIT 3A
+STU003,Reyes,Pedro,,Jr.,9112233445,pedro.reyes@student.edu,,N/A,N/A,N/A,N/A,Male,18,Single,2006-01-01,Grade 12,BSIT 3B

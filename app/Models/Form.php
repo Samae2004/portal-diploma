@@ -10,10 +10,11 @@ class Form extends Model
     use HasFactory;
 
     protected $fillable = [
-       
+
         'filename',
         'original_filename',
         'user_id',
+        'audience',
 
     ];
 }

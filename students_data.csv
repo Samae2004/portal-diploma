@@ -1,0 +1,5 @@
+student_id,last_name,first_name,middle_name,extension_name,contact_number,email_address,street_no,street_address,barangay,municipality_city,district_province,sex,age,civil_status,date_of_birth,highest_grade_completed,section
+1234567890,Doe,John,,Jr,09123456789,john.doe@example.com,123,Main Street,Barangay 1,Manila,Metro Manila,Male,18,Single,2006-01-15,High School,BSIT 3A
+0987654321,Smith,Jane,,Ms,09987654321,jane.smith@example.com,456,Oak Avenue,Barangay 2,Quezon City,Metro Manila,Female,19,Single,2005-03-22,High School,BSIT 3B
+1122334455,Garcia,Juan,Maria,,09112233445,juan.garcia@example.com,789,Pine Road,Barangay 3,Makati,Metro Manila,Male,20,Single,2004-07-10,High School,BSCS 3A
+5566778899,Reyes,Maria,,Sra,09955667788,maria.reyes@example.com,321,Cedar Street,Barangay 4,Taguig,Metro Manila,Female,18,Single,2006-12-05,High School,BSCS 3B

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Download Template</title>
+</head>
+<body>
+    <h1>Test Download Template</h1>
+    <select id="batchRole">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+    </select>
+    <button onclick="downloadTemplate()">Download Template</button>
+
+    <script>
+        function downloadTemplate() {
+            console.log('downloadTemplate called');
+            const role = document.getElementById('batchRole').value;
+            const templateUrl = `templates/${role}_template.csv`;
+
+            // Create a temporary link element to trigger download
+            const link = document.createElement('a');
+            link.href = templateUrl;
+            link.download = `${role}_template.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            console.log(`Downloading template for role: ${role}`);
+        }
+    </script>
+</body>
+</html>

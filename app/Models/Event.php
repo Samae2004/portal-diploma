@@ -46,6 +46,26 @@ class Event extends Model
     }
 
     /**
+     * Get the clicks on this event
+     */
+    public function clicks()
+    {
+        return $this->morphMany(AnnouncementEventClick::class, 'clickable');
+    }
+
+    /**
+     * Get students who clicked this event
+     */
+    public function clickedByStudents()
+    {
+        return $this->clicks()->with('user')->whereHas('user', function($query) {
+            $query->whereHas('roles', function($roleQuery) {
+                $roleQuery->where('name', 'student');
+            });
+        });
+    }
+
+    /**
      * Scope to get events for a specific date
      */
     public function scopeForDate($query, $date)

@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\TeacherSubject; // Model for teacher_subjects
 use App\Models\Subject; // Model for subjects
 use App\Models\User; // Model for users
+use App\Models\Announcement; // Model for announcements
+use App\Models\Event; // Model for events
 use Illuminate\Support\Str;
 
 /**
@@ -38,13 +40,23 @@ class TeacherController extends Controller
         // - Student count per classroom
         // - Upcoming assignments/deadlines
         // - Announcements
-        
+
+        // Get forms for teachers
+        $forms = \App\Models\Form::where('audience', 'teacher')->latest()->get();
+
+        // Get announcements and events for teachers
+        $announcements = Announcement::latest()->take(5)->get();
+        $events = Event::latest()->take(5)->get();
+
         $dashboardData = [
             'teacher' => $teacher,
             'classrooms' => $classrooms,
             'totalClassrooms' => $totalClassrooms,
             'totalSubjects' => $totalSubjects,
             'recentClassrooms' => $classrooms->sortByDesc('created_at')->take(3),
+            'forms' => $forms,
+            'announcements' => $announcements,
+            'events' => $events,
         ];
         
         return view('pages.teacher.dashboard.index', $dashboardData);

@@ -21,12 +21,39 @@ class FormsController extends Controller
 
         return view('pages.admin.forms', compact('forms', 'search'));
     }
+
+    public function studentIndex(Request $request)
+    {
+        $search = $request->query('search');
+        $forms = Form::where('audience', 'student')
+            ->when($search, function($query, $search){
+                return $query->where('original_filename', 'like', "%$search%");
+            })
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('pages.student.forms', compact('forms', 'search'));
+    }
+
+    public function teacherIndex(Request $request)
+    {
+        $search = $request->query('search');
+        $forms = Form::where('audience', 'teacher')
+            ->when($search, function($query, $search){
+                return $query->where('original_filename', 'like', "%$search%");
+            })
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('pages.teacher.forms', compact('forms', 'search'));
+    }
     
 
     public function store(Request $request)
     {
         $request->validate([
             'file' => 'required|file|max:10240', // max 10MB
+            'audience' => 'required|in:student,teacher',
         ]);
 
         $file = $request->file('file');
@@ -36,6 +63,7 @@ class FormsController extends Controller
             'user_id' => auth()->id(), // store logged-in user ID
             'filename' => $storedName,
             'original_filename' => $file->getClientOriginalName(),
+            'audience' => $request->audience,
         ]);
 
         return redirect()->route('pages.admin.forms')
@@ -51,6 +79,7 @@ class FormsController extends Controller
     {
         $request->validate([
             'file' => 'nullable|file|max:10240',
+            'audience' => 'required|in:student,teacher',
         ]);
 
         if ($request->hasFile('file')) {
@@ -63,6 +92,7 @@ class FormsController extends Controller
         }
 
         $form->user_id = auth()->id(); // update to the current user making changes
+        $form->audience = $request->audience;
         $form->save();
 
         return redirect()->route('pages.admin.forms')

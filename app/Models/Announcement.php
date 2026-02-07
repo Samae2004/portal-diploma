@@ -46,6 +46,14 @@ class Announcement extends Model
     }
 
     /**
+     * Get the clicks for this announcement
+     */
+    public function clicks()
+    {
+        return $this->morphMany(AnnouncementEventClick::class, 'clickable');
+    }
+
+    /**
      * Scope to get events for a specific date
      */
     public function scopeForDate($query, $date)

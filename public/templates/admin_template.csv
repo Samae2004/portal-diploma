@@ -1,0 +1,3 @@
+id,first_name,last_name,middle_name,extension_name,email_address,contact_number
+A1234567890,Admin,User,,Mr,admin@example.com,09123456789
+A0987654321,Super,Admin,,Ms,superadmin@example.com,09987654321

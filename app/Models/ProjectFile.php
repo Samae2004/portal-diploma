@@ -14,6 +14,7 @@ class ProjectFile extends Model
     protected $fillable = [
         'project_id',
         'file_path',
+        'uploaded_by',
     ];
 
     // Relationship to Project

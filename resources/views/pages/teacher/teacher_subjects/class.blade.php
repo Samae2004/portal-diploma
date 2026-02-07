@@ -143,7 +143,7 @@
                     <!-- <div class="modal fade" id="createProjectModal" tabindex="-1" aria-labelledby="createProjectModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
-                        <form action="{{ route('projects.store', $classroom->id) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('teacher.projects.store', $classroom->id) }}" method="POST" enctype="multipart/form-data">
 
                             @csrf
                             <div class="modal-header">

@@ -51,8 +51,6 @@
       <!-- JS -->
        @include('pages.admin.partials.js')
       @yield('custom-js')
-      <!-- Bootstrap JS (needed for modals) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
    </body>

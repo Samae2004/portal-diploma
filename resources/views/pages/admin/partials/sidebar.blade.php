@@ -115,10 +115,10 @@
                 {{-- Content Management --}}
 @if(auth()->user()->can('announcements-manage') || auth()->user()->can('events-manage') || auth()->user()->can('forms-manage'))
     <li class="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'active' : '' }}">
-        <a href="#contentManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'true' : 'false' }}">
+        <a href="#contentManagement" data-toggle="collapse" aria-expanded="true">
             <i class="fa fa-folder darkgreen_color"></i> <span>Content Management</span>
         </a>
-        <ul class="collapse {{ request()->routeIs(['pages.admin.announcements*', 'pages.admin.events*', 'pages.admin.forms*']) ? 'show' : '' }}" id="contentManagement">
+        <ul class="collapse show list-unstyled" id="contentManagement">
             <!-- Announcements -->
             @can('announcements-manage')
                 <li class="{{ request()->routeIs('pages.admin.announcements*') ? 'active' : '' }}">
@@ -156,19 +156,28 @@
 
                 
                 {{--Students Management  --}}
-   
-            @can('students-manage')
-                <li class="{{ request()->routeIs('students-manage.*') ? 'active' : '' }}">
-                    <a href="{{ route('student-manage.index') }}">
-                        <i class="fa fa-graduation-cap darkgreen_color"></i> 
-                        <span>Students Management</span>
-                    </a>
-                </li>
-            @endcan  
+                @can('students-manage')
+                    <li class="{{ request()->routeIs(['students-manage.*', 'admin.students.batch-upload']) ? 'active' : '' }}">
+                        <a href="#studentsManagement" data-toggle="collapse" aria-expanded="{{ request()->routeIs(['students-manage.*', 'admin.students.batch-upload']) ? 'true' : 'false' }}">
+                            <i class="fa fa-graduation-cap darkgreen_color"></i> <span>Students Management</span>
+                        </a>
+                        <ul class="collapse {{ request()->routeIs(['students-manage.*', 'admin.students.batch-upload']) ? 'show' : '' }}" id="studentsManagement">
+                            <!-- All Students -->
+                            <li class="{{ request()->routeIs('students-manage.*') ? 'active' : '' }}">
+                                <a href="{{ route('student-manage.index') }}">
+                                    <i class="fa fa-list"></i> <span>All Students</span>
+                                </a>
+                            </li>
 
-          
-                
-             
+                            <!-- Batch Upload -->
+                            <li class="{{ request()->routeIs('admin.students.batch-upload') ? 'active' : '' }}">
+                                <a href="{{ route('admin.students.batch-upload') }}">
+                                    <i class="fa fa-upload"></i> <span>Batch Upload</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                @endcan
                 {{--end Students Management  --}}
 
                 
@@ -187,7 +196,7 @@
                             <i class="fa fa-tasks darkgreen_color"></i> <span>Project Management</span>
                         </a>
                         <ul class="collapse {{ request()->routeIs(['pages.admin.projects.*', 'pages.admin.project-files.*']) ? 'show' : '' }}" id="projectManagement">
-                            
+
                             <!-- All Projects -->
                             @if(auth()->user()->can('projects-manage') || auth()->user()->can('projects-view-all'))
                                 <li class="{{ request()->routeIs('pages.admin.projects.index') ? 'active' : '' }}">
@@ -261,7 +270,7 @@
                 <!-- Student Dashboard -->
                 @if(Auth::user()->hasRole('student'))
                     <li class="{{ request()->routeIs('student.*') ? 'active' : '' }}">
-                        <a href="{{ route('pages.student.dashboard.index') }}">
+                        <a href="{{ route('student.dashboard') }}">
                             <i class="fa fa-graduation-cap darkgreen_color"></i> <span>Dashboard</span>
                         </a>
                     </li>

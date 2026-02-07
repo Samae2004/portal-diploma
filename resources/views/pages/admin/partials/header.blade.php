@@ -8,7 +8,7 @@
                         <div class="right_topbar">
                            <div class="icon_info">
                               <ul>
-                                 <li><a href="#" data-toggle="modal" data-target="#notificationModal"><i class="fa fa-bell-o"></i><span class="badge">2</span></a></li>
+                                 <li><a href="#" data-toggle="modal" data-target="#notificationModal"><i class="fa fa-bell-o"></i>@if(Auth::check() && Auth::user()->notifications()->whereNull('read_at')->count() > 0)<span class="badge">{{ Auth::user()->notifications()->whereNull('read_at')->count() }}</span>@endif</a></li>
                                  <li><a href="#"><i class="fa fa-question-circle"></i></a></li>
                                  <li><a href="#"><i class="fa fa-envelope-o"></i><span class="badge">3</span></a></li>
                               </ul>
@@ -19,6 +19,8 @@
                                        <a class="dropdown-item" href="{{ route('profile.edit') }}">My Profile</a>
                                        <a class="dropdown-item" href="settings.html">Settings</a>
                                        <a class="dropdown-item" href="help.html">Help</a>
+                                       <a class="dropdown-item" href="{{ route('homepage') }}">Home</a>
+
                                        <a class="dropdown-item"  onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                           <span>Log Out</span> <i class="fa fa-sign-out"></i>
                                        </a>
@@ -46,7 +48,7 @@
                            <div id="loading-spinner" style="display:none; text-align:center; margin-bottom: 10px;">
                               <i class="fa fa-spinner fa-spin"></i> Refreshing...
                            </div>
-                           <ul class="list-unstyled">
+                           <ul class="list-unstyled" id="notificationList">
                               <li><strong>New Announcement:</strong> Check the latest update. <small>2 hours ago</small></li>
                               <li><strong>Assignment Due:</strong> Submit your project soon. <small>1 day ago</small></li>
                            </ul>
@@ -58,7 +60,11 @@
                         </div>
                      </div>
                   </div>
-                  <script>
+                     <script>
+                     $(document).ready(function() {
+                        updateNotificationBadge();
+                     });
+
                      function refreshNotifications() {
                         $.get('/notifications', function(data) {
                            var html = '';
@@ -74,13 +80,31 @@
                         $.get('/notifications', function(data) {
                            var html = '';
                            data.notifications.forEach(function(n) {
-                                 html += '<li><strong>' + n.title + ':</strong> ' + n.message + ' <small>' + n.time + '</small></li>';
+                                 var badge = n.read ? '<span class="badge badge-success">Read</span>' : '<span class="badge badge-warning">New</span>';
+                                 html += '<li><strong>' + n.title + ':</strong> ' + n.message + ' ' + badge + ' <small>' + n.time + '</small></li>';
                            });
                            $('#notificationModal .modal-body ul').html(html);
                            $('#loading-spinner').hide();
+                           // Update the badge count
+                           updateNotificationBadge();
                         }).fail(function() {
                            $('#loading-spinner').hide();
                            alert('Failed to load notifications.');
+                        });
+                     }
+
+                     function updateNotificationBadge() {
+                        $.get('/notifications/count', function(data) {
+                           var badgeElement = $('.fa-bell-o').next('.badge');
+                           if (data.count > 0) {
+                              if (badgeElement.length === 0) {
+                                 $('.fa-bell-o').after('<span class="badge">' + data.count + '</span>');
+                              } else {
+                                 badgeElement.text(data.count);
+                              }
+                           } else {
+                              badgeElement.remove();
+                           }
                         });
                      }
                      </script>

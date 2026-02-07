@@ -10,6 +10,7 @@ use App\Models\Section; // Model for Sections
 use Illuminate\Support\Str;
 use App\Notifications\ClassroomInvitationNotification;
 use Illuminate\Support\Facades\Notification;
+use App\Http\Controllers\PushNotificationController;
 
 /**
  * @method \Illuminate\Routing\Controller middleware($middleware, array $options = [])
@@ -97,8 +98,15 @@ class TeacherSubjectsController extends Controller
 
         // Send invitations to students in the section
         $students = $classroom->section->students;
+        $pushController = new PushNotificationController();
         foreach ($students as $student) {
             $student->user->notify(new ClassroomInvitationNotification($classroom));
+            // Send push notification
+            $pushController->sendNotification(
+                $student->user->id,
+                'New Classroom Invitation',
+                "You have been invited to {$classroom->subject->name} in section {$classroom->section->name}."
+            );
         }
 
 

@@ -50,7 +50,7 @@
                                     <strong>{{ $project->name }}</strong>
                                     <div class="small text-muted">{{ $project->description ?? 'No description' }}</div>
                                 </div>
-                                <a href="#" class="btn btn-sm btn-outline-primary">View</a>
+                                <a href="{{ route('student.project.show', $project->id) }}" class="btn btn-sm btn-outline-primary">View</a>
                             </li>
                         @empty
                             <li class="list-group-item text-muted">No projects yet.</li>

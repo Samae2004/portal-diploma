@@ -543,7 +543,7 @@
     // Save event to database
     async function saveEvent(eventData) {
         try {
-            const response = await fetch('/admin/events/store', {
+            const response = await fetch('/admin/events', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -574,7 +574,7 @@
     // Update event in database
     async function updateEventInDB(id, eventData) {
         try {
-            const response = await fetch(`/admin/events/update/${id}`, {
+            const response = await fetch(`/admin/events/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -603,7 +603,7 @@
     // Delete event from database
     async function deleteEventFromDB(id) {
         try {
-            const response = await fetch(`/admin/events/delete/${id}`, {
+            const response = await fetch(`/admin/events/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
